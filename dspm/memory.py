@@ -1,4 +1,4 @@
-# dspm/memory.py - DSPMMemory high-level wrapper
+# dspm/memory.py - DSPMMemory high-level wrapper (v0.6.3)
 import json
 import logging
 import math
@@ -6,11 +6,24 @@ import time
 from typing import List, Optional
 
 from .patch     import SemanticPatch, count_tokens
-from .engine    import DSPMEngine
+from .engine    import DSPMEngine, CRITICAL_TYPES, BudgetTooSmallError
 from .extractor import extract_patches, merge_into_memory, ExtractionError
 from .client    import FatalBackendError
 
 logger = logging.getLogger(__name__)
+
+
+# v0.6.3: ready-to-paste legend so downstream LLMs understand DSPM tags.
+# Piotr used this manually via --tag-legend in his benchmark; now it is
+# built in: `mem.get_tag_legend()` -> prepend to your system prompt.
+TAG_LEGEND = """Legend for memory tags:
+[CON]  = hard constraint or rule - treat as a strict requirement
+[DEC]  = decision or revision - the latest value is authoritative
+[SLOT] = slot-value pair from a user request (e.g. hotel.area = east)
+[CODE] = technology / implementation choice
+[EQ]   = formula or numerical spec
+[ENT]  = named system, tool or organisation
+[STR]  = schema, format or workflow pattern"""
 
 
 class DSPMMemory:
@@ -39,7 +52,12 @@ class DSPMMemory:
         max_extraction_tokens: int = 2000,
         ctx_window: int = 8192,
         response_reserve: int = 2000,
+        on_budget_too_small: str = "raise",   # v0.6.3: "raise" (default) | "expand"
     ):
+        if on_budget_too_small not in ("raise", "expand"):
+            raise ValueError(
+                f"on_budget_too_small must be 'raise' or 'expand', got {on_budget_too_small!r}"
+            )
         # v0.6.2: AUTO budget mode
         self._auto_budget = (budget == "auto")
         self._ctx_window = ctx_window
@@ -50,6 +68,7 @@ class DSPMMemory:
         self._llm_client = llm_client
         self._model      = model
         self._max_extraction_tokens = max_extraction_tokens
+        self._on_budget_too_small = on_budget_too_small
         self._engine     = DSPMEngine(budget=budget)
         self._memory: List[SemanticPatch] = []
         self._turn_index = 0
@@ -57,6 +76,7 @@ class DSPMMemory:
         self._last_query   = ""
         self._error_log: List[dict] = []
         self._deleted_patches: List[SemanticPatch] = []
+        self._budget_expansions = 0   # v0.6.3: count of auto-expansions
 
         # token counters
         self._conversation_tokens = 0
@@ -80,6 +100,15 @@ class DSPMMemory:
         # Target: 5% of available context, but at least the floor
         target = max(floor, min(int(upper * 0.05), 500))
         return target
+
+    def required_budget(self) -> int:
+        """v0.6.3: Minimum token budget at which CRR=100% is achievable
+        for the criticals currently in memory. Call this BEFORE choosing
+        a fixed budget in batch pipelines:
+            mem.required_budget()  ->  e.g. 281
+        """
+        n_crit = sum(1 for p in self._memory if p.patch_type in CRITICAL_TYPES)
+        return DSPMEngine.min_budget_for_crr(max(n_crit, 1))
 
     def add_turn(self, role: str, text: str) -> List[SemanticPatch]:
         """
@@ -120,15 +149,41 @@ class DSPMMemory:
         """
         Returns the compressed context string under the token budget.
         Call this when you need to inject memory into an LLM prompt.
+
+        v0.6.3: with on_budget_too_small="expand", a BudgetTooSmallError is
+        handled gracefully — the budget is auto-expanded above the CRR floor
+        (with a logged warning) and compression is retried, instead of
+        raising and breaking batch pipelines.
         """
         self._last_query    = query
         # v0.6.2: recalculate budget if auto mode
         if self._auto_budget:
             self.budget = self._calculate_auto_budget()
         self._engine.budget = self.budget
-        selected, _         = self._engine.compress(
-            self._memory, query or "summarise", self._turn_index - 1
-        )
+
+        q = query or "summarise"
+        for attempt in (1, 2, 3):
+            try:
+                selected, _ = self._engine.compress(self._memory, q, self._turn_index - 1)
+                break
+            except BudgetTooSmallError:
+                if self._on_budget_too_small != "expand" or attempt == 3:
+                    raise
+                n_crit = sum(1 for p in self._memory if p.patch_type in CRITICAL_TYPES)
+                floor  = DSPMEngine.min_budget_for_crr(max(n_crit, 1))
+                # 1st retry: 20% above floor; later retries: 2x floor (the
+                # floor estimate can underestimate payloads needing >1 token)
+                factor = 1.2 if attempt == 1 else 2.0
+                new_budget = max(self.budget + 1, int(math.ceil(floor * factor)))
+                logger.warning(
+                    "DSPM budget %d is below the CRR floor (%d tokens for %d criticals) "
+                    "— auto-expanded to %d (on_budget_too_small='expand')",
+                    self.budget, floor, n_crit, new_budget,
+                )
+                self.budget = new_budget
+                self._engine.budget = new_budget
+                self._budget_expansions += 1
+
         self._last_selected  = selected
         self._context_tokens = sum(p.token_cost for p in selected)
         return self._engine.build_context(selected)
@@ -149,16 +204,23 @@ class DSPMMemory:
         self._context_tokens      = 0
         self._llm_calls           = 0
         self._llm_errors          = 0
+        self._budget_expansions   = 0
         self._engine.reset_ema()
 
     # ── persistence ───────────────────────────────────────────────
 
     def save(self, path: str) -> None:
-        """Save memory to a JSON file."""
+        """Save memory to a JSON file.
+
+        v0.6.3: also persists engine EMA state so that save -> load ->
+        get_context() produces IDENTICAL compression behaviour (clean
+        resume of a compressed dialogue).
+        """
         data = {
-            "version"    : "0.6.2",
+            "version"    : "0.6.3",
             "budget"     : self.budget,
             "turn_index" : self._turn_index,
+            "ema_query"  : dict(self._engine.ema_query),
             "patches"    : [_patch_to_dict(p) for p in self._memory],
         }
         # atomic write — write to .tmp then rename
@@ -168,12 +230,21 @@ class DSPMMemory:
         import os
         os.replace(tmp, path)
 
-    def load(self, path: str, strict: bool = False) -> None:
+    def load(self, path: str, strict: bool = False, mode: str = "merge") -> None:
         """
         Load memory from a JSON file saved with save().
-        Merges into existing memory (same semantics as merge_into_memory).
+
+        mode="merge"  (default, v0.6.2 behaviour):
+            merges loaded patches into existing memory (dedup by fingerprint).
+        mode="replace" (v0.6.3):
+            clears existing memory first — clean resume of a compressed
+            dialogue from saved state, exactly what you want when loading
+            a compressed history to continue a conversation.
+
         strict=True raises on corrupt files instead of skipping.
         """
+        if mode not in ("merge", "replace"):
+            raise ValueError(f"load mode must be 'merge' or 'replace', got {mode!r}")
         try:
             with open(path, "r", encoding="utf-8") as f:
                 data = json.load(f)
@@ -191,10 +262,22 @@ class DSPMMemory:
                     raise
                 continue
 
+        if mode == "replace":
+            self._memory = []
+
         merge_into_memory(self._memory, patches)
         self._patch_tokens = sum(p.token_cost for p in self._memory)
         if data.get("turn_index", 0) > self._turn_index:
             self._turn_index = data["turn_index"]
+        # v0.6.3: restore EMA state for identical resumed behaviour
+        ema = data.get("ema_query")
+        if isinstance(ema, dict):
+            for k, v in ema.items():
+                if k in self._engine.ema_query:
+                    try:
+                        self._engine.ema_query[k] = float(v)
+                    except (TypeError, ValueError):
+                        continue
 
     # ── properties ────────────────────────────────────────────────
 
@@ -238,6 +321,10 @@ class DSPMMemory:
             "context_built"        : len(self._last_selected) > 0,
             "llm_calls"            : self._llm_calls,
             "llm_errors"           : self._llm_errors,
+            # v0.6.3 additions:
+            "required_budget"      : self.required_budget(),
+            "budget_expansions"    : self._budget_expansions,
+            "dense_mode"           : getattr(self._engine, "_dense_mode", "off"),
         }
 
     @property
@@ -255,6 +342,14 @@ class DSPMMemory:
     def all_patches(self) -> List[SemanticPatch]:
         """All patches currently in memory."""
         return list(self._memory)
+
+    # ── v0.6.3: tag legend ────────────────────────────────────────
+
+    def get_tag_legend(self) -> str:
+        """Ready-to-paste legend explaining DSPM tags to a downstream LLM.
+        Prepend this to your system prompt (or the compressed context) so
+        the reader knows how to interpret [CON]/[DEC]/[SLOT]/... lines."""
+        return TAG_LEGEND
 
     # ── internals ─────────────────────────────────────────────────
 

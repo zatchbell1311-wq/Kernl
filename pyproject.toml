@@ -4,12 +4,12 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name        = "dspm-memory"
-version     = "0.6.2"
-description = "Dynamic Semantic Patch Memory — token-budget compression for long-context LLM conversations with universal CPI=100% guarantee"
+version     = "0.6.4"
+description = "Dynamic Semantic Patch Memory — token-budget compression for long-context LLM conversations with universal CPI=100% guarantee, sync + async, batch + streaming"
 readme      = "README.md"
 license     = { text = "MIT" }
 authors     = [{ name = "Dhruv Dubey", email = "dhruvdubey1311@gmail.com" }]
-keywords    = ["llm", "memory", "compression", "context", "nlp", "ai", "crr"]
+keywords    = ["llm", "memory", "compression", "context", "nlp", "ai", "crr", "async", "batch"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
@@ -37,12 +37,14 @@ embeddings = [
 ]
 nlp = ["spacy>=3.5.0"]
 groq = ["groq>=0.4.0"]
+async = ["aiohttp>=3.8.0"]
 full = [
     "sentence-transformers>=2.2.0",
     "scikit-learn>=1.0.0",
     "scipy>=1.10.0",
     "spacy>=3.5.0",
     "groq>=0.4.0",
+    "aiohttp>=3.8.0",
 ]
 dev = ["pytest>=7.0", "pytest-asyncio>=0.21"]
 

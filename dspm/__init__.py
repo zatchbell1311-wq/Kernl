@@ -24,24 +24,37 @@ Quick start
 
     compressed_context = engine.compress(memory, query="final architecture?", turn_index=len(conversation)-1)
     context_str        = engine.build_context(compressed_context[0])
+
+    # v0.6.4: batch whole-passage compression (apples-to-apples for benchmarks)
+    ctx = engine.compress_passage(full_dialogue_text, target_tokens=400)
+
+    # v0.6.4: async batch extraction with auto sync/async client detection
+    from dspm import AsyncDSPMMemory
+    from openai import AsyncOpenAI
+    import asyncio
+    aclient = AsyncOpenAI(api_key="...", base_url="https://api.groq.com/openai/v1")
+    amem = AsyncDSPMMemory(budget=600, llm_client=aclient, model="qwen/qwen3.8-27b",
+                           max_concurrency=8)
+    asyncio.run(amem.async_add_turns_batch(dialogue))
+    ctx = amem.get_context()
 """
 
-__version__ = "0.6.2"
+__version__ = "0.6.4"
 __author__  = "Dhruv Dubey"
 
-from .patch     import SemanticPatch, count_tokens
-from .engine    import DSPMEngine
-from .extractor import extract_patches, merge_into_memory, ExtractionError
-from .client    import LLMClient, FatalBackendError, make_client
-from .memory    import DSPMMemory, CorruptNotebookError
-from .async_memory import AsyncDSPMMemory
+from .patch         import SemanticPatch, count_tokens
+from .engine        import DSPMEngine, PATCH_TYPES, CRITICAL_TYPES, BudgetTooSmallError
+from .extractor     import extract_patches, merge_into_memory, ExtractionError
+from .client        import LLMClient, FatalBackendError, make_client
+from .memory        import DSPMMemory, CorruptNotebookError
+from .async_memory  import AsyncDSPMMemory
 
 __all__ = [
     "SemanticPatch", "count_tokens",
-    "DSPMEngine", "PATCH_TYPES", "CRITICAL_TYPES",
+    "DSPMEngine", "PATCH_TYPES", "CRITICAL_TYPES", "BudgetTooSmallError",
     "extract_patches", "merge_into_memory",
     "LLMClient", "make_client", "FatalBackendError",
-    "DSPMMemory",
+    "DSPMMemory", "CorruptNotebookError",
     "AsyncDSPMMemory",
     "ExtractionError",
 ]

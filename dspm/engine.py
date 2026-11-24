@@ -21,18 +21,14 @@ from collections import defaultdict, Counter
 from copy import deepcopy
 # sentence_transformers is imported lazily in _get_embedder() to keep
 # import-time lightweight and allow tests to inject a stub embedder.
-# v0.6.0: sklearn imported lazily for lightweight install
-try:
-    from sklearn.metrics.pairwise import cosine_similarity
-except ImportError:
-    cosine_similarity = None  # fallback uses numpy
+from sklearn.metrics.pairwise import cosine_similarity
 
 from .patch import SemanticPatch, count_tokens, _tag
 
 EMBED_MODEL = "all-MiniLM-L6-v2"
 
 ALPHA_EMA        = 0.5
-SHADOW_THRESHOLD = 0.01
+SHADOW_THRESHOLD = 0.05
 RECENCY_LAMBDA   = 0.15
 DELTA_MIN_SAVING = 1
 W_ALIGN, W_DEP, W_RECENCY, W_COST = 0.45, 0.20, 0.15, 0.20
@@ -48,7 +44,7 @@ BASE_BUDGET_FRACTIONS = {
     "structure":  0.05,
 }
 PATCH_TYPES    = list(BASE_BUDGET_FRACTIONS.keys())
-CRITICAL_TYPES = {"constraint", "decision"}  # v0.5.2: slot is non-critical (high-priority via budget)
+CRITICAL_TYPES = {"constraint", "decision"}
 CRITICAL_SHARE = 1.0
 
 # Tag overhead in tokens: [CON] + [DEC] = ~4 tokens
@@ -57,39 +53,11 @@ TAG_OVERHEAD_TOKENS = 4
 _embedder = None  # lazy-loaded on first use
 
 
-class _HashEmbedder:
-    """Pure-Python fallback embedder when sentence-transformers is not installed.
-    Uses hashing-based bag-of-words embeddings. No torch, no GPU, ~1ms per text.
-    Quality is lower than MiniLM but sufficient for utility scoring.
-    """
-    def __init__(self, dim=384):
-        self.dim = dim
-
-    def encode(self, texts, show_progress_bar=False):
-        import numpy as np
-        results = []
-        for text in texts:
-            vec = np.zeros(self.dim, dtype=np.float32)
-            for word in text.lower().split():
-                h = hash(word) % self.dim
-                vec[h] += 1.0
-            norm = np.linalg.norm(vec)
-            if norm > 0:
-                vec /= norm
-            results.append(vec)
-        return np.array(results)
-
-
 def _get_embedder():
     global _embedder
     if _embedder is None:
-        try:
-            from sentence_transformers import SentenceTransformer
-            _embedder = SentenceTransformer(EMBED_MODEL)
-        except ImportError:
-            # v0.6.0: pure-Python fallback, no torch needed
-            import numpy as np
-            _embedder = _HashEmbedder(dim=384)
+        from sentence_transformers import SentenceTransformer
+        _embedder = SentenceTransformer(EMBED_MODEL)
     return _embedder
 
 
@@ -174,6 +142,70 @@ class DSPMEngine:
 
     def reset_ema(self):
         self.ema_query = {t: 0.0 for t in PATCH_TYPES}
+
+    # ── v0.6.4 FIX-4: batch whole-passage compression ──────────────
+    def compress_passage(self, full_text: str, target_tokens: int,
+                         query: str = "") -> str:
+        """Compress a raw passage of text into <= target_tokens tokens.
+
+        This is the apples-to-apples answer to Piotr's batch baselines:
+        instead of feeding the dialogue turn-by-turn through extract_patches
+        (DSPM's per-turn streaming mode), compress the whole passage as one
+        unit. Use this when a benchmark gives you the full transcript up
+        front and asks for a fixed-token summary.
+
+        Internally: splits the passage into ~40-word pseudo-patches (type
+        'slot'), runs the normal compress() pipeline at target_tokens, and
+        returns build_context() output. CRR does not apply (no criticals),
+        but the same scoring/dedup/delta machinery runs.
+
+        Example:
+            eng = DSPMEngine(budget=400)
+            ctx = eng.compress_passage(dialogue_text, target_tokens=400)
+            # ctx is a <= 400-token string ready to prepend to a reader LLM
+        """
+        if not full_text or not full_text.strip():
+            return ""
+        target_tokens = max(20, int(target_tokens))
+
+        # Split into ~40-word chunks on sentence boundaries where possible.
+        import re as _re
+        sentences = _re.split(r"(?<=[.!?])\s+", full_text)
+        chunks, buf, wc = [], [], 0
+        for s in sentences:
+            sw = len(s.split())
+            if wc + sw > 40 and buf:
+                chunks.append(" ".join(buf))
+                buf, wc = [s], sw
+            else:
+                buf.append(s); wc += sw
+        if buf:
+            chunks.append(" ".join(buf))
+
+        # Build pseudo-patches of type 'slot' (non-critical, high-priority).
+        # v0.6.4: assign unique slot_keys so _slot_fusion doesn't collapse
+        # them all into one (default _topic_keyword would return same word
+        # for similar sentences).
+        pseudo = []
+        for i, chunk in enumerate(chunks):
+            p = SemanticPatch(
+                patch_id    = f"passage_{i}",
+                turn_index  = i,
+                patch_type  = "slot",
+                payload     = chunk[:200],   # MAX_PAYLOAD_CHARS guard
+            )
+            p.slot_key = f"passage::{i}"     # override default topic-key
+            pseudo.append(p)
+
+        # Temporarily set budget to target_tokens and compress.
+        prev_budget = self.budget
+        try:
+            self.budget = target_tokens
+            selected, _ = self.compress(pseudo, query or "summarise",
+                                        turn_index=len(chunks) - 1)
+            return self.build_context(selected)
+        finally:
+            self.budget = prev_budget
 
     @staticmethod
     def min_budget_for_crr(n_criticals: int) -> int:
@@ -427,8 +459,15 @@ class DSPMEngine:
 
     # ── v4.5 universal tiered critical fit ───────────────────────
     def _fit_criticals(self, selected):
-        """Universal 5-stage compression. NEVER drops a critical.
+        """Universal 6-stage compression. NEVER drops a critical.
 
+        v0.6.4 FIX-5: Stage 0 added — try dense-merge of ORIGINAL payloads
+        FIRST, before any per-patch trim. This eliminates the fragment bug
+        where Stage 1 trimmed every payload to 2 words and then exited,
+        bypassing dense-merge entirely. Stage 1 target_words also raised
+        from max(2,...) to max(5,...) so payloads stay readable.
+
+        Stage 0: dense-merge of original payloads (v0.6.4)
         Stage 1: proportional numeric-first trim (target word count from budget/n)
         Stage 2: iteratively trim longest down to 1 word
         Stage 3: incremental ultra-compact (keyword + numbers + units)
@@ -454,8 +493,23 @@ class DSPMEngine:
                 f"Use DSPMEngine.min_budget_for_crr({n}) to compute the minimum."
             )
 
-        # ── Stage 1: proportional trim ──
-        target_words = max(2, int((limit / n - 4) / 1.4))
+        # ── Stage 0 (v0.6.4): try dense-merge of ORIGINAL payloads first ──
+        # If the per-patch form obviously won't fit (limit/n is small), go
+        # straight to dense-merge on the un-trimmed payloads. This preserves
+        # full payload content semicolon-separated on one line per type,
+        # instead of fragmenting each payload to 2 words.
+        per_patch_estimate = sum(p.token_cost for p in crits)
+        if per_patch_estimate > limit:
+            dense_str = self._synth_dense_str(crits)
+            dense_tok = count_tokens(dense_str)
+            if dense_tok <= limit:
+                self._dense_mode = "dense"
+                return
+            # dense doesn't fit either — fall through to Stage 1 trim,
+            # but at least we tried dense first.
+
+        # ── Stage 1: proportional trim (v0.6.4: max(5,...) not max(2,...)) ──
+        target_words = max(5, int((limit / n - 4) / 1.4))
         for p in crits:
             p.payload = self._trim_numeric_first(p.payload, target_words)
             p.recount()
@@ -464,10 +518,27 @@ class DSPMEngine:
             self._dense_mode = "off"
             return
 
+        # v0.6.4 FIX-5b: try dense-merge of Stage-1-trimmed payloads BEFORE
+        # Stage 2 trims them further to 1 word. Dense mode renders all payloads
+        # semicolon-separated on one line per type, which is far more readable
+        # than 30 individual 1-word fragments.
+        dense_str_s1 = self._synth_dense_str(crits)
+        dense_tok_s1 = count_tokens(dense_str_s1)
+        if dense_tok_s1 <= limit:
+            self._dense_mode = "dense"
+            return
+
         # ── Stage 2: iteratively trim longest ──
+        # v0.6.4: check dense-merge after each trim step; exit as soon as
+        # dense mode fits, instead of trimming all the way to 1 word.
         for _ in range(n * 4):
             if sum(p.token_cost for p in crits) <= limit:
                 break
+            # Check if dense-merge fits at current word counts
+            dense_str_now = self._synth_dense_str(crits)
+            if count_tokens(dense_str_now) <= limit:
+                self._dense_mode = "dense"
+                return
             trimmable = [q for q in crits if len(q.payload.split()) > 1]
             if not trimmable:
                 break
@@ -476,6 +547,12 @@ class DSPMEngine:
                 tgt.payload, max(1, len(tgt.payload.split()) - 1)
             )
             tgt.recount()
+
+        # Final dense-merge check after Stage 2 completes
+        dense_str_s2 = self._synth_dense_str(crits)
+        if count_tokens(dense_str_s2) <= limit:
+            self._dense_mode = "dense"
+            return
 
         if sum(p.token_cost for p in crits) <= limit:
             self._dense_mode = "off"
@@ -554,23 +631,3 @@ class DSPMEngine:
                 words.append(f"[{tag}]")
                 words.extend(p.payload for p in grp)
         return " ".join(words)
-
-
-# v0.6.0: numpy fallback for cosine_similarity when sklearn not installed
-def _cosine_fallback(a, b):
-    """Pure numpy cosine similarity. Used when sklearn is not available."""
-    import numpy as np
-    if isinstance(a, list):
-        a = np.array(a)
-    if isinstance(b, list):
-        b = np.array(b)
-    dot = np.dot(a.flatten(), b.flatten())
-    na = np.linalg.norm(a)
-    nb = np.linalg.norm(b)
-    if na == 0 or nb == 0:
-        return np.array([[0.0]])
-    return np.array([[dot / (na * nb)]])
-
-# Patch cosine_similarity if sklearn not available
-if cosine_similarity is None:
-    cosine_similarity = _cosine_fallback

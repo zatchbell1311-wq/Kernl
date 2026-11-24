@@ -1,4 +1,4 @@
-# dspm/extractor.py - Patch extraction + memory merge (v0.2.3)
+# dspm/extractor.py - Patch extraction + memory merge (v0.6.3)
 import re
 import json
 import time
@@ -15,7 +15,7 @@ class ExtractionError(RuntimeError):
     pass
 
 EXTRACTION_TEMPERATURE  = 0.0
-MAX_EXTRACTION_TOKENS   = 2000
+MAX_EXTRACTION_TOKENS   = 4000  # v0.6.4: was 2000; reasoning models burn tokens on thinking
 API_SLEEP_BETWEEN_CALLS = 0  # v0.2.3: was 2s, now 0 by default
 EXTRACT_DEBUG           = False
 REVISION_OVERLAP = 0.40
@@ -31,25 +31,30 @@ Each object MUST have exactly these keys:
 
 TWO-TIER EXTRACTION RULES:
 
-TIER 1 - CRITICAL (MERGE AGGRESSIVELY, keep TOTAL under 20 across conversation):
-- constraint : THE MOST IMPORTANT hard requirement/limit from this turn. Max 1 per turn.
-               MERGE related constraints into ONE consolidated patch.
-               Across a long conversation, keep TOTAL constraints+decisions under ~20.
-- decision   : THE MOST IMPORTANT architecture-level choice or REVISION from this turn. Max 1 per turn.
+TIER 1 - CRITICAL (protected by CRR guarantee, never dropped by compression):
+- constraint : a hard requirement, limit, threshold, safety rule, medical fact,
+               care instruction, scheduled event, or compliance requirement.
+               Max 3 per turn — extract ALL that are load-bearing, not just the "best" one.
+               Examples: "weight gain 1.7kg in 4 days", "max fee 0.5%", "JWT expires 15min",
+               "echocardiogram scheduled Wednesday 10:30", "patient skipped evening pills Wednesday".
+- decision   : a choice, revision, action item, care decision, medication change,
+               or scheduling decision made during this turn.
+               Max 3 per turn — extract ALL that are load-bearing.
                If a turn REVISES an earlier value, extract ONLY the NEW value, never the old.
-               MERGE related decisions into ONE consolidated patch.
+               Examples: "move diuretic to morning", "nurse to call today",
+               "postpone cataract surgery until fluid levels stabilize".
 
 TIER 2 - NON-CRITICAL (extract ALL that apply):
 - slot       : slot-value pairs from user requests. Format: "service.slot = value"
                Extract EVERY slot-value pair the user mentions, even if there are many.
 - code       : technology stack, libraries, APIs, implementation choices
 - equation   : formulas, thresholds, numerical specs (keep every operand and unit)
-- entity     : named systems, tools, organisations, acronyms
+- entity     : named systems, tools, organisations, acronyms, named people
 - structure  : schemas, data formats, workflow steps, architectural patterns
 
-CRITICAL: The max 1 per turn + MERGE rule for [constraint] and [decision] is ESSENTIAL.
-It keeps the critical patch count low enough for the compression engine to maintain
-100% CPI at any budget. Extract ALL slot-value pairs as [slot] instead.
+IMPORTANT: Do NOT cap constraints+decisions at an arbitrary total. The compression
+engine handles deduplication and budget management automatically. Your job is to
+extract every load-bearing fact; the engine decides what fits in the budget.
 
 SLOT EXTRACTION EXAMPLES:
 
@@ -71,6 +76,37 @@ Train slots:
 Taxi slots:
   "Taxi from Ashley Hotel to Dojo Noodle Bar" -> [SLOT] taxi.departure = ashley hotel, [SLOT] taxi.destination = dojo noodle bar
 
+MULTI-PARTY DIALOGUES (3+ speakers):
+When a turn involves multiple speakers (e.g., Agent, Caregiver, Patient in healthcare;
+Doctor, Nurse, Patient in clinical settings; or any 3+ party conversation):
+  1. Prefix each payload with the speaker's name when they state or report a fact:
+     "Julia: weight gain flagged 1.7kg in 4 days"
+     "Marta: cataract surgery postponed to the 24th"
+     "Edward: skipped evening pills Wednesday due to fatigue"
+  2. Attribute caregiver-reported patient facts to the CAREGIVER (they observed it):
+     "Julia: Edward gained 1.7kg, now 85.1kg, deep sock marks on ankles"
+     NOT "Edward: gained 1.7kg" (he didn't report it himself)
+  3. Extract constraints and decisions from ALL speakers, not just "the user":
+     A caregiver reporting a symptom = a constraint.
+     An agent proposing a medication change = a decision.
+     A patient refusing a treatment = a decision.
+  4. Keep speaker names VERBATIM so every fact stays attributable in group conversations.
+  5. For two-party dialogues (user/assistant), the speaker prefix is NOT needed.
+
+CONSTRAINT vs DECISION vs SLOT — classification guide:
+  - constraint = a FACT, RULE, LIMIT, or THRESHOLD that exists (not a choice):
+    "weight gain 1.7kg in 4 days" (medical fact)
+    "max fee 0.5%" (business rule)
+    "echocardiogram at 10:30 Wednesday" (scheduled event)
+    "blood sugar 9.1 on Friday" (measurement)
+  - decision = a CHOICE, ACTION, or REVISION made during the conversation:
+    "move diuretic to morning" (medication change)
+    "nurse to call today about fluid retention" (action item)
+    "postpone surgery until fluid stabilizes" (care decision)
+  - slot = a user REQUEST for a specific service value:
+    "I want a hotel in the east" -> [SLOT] hotel.area = east
+    (If the user is REQUESTING, it's a slot. If they're STATING a fact, it's a constraint.)
+
 OUTPUT FORMAT: raw JSON array only. No markdown fences, no reasoning, no commentary.
 If nothing is extractable, return []."""
 
@@ -83,6 +119,29 @@ logger = logging.getLogger(__name__)
 
 
 # -- JSON parsing helpers --
+def _strip_reasoning(text: str) -> str:
+    """v0.6.4: strip reasoning-model artifacts before JSON parsing.
+
+    Reasoning models (gpt-oss-20b, qwen3, deepseek-r1) often emit:
+      <think>...</think>   <reasoning>...</reasoning>   <analysis>...</analysis>
+      ⁠ reasoning blocks, leading prose ("Let me extract..."), and trailing
+      commentary after the JSON array. This strips all of that so the JSON
+      parser sees a clean array.
+    """
+    # Drop known reasoning tags (case-insensitive, DOTALL)
+    for tag in ("think", "reasoning", "analysis", "reflection", "thought"):
+        text = re.sub(rf"<{tag}\b[^>]*>.*?</{tag}>", "", text,
+                      flags=re.IGNORECASE | re.DOTALL)
+        # Also drop unclosed opening tag to end-of-line (model cut off)
+        text = re.sub(rf"<{tag}\b[^>]*>.*", "", text,
+                      flags=re.IGNORECASE | re.DOTALL)
+    # Drop antml:blocks / ⁠ content (Anthropic / Gemini style)
+    text = re.sub(r"⁠.*?‌", "", text, flags=re.DOTALL)
+    text = re.sub(r"<antml:[^>]+>.*?</antml:[^>]+>", "", text,
+                  flags=re.DOTALL)
+    return text
+
+
 def _strip_code_fences(text: str) -> str:
     text = text.strip()
     m = re.search(r"```(?:json)?\s*(.*?)\s*```", text, re.DOTALL)
@@ -121,7 +180,8 @@ def _repair_json(text: str) -> str:
 def _try_parse_array(raw):
     if raw is None:
         return None
-    text = _strip_code_fences(raw)
+    text = _strip_reasoning(raw)        # v0.6.4: strip reasoning artifacts first
+    text = _strip_code_fences(text)
     try:
         v = json.loads(text)
         if isinstance(v, list):
@@ -244,17 +304,54 @@ def extract_patches(
     )
 
 
+# ── memory merge ───────────────────────────────────────────────────────────
+# v0.6.3: O(N) merge via fingerprint + slot_key indexes.
+# The previous implementation scanned the ENTIRE memory list for every new
+# patch (two O(N) scans per patch -> O(N*M) total). With 100+ criticals and
+# batch pipelines over many dialogues this became the bottleneck after async
+# extraction (Piotr's 32-dialogue runs).
+#
+# Semantics are IDENTICAL to the old version:
+#   1. exact-fingerprint duplicates (against memory AND against patches
+#      already added in this same call) are skipped;
+#   2. a new CRITICAL patch removes memory patches with the same slot_key
+#      whose word-overlap >= REVISION_OVERLAP (revision replaces old value);
+#   3. everything else is appended in order.
+# Removals are done by IDENTITY (is-comparison), never by dataclass __eq__,
+# so two patches with identical fields can never remove each other wrongly.
 def merge_into_memory(memory: List[SemanticPatch], new_patches: List[SemanticPatch]) -> None:
-    """Merge new patches into the global memory list in-place."""
+    """Merge new patches into the global memory list in-place. O(N + M)."""
     CRITICAL_TYPES = {"constraint", "decision"}
+
+    fp_index   = {}   # fingerprint -> patch in memory (first occurrence wins)
+    slot_index = {}   # slot_key   -> [critical patches currently in memory]
+    for m in memory:
+        if m.fingerprint not in fp_index:
+            fp_index[m.fingerprint] = m
+        if m.patch_type in CRITICAL_TYPES:
+            slot_index.setdefault(m.slot_key, []).append(m)
+
+    def _remove_by_identity(lst, item):
+        for i, cand in enumerate(lst):
+            if cand is item:
+                del lst[i]
+                return True
+        return False
+
     for p in new_patches:
-        if any(m.fingerprint == p.fingerprint for m in memory):
+        if p.fingerprint in fp_index:
             continue
         if p.patch_type in CRITICAL_TYPES:
+            group = slot_index.setdefault(p.slot_key, [])
             nw = set(p.payload.lower().split())
-            for m in [q for q in memory
-                      if q.patch_type in CRITICAL_TYPES and q.slot_key == p.slot_key]:
+            for m in list(group):
                 ow = set(m.payload.lower().split())
                 if len(nw & ow) / max(len(nw | ow), 1) >= REVISION_OVERLAP:
-                    memory.remove(m)
+                    _remove_by_identity(group, m)
+                    _remove_by_identity(memory, m)
+                    # a removed patch can no longer answer fingerprint checks
+                    if fp_index.get(m.fingerprint) is m:
+                        del fp_index[m.fingerprint]
+            group.append(p)
+        fp_index[p.fingerprint] = p
         memory.append(p)
