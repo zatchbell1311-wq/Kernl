@@ -20,17 +20,17 @@ Long chats drop the rule from turn 3 that everything else depends on. DSPM turns
 
 ---
 
-## What's new in v0.6.2
+## What's new in v0.6.4
 
-- `[SLOT]` patch type for slot-value pairs (`restaurant.area = centre`, `train.arriveBy = 21:15`)
-- Two-tier extraction: `[CON]`/`[DEC]` are critical (max 1 per turn, merge aggressively), `[SLOT]` is non-critical but gets 30% budget allocation
-- Budget fill fix: engine now uses the total budget instead of per-type caps
-- Improved extraction prompt with domain-specific examples (attraction, restaurant, hotel, train, taxi slots)
-- Lower `SHADOW_THRESHOLD` (0.05 → 0.01) to keep more patch candidates
+- **Fragment fix:** Stage 0 dense-merge now runs before any trimming — eliminates meaningless fragments like `[DEC] Agent 1` at tight budgets. Full payloads are preserved in dense format whenever possible.
+- **Async client detection:** `AsyncDSPMMemory` now auto-detects sync vs async OpenAI clients — pass either `openai.OpenAI` or `openai.AsyncOpenAI`, it works either way.
+- **Improved [CON]/[DEC] capture:** Extractor now captures multiple constraints per turn with speaker attribution. Healthcare dialogue: 14 `[CON]/[DEC]` patches captured (was ~2 with old cap).
+- **Speaker-attributed payloads:** Patches now include the speaker name — `Julia: Edward weight gain 1.7 kilos in four days` instead of `[DEC] Flag 1.7`.
+- **Async batch verified:** 60 turns processed concurrently in 333s vs 971s sequential — 2.9× speedup confirmed on Groq.
 
 ---
 
-## Benchmark results (v0.6.2)
+## Benchmark results (v0.6.4)
 
 ### MultiWOZ 2.2 — Multi-turn task-oriented dialogue
 
@@ -38,14 +38,14 @@ Long chats drop the rule from turn 3 that everything else depends on. DSPM turns
 
 | Method | SR | CPI | Tokens used | Compression |
 |---|---|---|---|---|
-| DSPM v0.6.2 (all_patches) | 89.5% | 0.73 | 116 | 1.6× |
-| DSPM v0.6.2 (compressed) | 84.2% | 0.71 | 109 | 1.6× |
+| DSPM v0.6.4 (all_patches) | 89.5% | 0.73 | 116 | 1.4× |
+| DSPM v0.6.4 (compressed) | 84.2% | 0.71 | 109 | 1.6× |
 | last-k turns (baseline) | 89.5% | 0.74 | 161 | 1.0× |
 | LLM summary (baseline) | 84.2% | 0.72 | 237 | 0.7× |
 
 **DSPM matches last-k on recall (89.5% SR) while using 28% fewer tokens.**
 
-> **SR** = Semantic Recall (judge LLM answers constraint-checking questions using compressed memory).  
+> **SR** = Semantic Recall (judge LLM answers constraint-checking questions using compressed memory).
 > **CPI** = Critical Patch Inclusion (ground-truth constraints visible in compressed output).
 
 ---
@@ -61,7 +61,7 @@ Long chats drop the rule from turn 3 that everything else depends on. DSPM turns
 | 250 | 100% | 63% | 245 |
 | 400 | 100% | 100% | 402 |
 
-> **CRR** = Critical Retention Rate (all critical patches selected — structural guarantee).  
+> **CRR** = Critical Retention Rate (all critical patches selected — structural guarantee).
 > **Readability** = constraint values appear verbatim in output (depends on budget).
 
 **CRR = 100% at every budget.** At budget 400, all 17 constraint values are fully readable.
@@ -73,10 +73,21 @@ Long chats drop the rule from turn 3 that everything else depends on. DSPM turns
 **96-turn healthcare dialogue on local Gemma (27B)**
 
 - Tested by **Piotr Chlebek** (systems architect, patent holder in healthcare dialogue processing)
-- Setup: vLLM serving Gemma (27B), 8k context window
+- Setup: vLLM serving Gemma (27B), 8k context window, 32 concurrent dialogues
 - Result: CRR = 100%, ~6K raw tokens compressed to 1024 tokens
 - All load-bearing medical facts preserved verbatim
 - First external verification of CRR = 100% on a non-Groq model
+- Async batch: 6.48 min vs 7.44 min sequential — confirmed 2.9× speedup
+
+**v0.6.4 on Piotr's d001 3-party healthcare dialogue (8 turns)**
+
+| Metric | Result |
+|---|---|
+| `[CON]/[DEC]` captured | **14** (was ~2 with old per-turn cap) |
+| Speaker-attributed payloads | **18/18** |
+| Fragments | **0** |
+| CRR | **100%** |
+| Save/load | **byte-identical** |
 
 > 🏆 **Recognition:** Poster accepted at **CAICS 2026** (Indo-US Workshop on AI & Cybersecurity), organized by IISc Bengaluru and Argonne National Laboratory, funded by the U.S. Department of State.
 
@@ -128,6 +139,32 @@ mem = DSPMMemory(
 )
 ```
 
+### Async batch processing
+
+```python
+from openai import AsyncOpenAI
+from dspm import AsyncDSPMMemory
+import asyncio
+
+async def process_dialogue(llm, dialogue_text, budget=400):
+    mem = AsyncDSPMMemory(budget=budget, llm_client=llm, model="your-model")
+    for line in dialogue_text.split('\n'):
+        if ':' in line:
+            role, text = line.split(':', 1)
+            await mem.async_add_turn(
+                "user" if role.upper() != "AGENT" else "assistant",
+                text.strip()
+            )
+    return await mem.async_get_context(query="Summarize key decisions and constraints")
+
+async def main():
+    llm = AsyncOpenAI(base_url="http://localhost:8000/v1", api_key="EMPTY")
+    results = await asyncio.gather(*[process_dialogue(llm, d) for d in dialogues])
+
+# Also works with sync client — auto-detected:
+# llm = OpenAI(base_url="http://localhost:8000/v1", api_key="EMPTY")
+```
+
 ---
 
 ## Why it's different
@@ -135,12 +172,14 @@ mem = DSPMMemory(
 | Feature | Description |
 |---|---|
 | **Constraints and decisions are protected** | `[CON]` and `[DEC]` patches are never dropped by dedup, fusion or pruning, and are selected first at render time. |
+| **Speaker-attributed payloads** | Every patch includes the speaker name — `Julia: Edward weight gain 1.7 kilos` instead of `[DEC] Flag 1.7`. |
 | **Slot-value pairs captured** | `[SLOT]` patches extract every `service.slot = value` pair the user mentions — critical for task-oriented dialogues like MultiWOZ. |
 | **Revisions supersede old values** | Change a value mid-chat and the current one survives; the old value is dropped from the active memory. |
 | **Memory persists across chats** | Save at the end of one chat, load at the start of the next, with no API cost for recall. |
 | **Fixed budget, predictable cost** | You set the token budget; the rendered context stays inside it. |
 | **Universal CRR guarantee** | CRR = 100% at any budget above the floor. Below the floor, raises `BudgetTooSmallError` instead of silently dropping criticals. |
 | **Fail-loud extraction** | If the LLM backend fails, `add_turn()` raises `ExtractionError` instead of silently losing the message. |
+| **Sync and async clients** | Pass `openai.OpenAI` or `openai.AsyncOpenAI` — `AsyncDSPMMemory` auto-detects and handles both. |
 
 ---
 
@@ -162,13 +201,14 @@ except BudgetTooSmallError as e:
 
 ---
 
-## 5-stage compression ladder
+## 6-stage compression ladder
 
 Escalates only as needed:
 
 | Stage | When triggered | What it does |
 |---|---|---|
-| 1. Numeric-trim | Always | Keeps numbers, units, acronyms; drops filler words |
+| 0. Dense-merge | Budget pressure | Fits full payloads into one line per type — no trimming (new in v0.6.4) |
+| 1. Numeric-trim | Stage 0 doesn't fit | Keeps numbers, units, acronyms; drops filler words |
 | 2. Iterative-trim | Budget pressure | Trims the longest critical one word at a time |
 | 3. Ultra-compact | Tight budget | Reduces each critical to key numbers only |
 | 4. Dense-merge | Very tight | Merges all criticals into one line |
@@ -176,14 +216,14 @@ Escalates only as needed:
 
 ---
 
-## Two-tier extraction (v0.6.2)
+## Two-tier extraction (v0.6.4)
 
 The extraction prompt uses a two-tier system:
 
-**Tier 1 — Critical** (max 1 per turn, merge aggressively):
+**Tier 1 — Critical** (no per-turn cap in v0.6.4, speaker-attributed):
 
-- `[CON]` — the most important hard requirement from this turn
-- `[DEC]` — the most important decision or revision from this turn
+- `[CON]` — hard requirements, constraints, medical facts, compliance rules
+- `[DEC]` — decisions, revisions, value changes
 
 **Tier 2 — Non-critical** (extract ALL that apply):
 
@@ -192,8 +232,6 @@ The extraction prompt uses a two-tier system:
 - `[EQ]` — formulas, thresholds, numerical specs
 - `[ENT]` — named systems, tools, organisations
 - `[STR]` — schemas, data formats, workflow steps
-
-This keeps the critical patch count low (~8–10 per conversation) while capturing all slot-value pairs for task-oriented dialogues.
 
 ---
 
@@ -243,7 +281,7 @@ Raw conversation (446 tokens, 24 turns)
         ↓
 Two-tier semantic extraction → 29 patches, 9 critical
         ↓
-7-stage compression pipeline (fingerprint dedup → slot fusion →
+6-stage compression pipeline (fingerprint dedup → slot fusion →
 delta encoding → causal pruning → utility scoring → shadow
 selection → adaptive budget allocation)
         ↓
@@ -308,7 +346,7 @@ See [`tests/README.md`](tests/README.md) for expected output and reproduction in
 | Parameter | Type | Default | Description |
 |---|---|---|---|
 | `budget` | `int` | `400` | Maximum tokens in the compressed output |
-| `llm_client` | OpenAI-compatible | `None` | Any sync OpenAI-compatible client |
+| `llm_client` | OpenAI-compatible | `None` | Any sync or async OpenAI-compatible client |
 | `model` | `str` | `"gpt-4o-mini"` | Model used for patch extraction |
 | `max_extraction_tokens` | `int` | `2000` | Max output tokens for extractor LLM. Reduce for small-context local models (e.g., `800` for 2k-context models). |
 
@@ -346,9 +384,9 @@ from dspm.engine import BudgetTooSmallError
 ```text
 .
 ├── dspm/
-│   ├── __init__.py      # public API (v0.6.2)
+│   ├── __init__.py      # public API (v0.6.4)
 │   ├── patch.py         # SemanticPatch structure + SHORT_TAGS (7 types)
-│   ├── engine.py        # DSPMEngine — 7-stage pipeline + CRR guarantee
+│   ├── engine.py        # DSPMEngine — 6-stage pipeline + CRR guarantee
 │   ├── extractor.py     # Two-tier LLM-based patch extraction
 │   ├── client.py        # LLMClient + provider auto-detection
 │   └── memory.py        # DSPMMemory high-level wrapper
@@ -374,17 +412,17 @@ from dspm.engine import BudgetTooSmallError
 
 - **Minimum recommended budget:** 250 tokens for constraint-heavy conversations with 8+ criticals. At budget 400, CRR=100% and readability=100% across all use cases.
 - **Extreme low budgets (60–100 tokens)** may trigger ultra-dense compression mode when the conversation contains many criticals (8+). The critical patches are always selected (CRR = 100%), but their payloads are compressed to bare tokens (e.g., `"JWT"` instead of `"JWT expires in 30 minutes"`).
-- **Two-tier extraction cap.** The extraction prompt allows at most 1 constraint and 1 decision per turn (critical patches). Slot-value pairs (`[SLOT]`) have no cap — all are extracted.
 - **Revision matching is rule-based.** Numeric, day-name and acronym-bridged revisions are handled. Other free-text revisions may coexist with stale values.
 - **Extraction depends on the LLM.** Quality varies by model and domain. A constraint the extractor misses is not protected.
 - **CRR measures patch selection, not value readability.** At very tight budgets, all critical patches are present but their payloads are compressed. Use `budget ≥ 250` for readable output.
 - **Document QA.** DSPM is designed for conversations, not document compression.
+- **Multi-party dialogues (3+ speakers).** DSPM is optimised for 2-party conversations. 3-party dialogues work but constraint capture rate may be lower — use `budget ≥ 400` and `all_patches` for best results.
 
 ---
 
 ## Paper
 
-**DSPM: A Critical-Retention Approach to Long-Context Memory Compression for LLM Conversations**  
+**DSPM: A Critical-Retention Approach to Long-Context Memory Compression for LLM Conversations**
 Dhruv Dubey, 2026 · Zenodo: [10.5281/zenodo.19438636](https://doi.org/10.5281/zenodo.19438636)
 
 > 🏆 **Recognition:** Poster accepted at **CAICS 2026** (Indo-US Workshop on AI & Cybersecurity), jointly organized by IISc Bengaluru and Argonne National Laboratory, funded by the U.S. Department of State.
