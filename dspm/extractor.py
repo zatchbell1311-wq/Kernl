@@ -222,8 +222,12 @@ def extract_patches(
         f"CURRENT TURN INDEX: {turn_index} (use it in patch_id)\n"
         f"CURRENT TURN:\n{turn_text}"
     )
-    backoff = [1, 2, 5]  # v0.2.3: single retry layer, 3 attempts total
-    for attempt in range(3):
+    # v0.6.5: Rate-limit-aware backoff. Groq OTPM (output tokens per minute)
+    # resets every 60 seconds, so a 5-second retry hits the same rate-limited
+    # window. Detect "per minute" in error messages and wait 60s.
+    backoff = [1, 2, 5, 30, 60]  # v0.6.5: extended for rate limits
+    max_attempts = 5             # v0.6.5: was 3, now 5 for rate-limit recovery
+    for attempt in range(max_attempts):
         try:
             response = llm_client.chat(
                 messages=[
@@ -237,11 +241,25 @@ def extract_patches(
         except FatalBackendError:
             raise  # Auth errors fail immediately, no retry
         except Exception as e:
+            error_msg = str(e)[:300]
             error_log.append({"dialogue": dialogue_name, "turn": turn_index,
-                              "error_type": "api_error", "message": str(e)[:300]})
+                              "error_type": "api_error", "message": error_msg})
             logger.warning(f"extract_patches turn {turn_index} attempt {attempt} failed: {type(e).__name__}: {str(e)[:200]}")
-            if attempt < 2:
-                time.sleep(backoff[attempt])
+            if attempt < max_attempts - 1:
+                # v0.6.5: detect rate-limit errors and wait longer
+                if "per minute" in error_msg.lower() or "otpm" in error_msg.lower() or "tpm" in error_msg.lower():
+                    wait = 60  # rate limit window is 60 seconds
+                    logger.warning(f"  Rate limit detected — waiting {wait}s for window reset")
+                    time.sleep(wait)
+                elif "per day" in error_msg.lower() or "tpd" in error_msg.lower():
+                    # Daily limit — can't retry, raise immediately
+                    raise ExtractionError(
+                        f"Daily token limit reached for dialogue '{dialogue_name}' turn {turn_index}. "
+                        f"Cannot retry — wait for daily reset."
+                    ) from e
+                else:
+                    wait = backoff[min(attempt, len(backoff) - 1)]
+                    time.sleep(wait)
             continue
 
         raw = (response.choices[0].message.content or "").strip()
@@ -252,8 +270,8 @@ def extract_patches(
             error_log.append({"dialogue": dialogue_name, "turn": turn_index,
                               "error_type": "parse_failure", "message": "JSON parse failed"})
             logger.warning(f"extract_patches turn {turn_index} attempt {attempt}: JSON parse failed")
-            if attempt < 2:
-                time.sleep(backoff[attempt])
+            if attempt < max_attempts - 1:
+                time.sleep(backoff[min(attempt, len(backoff) - 1)])
             continue
 
         patches, seen_fp, skipped = [], set(), 0
@@ -296,10 +314,10 @@ def extract_patches(
         return patches
 
     error_log.append({"dialogue": dialogue_name, "turn": turn_index,
-                      "error_type": "extraction_failure", "message": "All 3 attempts failed"})
-    logger.error(f"extract_patches turn {turn_index}: all 3 attempts failed")
+                      "error_type": "extraction_failure", "message": f"All {max_attempts} attempts failed"})
+    logger.error(f"extract_patches turn {turn_index}: all {max_attempts} attempts failed")
     raise ExtractionError(
-        f"Extraction failed for turn {turn_index} in dialogue '{dialogue_name}' after 3 attempts. "
+        f"Extraction failed for turn {turn_index} in dialogue '{dialogue_name}' after {max_attempts} attempts. "
         f"Check mem.error_log for details. The turn's content was NOT stored."
     )
 

@@ -1,5 +1,5 @@
 """
-dspm — Dynamic Semantic Patch Memory
+dspm -- Dynamic Semantic Patch Memory
 =====================================
 Token-budget compression for long-context LLM conversations.
 Achieves ~80%+ Token Reduction Rate with 100% Critical Patch Inclusion (CPI).
@@ -25,7 +25,7 @@ Quick start
     compressed_context = engine.compress(memory, query="final architecture?", turn_index=len(conversation)-1)
     context_str        = engine.build_context(compressed_context[0])
 
-    # v0.6.4: batch whole-passage compression (apples-to-apples for benchmarks)
+    # v0.6.4: batch whole-passage compression
     ctx = engine.compress_passage(full_dialogue_text, target_tokens=400)
 
     # v0.6.4: async batch extraction with auto sync/async client detection
@@ -34,12 +34,12 @@ Quick start
     import asyncio
     aclient = AsyncOpenAI(api_key="...", base_url="https://api.groq.com/openai/v1")
     amem = AsyncDSPMMemory(budget=600, llm_client=aclient, model="qwen/qwen3.8-27b",
-                           max_concurrency=8)
+                           max_concurrency=2, on_budget_too_small="expand")
     asyncio.run(amem.async_add_turns_batch(dialogue))
     ctx = amem.get_context()
 """
 
-__version__ = "0.6.4"
+__version__ = "0.6.5"
 __author__  = "Dhruv Dubey"
 
 from .patch         import SemanticPatch, count_tokens

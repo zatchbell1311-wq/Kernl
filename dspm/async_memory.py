@@ -109,14 +109,20 @@ class AsyncDSPMMemory:
     """
     def __init__(self, budget: int = 400, llm_client=None, model: str = "gpt-4o-mini",
                  max_concurrency: int = 10,
+                 on_budget_too_small: str = "raise",
                  ctx_window: int = 128_000, response_reserve: int = 4_000,
                  max_extraction_tokens: int = 4000):
         if llm_client is None:
             raise RuntimeError("AsyncDSPMMemory needs an llm_client")
+        if on_budget_too_small not in ("raise", "expand"):
+            raise ValueError(
+                f"on_budget_too_small must be 'raise' or 'expand', got {on_budget_too_small!r}"
+            )
         self.budget        = budget
         self._llm_client   = llm_client
         self._model        = model
         self._max_conc     = max(1, int(max_concurrency))
+        self._on_budget_too_small = on_budget_too_small
         self._ctx_window   = ctx_window
         self._response_reserve = response_reserve
         self._max_extraction_tokens = max_extraction_tokens
@@ -199,7 +205,7 @@ class AsyncDSPMMemory:
                                                     self._turn_index - 1)
                 break
             except BudgetTooSmallError:
-                if attempt == 3:
+                if self._on_budget_too_small != "expand" or attempt == 3:
                     raise
                 n_crit = sum(1 for p in self._memory
                              if p.patch_type in CRITICAL_TYPES)
