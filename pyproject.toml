@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name        = "dspm-memory"
-version     = "0.6.4"
-description = "Dynamic Semantic Patch Memory — token-budget compression for long-context LLM conversations with universal CPI=100% guarantee, sync + async, batch + streaming"
+version     = "0.6.5"
+description = "Dynamic Semantic Patch Memory -- token-budget compression for long-context LLM conversations with universal CPI=100% guarantee, sync + async, batch + streaming, adaptive budget allocation"
 readme      = "README.md"
 license     = { text = "MIT" }
 authors     = [{ name = "Dhruv Dubey", email = "dhruvdubey1311@gmail.com" }]

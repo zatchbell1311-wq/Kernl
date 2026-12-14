@@ -356,6 +356,10 @@ class DSPMEngine:
             key=lambda p: p.utility, reverse=True,
         )
         others       = [p for p in patches if p.patch_type not in CRITICAL_TYPES]
+        # v0.6.5: count slots in the FULL patch list (not just selected) to
+        # detect slot-heavy dialogues for adaptive CRITICAL_SHARE.
+        self._slot_count_full = sum(1 for p in others if p.patch_type == "slot")
+        self._critical_count_full = len(criticals)
         pos_sum      = sum(max(p.utility, 0.0) for p in others) or 1e-9
         kept_others  = [
             p for p in others
@@ -392,9 +396,22 @@ class DSPMEngine:
         if len(words) <= max_words:
             return payload
 
+        # v0.6.5: directional words get HIGH weight so revision direction
+        # is never lost during trimming. Without this, "JWT expiry changed
+        # from 15 to 30 minutes" becomes "JWT 15 30" — both numbers present
+        # but no indication which is current vs superseded.
+        DIRECTIONAL_WORDS = {
+            "changed", "from", "to", "updated", "revised", "superseded",
+            "new", "old", "was", "now", "becomes", "became", "replaced",
+            "previous", "formerly", "earlier", "modified", "adjusted",
+            "moved", "reduced", "increased", "lowered", "raised",
+        }
+
         def weight(i, w):
             s = 0
-            if re.search(r"\d", w):         s += 2
+            low = w.lower().rstrip(".,;:!?")
+            if low in DIRECTIONAL_WORDS:    s += 4  # directional words highest priority
+            if re.search(r"\d", w):         s += 3  # numbers (v0.6.5: was 2, raised to beat acronyms)
             if "%" in w or w.isupper():     s += 1
             if w[:1].isupper():             s += 1
             return (s, -i)
@@ -481,8 +498,25 @@ class DSPMEngine:
         if not crits:
             return
 
-        n     = len(crits)
-        limit = max(8, int(self.budget * CRITICAL_SHARE))
+        n = len(crits)
+
+        # v0.6.5: Adaptive CRITICAL_SHARE — detect dialogue type
+        # Uses slot/critical counts from the FULL patch list (set in
+        # _shadow_select), not from `selected` (which only has criticals
+        # at this point).
+        slot_count = getattr(self, "_slot_count_full", 0)
+        crit_count_full = getattr(self, "_critical_count_full", n)
+        if slot_count > crit_count_full * 2:
+            # Slot-heavy dialogue (MultiWOZ): answers live in [SLOT]
+            critical_share = 0.5
+        elif slot_count > crit_count_full:
+            # Mixed: moderate sharing
+            critical_share = 0.7
+        else:
+            # Constraint-heavy: criticals get full budget
+            critical_share = CRITICAL_SHARE
+
+        limit = max(8, int(self.budget * critical_share))
         floor = self._floor_for(n)   # absolute minimum for CRR=100%
 
         # If even ultra-dense can't fit, raise — never silently drop.
