@@ -32,7 +32,7 @@ DSPM works on text, before the model: no training, no GPU, nothing inside the mo
 
 ## Status: read this first
 
-0.7.0 is a rewrite of 0.6.5, made after an independent audit. [CHANGES.md](CHANGES.md)
+0.7.0 is a rewrite of 0.6.5, made after an independent audit. [CHANGES.md](https://github.com/zatchbell1311-wq/Kernl/blob/main/CHANGES.md)
 maps every audit finding to what changed. 0.7.1 added a Claude Code hook. 0.8.0 added the `dspm`
 command (keys, `doctor`, one-step hook install). 0.9.0 answers an external review (DialogKit and
 vLLM tests by Piotr Chlebek): a plain [problem statement](#the-problem-it-solves), multi-party
@@ -490,7 +490,7 @@ python bench/compare.py --dataset long --model openai/gpt-oss-120b
 python bench/compare.py --dataset multiwoz -n 20 --max-wait 900   # wait for daily quota to come back instead of stopping
 ```
 
-All results in one picture: [bench/results/dspm-0.9.0-all-results.png](bench/results/dspm-0.9.0-all-results.png).
+All results in one picture: [bench/results/dspm-0.9.0-all-results.png](https://raw.githubusercontent.com/zatchbell1311-wq/Kernl/main/bench/results/dspm-0.9.0-all-results.png).
 
 Results with Groq models (all four systems answered by the same model; DSPM 0.8.0):
 
@@ -647,4 +647,4 @@ Measured on the test machine with the estimator tokenizer:
 
 ## License
 
-MIT. See [LICENSE](LICENSE). Paper: https://doi.org/10.5281/zenodo.19438636
+MIT. See [LICENSE](https://github.com/zatchbell1311-wq/Kernl/blob/main/LICENSE). Paper: https://doi.org/10.5281/zenodo.19438636
