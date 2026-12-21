@@ -1,60 +1,67 @@
 """
-dspm -- Dynamic Semantic Patch Memory
-=====================================
-Token-budget compression for long-context LLM conversations.
-Achieves ~80%+ Token Reduction Rate with 100% Critical Patch Inclusion (CPI).
+dspm - Dynamic Semantic Patch Memory
+====================================
+Token-budgeted conversation memory for LLM applications.
 
-Research paper: https://doi.org/10.5281/zenodo.19438636
-Author: Dhruv Dubey
+Each turn is turned into typed "patches" (constraints, decisions, slots,
+entities, ...) by an LLM; revisions supersede older values instead of piling
+up; and :meth:`DSPMMemory.get_context` renders the current state within a
+hard token budget, never cutting a constraint or decision into fragments.
 
-Quick start
------------
-    import os
-    os.environ["OPENROUTER_API_KEY"] = "YOUR_KEY_HERE"   # or GROQ_API_KEY
+Quick start (Groq or OpenRouter key in the environment)::
 
-    from dspm import DSPMEngine, make_client, extract_patches, merge_into_memory
+    from dspm import DSPMMemory, make_client
 
-    client  = make_client()                  # auto-picks provider + model
-    engine  = DSPMEngine(budget=400)         # token budget for compressed context
-    memory  = []
+    mem = DSPMMemory(budget=400, llm_client=make_client("groq"))   # or "openrouter"
+    mem.add_turn("user", "Never store raw card numbers. Refund window is 14 days.")
+    mem.add_turn("user", "Change the refund window to 30 days.")
+    print(mem.get_context("what is the refund policy?", with_legend=True))
 
-    for turn_idx, (role, text) in enumerate(conversation):
-        patches = extract_patches(text, turn_idx, client)
-        merge_into_memory(memory, patches)
+No third-party packages are required.  ``tiktoken`` (exact cl100k counts) and
+``openai`` (SDK clients) are optional.
 
-    compressed_context = engine.compress(memory, query="final architecture?", turn_index=len(conversation)-1)
-    context_str        = engine.build_context(compressed_context[0])
-
-    # v0.6.4: batch whole-passage compression
-    ctx = engine.compress_passage(full_dialogue_text, target_tokens=400)
-
-    # v0.6.4: async batch extraction with auto sync/async client detection
-    from dspm import AsyncDSPMMemory
-    from openai import AsyncOpenAI
-    import asyncio
-    aclient = AsyncOpenAI(api_key="...", base_url="https://api.groq.com/openai/v1")
-    amem = AsyncDSPMMemory(budget=600, llm_client=aclient, model="qwen/qwen3.8-27b",
-                           max_concurrency=2, on_budget_too_small="expand")
-    asyncio.run(amem.async_add_turns_batch(dialogue))
-    ctx = amem.get_context()
+Paper: https://doi.org/10.5281/zenodo.19438636
 """
 
-__version__ = "0.6.5"
-__author__  = "Dhruv Dubey"
+from ._version import __version__
 
-from .patch         import SemanticPatch, count_tokens
-from .engine        import DSPMEngine, PATCH_TYPES, CRITICAL_TYPES, BudgetTooSmallError
-from .extractor     import extract_patches, merge_into_memory, ExtractionError
-from .client        import LLMClient, FatalBackendError, make_client
-from .memory        import DSPMMemory, CorruptNotebookError
-from .async_memory  import AsyncDSPMMemory
+__author__ = "Dhruv Dubey"
+
+from .errors import (BackendError, BatchExtractionError, BudgetTooSmallError, CorruptMemoryError,
+                     CorruptNotebookError, DSPMError, ExtractionError, FatalBackendError,
+                     JSONGenerationError, RateLimitError, RequestTooLargeError,
+                     ResponseFormatUnsupported, TransientBackendError)
+from .tokens import count_tokens, estimate_tokens, get_default_counter, set_default_counter
+from .patch import CRITICAL_TYPES, PATCH_TYPES, SemanticPatch
+from .merge import merge_into_memory
+from .engine import ContextItem, ContextResult, DSPMEngine
+from .client import (ChatResult, FunctionChatAdapter, LLMClient, OpenAICompatClient, RetryPolicy,
+                     SDKChatClient, ensure_chat_client, make_client)
+from .extractor import (ExtractionResult, aextract_patches, aextract_turn, extract_patches, extract_turn,
+                        parse_items)
+from .memory import TAG_LEGEND, DSPMMemory
+from .async_memory import AsyncDSPMMemory
+from .transcript import parse_transcript
+from .hybrid import HybridMemory
+from .compress import ConsolidateResult, compress_transcript, consolidate
+from .textutil import redact_secrets
 
 __all__ = [
-    "SemanticPatch", "count_tokens",
-    "DSPMEngine", "PATCH_TYPES", "CRITICAL_TYPES", "BudgetTooSmallError",
-    "extract_patches", "merge_into_memory",
-    "LLMClient", "make_client", "FatalBackendError",
-    "DSPMMemory", "CorruptNotebookError",
-    "AsyncDSPMMemory",
-    "ExtractionError",
+    # main API
+    "DSPMMemory", "AsyncDSPMMemory", "HybridMemory", "make_client", "parse_transcript",
+    "compress_transcript", "consolidate", "ConsolidateResult",
+    # building blocks
+    "SemanticPatch", "PATCH_TYPES", "CRITICAL_TYPES", "DSPMEngine", "ContextResult", "ContextItem",
+    "extract_patches", "aextract_patches", "extract_turn", "aextract_turn", "ExtractionResult",
+    "parse_items", "merge_into_memory", "TAG_LEGEND", "redact_secrets",
+    # clients
+    "LLMClient", "OpenAICompatClient", "SDKChatClient", "FunctionChatAdapter", "ChatResult",
+    "RetryPolicy", "ensure_chat_client",
+    # tokens
+    "count_tokens", "estimate_tokens", "get_default_counter", "set_default_counter",
+    # errors
+    "DSPMError", "BudgetTooSmallError", "ExtractionError", "BackendError", "FatalBackendError",
+    "RateLimitError", "TransientBackendError", "ResponseFormatUnsupported", "RequestTooLargeError",
+    "JSONGenerationError", "CorruptMemoryError", "CorruptNotebookError", "BatchExtractionError",
+    "__version__",
 ]

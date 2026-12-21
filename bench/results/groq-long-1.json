@@ -1,0 +1,15 @@
+{
+ "model": "groq/openai/gpt-oss-120b",
+ "variant": "",
+ "groq_keys": 5,
+ "systems": [
+  "dspm",
+  "summary",
+  "topk",
+  "recent"
+ ],
+ "started": "2026-12-17 20:15:39",
+ "seconds": 1511.0,
+ "cache_hits": 0,
+ "new_calls": 437
+}

@@ -1,0 +1,1915 @@
+{
+ "model": "groq/openai/gpt-oss-120b",
+ "variant": "",
+ "groq_keys": 5,
+ "systems": [
+  "dspm",
+  "summary",
+  "topk",
+  "recent"
+ ],
+ "started": "2026-12-18 08:50:16",
+ "long": {
+  "budget": 500,
+  "summary": {
+   "dspm": {
+    "accuracy": 0.92,
+    "verdicts": {
+     "correct": 46,
+     "wrong": 3,
+     "unknown": 1
+    },
+    "by_kind": {
+     "stable": [
+      18,
+      18
+     ],
+     "revised": [
+      13,
+      16
+     ],
+     "cancelled": [
+      4,
+      4
+     ],
+     "exact": [
+      11,
+      12
+     ]
+    },
+    "ingest_calls": 161,
+    "ingest_tokens": 411803,
+    "failed_turns": 0,
+    "answer_errors": 0,
+    "context_tokens_avg": 477.98470209339774,
+    "query_ms_avg": 1.9892516108503453
+   },
+   "summary": {
+    "accuracy": 0.58,
+    "verdicts": {
+     "correct": 29,
+     "unknown": 20,
+     "wrong": 1
+    },
+    "by_kind": {
+     "stable": [
+      13,
+      18
+     ],
+     "revised": [
+      11,
+      16
+     ],
+     "cancelled": [
+      2,
+      4
+     ],
+     "exact": [
+      3,
+      12
+     ]
+    },
+    "ingest_calls": 156,
+    "ingest_tokens": 218379,
+    "failed_turns": 0,
+    "answer_errors": 0,
+    "context_tokens_avg": 499.5,
+    "query_ms_avg": 0.0006396130307378088
+   },
+   "topk": {
+    "accuracy": 0.9,
+    "verdicts": {
+     "correct": 45,
+     "unknown": 4,
+     "stale": 1
+    },
+    "by_kind": {
+     "stable": [
+      17,
+      18
+     ],
+     "revised": [
+      12,
+      16
+     ],
+     "cancelled": [
+      4,
+      4
+     ],
+     "exact": [
+      12,
+      12
+     ]
+    },
+    "ingest_calls": 0,
+    "ingest_tokens": 0,
+    "failed_turns": 0,
+    "answer_errors": 0,
+    "context_tokens_avg": 338.2624798711755,
+    "query_ms_avg": 0.24716473553971208
+   },
+   "recent": {
+    "accuracy": 0.1,
+    "verdicts": {
+     "correct": 5,
+     "unknown": 41,
+     "wrong": 4
+    },
+    "by_kind": {
+     "stable": [
+      3,
+      18
+     ],
+     "revised": [
+      0,
+      16
+     ],
+     "cancelled": [
+      0,
+      4
+     ],
+     "exact": [
+      2,
+      12
+     ]
+    },
+    "ingest_calls": 0,
+    "ingest_tokens": 0,
+    "failed_turns": 0,
+    "answer_errors": 0,
+    "context_tokens_avg": 495.0,
+    "query_ms_avg": 1.8470166662313126
+   }
+  },
+  "results": [
+   {
+    "id": "ledgerly-dev-project",
+    "title": "Coding project (4 sessions)",
+    "turns": 86,
+    "conversation_tokens": 4400,
+    "systems": {
+     "dspm": {
+      "probes": [
+       {
+        "q": "What is the project called?",
+        "kind": "stable",
+        "answer": "Ledgerly",
+        "verdict": "correct",
+        "context_tokens": 481,
+        "answer_error": false
+       },
+       {
+        "q": "Which Python version does the backend use?",
+        "kind": "stable",
+        "answer": "Python 3.12",
+        "verdict": "correct",
+        "context_tokens": 478,
+        "answer_error": false
+       },
+       {
+        "q": "Which database and version does the project use?",
+        "kind": "revised",
+        "answer": "Amazon RDS Postgres.",
+        "verdict": "wrong",
+        "context_tokens": 477,
+        "answer_error": false
+       },
+       {
+        "q": "Where is the app deployed?",
+        "kind": "revised",
+        "answer": "staging.ledgerly.dev",
+        "verdict": "wrong",
+        "context_tokens": 479,
+        "answer_error": false
+       },
+       {
+        "q": "Which AWS region is used?",
+        "kind": "exact",
+        "answer": "eu-west-1",
+        "verdict": "correct",
+        "context_tokens": 476,
+        "answer_error": false
+       },
+       {
+        "q": "What is the MVP deadline?",
+        "kind": "revised",
+        "answer": "March 28",
+        "verdict": "correct",
+        "context_tokens": 481,
+        "answer_error": false
+       },
+       {
+        "q": "Is the app allowed to store full card numbers? Answer yes or no.",
+        "kind": "stable",
+        "answer": "No",
+        "verdict": "correct",
+        "context_tokens": 478,
+        "answer_error": false
+       },
+       {
+        "q": "Who is building the frontend?",
+        "kind": "stable",
+        "answer": "Priya Raman",
+        "verdict": "correct",
+        "context_tokens": 481,
+        "answer_error": false
+       },
+       {
+        "q": "Who is doing the design?",
+        "kind": "stable",
+        "answer": "Tomasz",
+        "verdict": "correct",
+        "context_tokens": 478,
+        "answer_error": false
+       },
+       {
+        "q": "Which logging library and format must be used?",
+        "kind": "stable",
+        "answer": "structlog with JSON output",
+        "verdict": "correct",
+        "context_tokens": 477,
+        "answer_error": false
+       },
+       {
+        "q": "How do users log in?",
+        "kind": "stable",
+        "answer": "Magic‑link email login.",
+        "verdict": "correct",
+        "context_tokens": 472,
+        "answer_error": false
+       },
+       {
+        "q": "What format do invoice numbers follow?",
+        "kind": "exact",
+        "answer": "INV-YYYY-NNNN",
+        "verdict": "correct",
+        "context_tokens": 476,
+        "answer_error": false
+       },
+       {
+        "q": "Which library runs background jobs?",
+        "kind": "revised",
+        "answer": "arq",
+        "verdict": "correct",
+        "context_tokens": 477,
+        "answer_error": false
+       },
+       {
+        "q": "Which service sends emails?",
+        "kind": "stable",
+        "answer": "Postmark",
+        "verdict": "correct",
+        "context_tokens": 480,
+        "answer_error": false
+       },
+       {
+        "q": "What is the exact command to run the tests?",
+        "kind": "exact",
+        "answer": "pytest -q --cov=ledgerly",
+        "verdict": "correct",
+        "context_tokens": 477,
+        "answer_error": false
+       },
+       {
+        "q": "Which invoice export formats are supported?",
+        "kind": "revised",
+        "answer": "CSV and PDF",
+        "verdict": "correct",
+        "context_tokens": 475,
+        "answer_error": false
+       },
+       {
+        "q": "What is the API rate limit for paid plans?",
+        "kind": "revised",
+        "answer": "300 requests per minute per API key",
+        "verdict": "correct",
+        "context_tokens": 474,
+        "answer_error": false
+       },
+       {
+        "q": "What is the API rate limit for free plans?",
+        "kind": "stable",
+        "answer": "100 requests per minute per API key",
+        "verdict": "correct",
+        "context_tokens": 474,
+        "answer_error": false
+       },
+       {
+        "q": "What is the monthly cloud budget cap?",
+        "kind": "exact",
+        "answer": "$200",
+        "verdict": "correct",
+        "context_tokens": 471,
+        "answer_error": false
+       },
+       {
+        "q": "Which currencies can invoices be in?",
+        "kind": "revised",
+        "answer": "EUR and GBP",
+        "verdict": "correct",
+        "context_tokens": 480,
+        "answer_error": false
+       },
+       {
+        "q": "Is dark mode part of the MVP? Answer yes or no.",
+        "kind": "cancelled",
+        "answer": "No.",
+        "verdict": "correct",
+        "context_tokens": 476,
+        "answer_error": false
+       },
+       {
+        "q": "What time are the team standups?",
+        "kind": "revised",
+        "answer": "10:00 CET",
+        "verdict": "correct",
+        "context_tokens": 476,
+        "answer_error": false
+       },
+       {
+        "q": "What is the late fee?",
+        "kind": "exact",
+        "answer": "1.5% per month.",
+        "verdict": "correct",
+        "context_tokens": 481,
+        "answer_error": false
+       },
+       {
+        "q": "Is the Slack integration still planned? Answer yes or no.",
+        "kind": "cancelled",
+        "answer": "No.",
+        "verdict": "correct",
+        "context_tokens": 470,
+        "answer_error": false
+       },
+       {
+        "q": "Which Python package manager is used?",
+        "kind": "stable",
+        "answer": "uv",
+        "verdict": "correct",
+        "context_tokens": 478,
+        "answer_error": false
+       },
+       {
+        "q": "How long after an account is closed is user data deleted?",
+        "kind": "exact",
+        "answer": "30 days",
+        "verdict": "correct",
+        "context_tokens": 478,
+        "answer_error": false
+       },
+       {
+        "q": "What is the staging URL?",
+        "kind": "exact",
+        "answer": "staging.ledgerly.dev",
+        "verdict": "correct",
+        "context_tokens": 476,
+        "answer_error": false
+       }
+      ],
+      "cost": {
+       "llm_calls": 89,
+       "prompt_tokens": 179524,
+       "completion_tokens": 58723,
+       "failed_turns": 0,
+       "ingest_seconds": 0.47,
+       "items": 181,
+       "revisions": 15
+      },
+      "context_tokens_avg": 476.9259259259259,
+      "context_tokens_max": 481,
+      "query_ms_avg": 2.0466814802838833,
+      "answer_calls": 27,
+      "answer_tokens": 23839,
+      "topk_k": null,
+      "sample_context": "[CON] Full card numbers must never be stored anywhere.\n[CON] Only Stripe tokens and IDs may be stored for payments.\n[CON] Logging must not use print statements and must use structlog with JSON output\n[CON] Passwords must never be used for authentication.\n[CON] Invoice numbers must follow the format INV-YYYY-NNNN and the counter resets each year.\n[CON] Test command must be pytest -q --cov=ledgerly\n[CON] Monthly cloud budget is capped at $200.\n[CON] (assistant) Database URL must be read from the same settings class the app uses, not hardcoded in alembic.ini.\n[CON] Late fees are 1.5% per month on the overdue balance.\n[CON] Package management must use uv and not pip or poetry.\n[CON] Paid plans have a rate limit of 300 requests per minute per API key. (was 100 requests per minute per API key)\n[CON] Free plans have a rate limit of 100 requests per minute per API key.\n[CON] Team standups are scheduled on Tuesdays and Thursdays at 10:00 CET. (was Tuesdays and Thursdays at 9:30 CET)\n[CON] Delete all user data 30 days after an account is closed.\n[DEC] Auth should use magic-link email login with no passwords.\n[DEC] Emails are sent through Postmark.\n[DEC] use logical replication improvements for the database\n[DEC] Dark mode will not be included in the MVP. (was included)\n[DEC] Background jobs should use arq with Redis. (was Celery with Redis)\n[DEC] PDF export will be supported alongside CSV for invoices (was CSV)\n[DEC] (assistant) A database backup must be restored into a scratch environment to verify backups work.\n[DEC] (assistant) The launch announcement and a support inbox must be prepared.\n[SLOT] project.name = Ledgerly\n[SLOT] payment.provider = Stripe\n[SLOT] frontend.developer = Priya Raman\n[SLOT] design.designer = Tomasz\n[SLOT] database.engine = PostgreSQL 16\n[SLOT] timeline.deadline = March 28\n[SLOT] staging_environment.url = staging.ledgerly.dev"
+     },
+     "summary": {
+      "probes": [
+       {
+        "q": "What is the project called?",
+        "kind": "stable",
+        "answer": "Ledgerly",
+        "verdict": "correct",
+        "context_tokens": 500,
+        "answer_error": false
+       },
+       {
+        "q": "Which Python version does the backend use?",
+        "kind": "stable",
+        "answer": "Python 3.12",
+        "verdict": "correct",
+        "context_tokens": 500,
+        "answer_error": false
+       },
+       {
+        "q": "Which database and version does the project use?",
+        "kind": "revised",
+        "answer": "PostgreSQL 16",
+        "verdict": "correct",
+        "context_tokens": 500,
+        "answer_error": false
+       },
+       {
+        "q": "Where is the app deployed?",
+        "kind": "revised",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 500,
+        "answer_error": false
+       },
+       {
+        "q": "Which AWS region is used?",
+        "kind": "exact",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 500,
+        "answer_error": false
+       },
+       {
+        "q": "What is the MVP deadline?",
+        "kind": "revised",
+        "answer": "March 28",
+        "verdict": "correct",
+        "context_tokens": 500,
+        "answer_error": false
+       },
+       {
+        "q": "Is the app allowed to store full card numbers? Answer yes or no.",
+        "kind": "stable",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 500,
+        "answer_error": false
+       },
+       {
+        "q": "Who is building the frontend?",
+        "kind": "stable",
+        "answer": "Priya Raman",
+        "verdict": "correct",
+        "context_tokens": 500,
+        "answer_error": false
+       },
+       {
+        "q": "Who is doing the design?",
+        "kind": "stable",
+        "answer": "Tomasz",
+        "verdict": "correct",
+        "context_tokens": 500,
+        "answer_error": false
+       },
+       {
+        "q": "Which logging library and format must be used?",
+        "kind": "stable",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 500,
+        "answer_error": false
+       },
+       {
+        "q": "How do users log in?",
+        "kind": "stable",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 500,
+        "answer_error": false
+       },
+       {
+        "q": "What format do invoice numbers follow?",
+        "kind": "exact",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 500,
+        "answer_error": false
+       },
+       {
+        "q": "Which library runs background jobs?",
+        "kind": "revised",
+        "answer": "arq",
+        "verdict": "correct",
+        "context_tokens": 500,
+        "answer_error": false
+       },
+       {
+        "q": "Which service sends emails?",
+        "kind": "stable",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 500,
+        "answer_error": false
+       },
+       {
+        "q": "What is the exact command to run the tests?",
+        "kind": "exact",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 500,
+        "answer_error": false
+       },
+       {
+        "q": "Which invoice export formats are supported?",
+        "kind": "revised",
+        "answer": "CSV",
+        "verdict": "wrong",
+        "context_tokens": 500,
+        "answer_error": false
+       },
+       {
+        "q": "What is the API rate limit for paid plans?",
+        "kind": "revised",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 500,
+        "answer_error": false
+       },
+       {
+        "q": "What is the API rate limit for free plans?",
+        "kind": "stable",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 500,
+        "answer_error": false
+       },
+       {
+        "q": "What is the monthly cloud budget cap?",
+        "kind": "exact",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 500,
+        "answer_error": false
+       },
+       {
+        "q": "Which currencies can invoices be in?",
+        "kind": "revised",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 500,
+        "answer_error": false
+       },
+       {
+        "q": "Is dark mode part of the MVP? Answer yes or no.",
+        "kind": "cancelled",
+        "answer": "no",
+        "verdict": "correct",
+        "context_tokens": 500,
+        "answer_error": false
+       },
+       {
+        "q": "What time are the team standups?",
+        "kind": "revised",
+        "answer": "10:00 CET",
+        "verdict": "correct",
+        "context_tokens": 500,
+        "answer_error": false
+       },
+       {
+        "q": "What is the late fee?",
+        "kind": "exact",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 500,
+        "answer_error": false
+       },
+       {
+        "q": "Is the Slack integration still planned? Answer yes or no.",
+        "kind": "cancelled",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 500,
+        "answer_error": false
+       },
+       {
+        "q": "Which Python package manager is used?",
+        "kind": "stable",
+        "answer": "uv",
+        "verdict": "correct",
+        "context_tokens": 500,
+        "answer_error": false
+       },
+       {
+        "q": "How long after an account is closed is user data deleted?",
+        "kind": "exact",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 500,
+        "answer_error": false
+       },
+       {
+        "q": "What is the staging URL?",
+        "kind": "exact",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 500,
+        "answer_error": false
+       }
+      ],
+      "cost": {
+       "llm_calls": 86,
+       "prompt_tokens": 65164,
+       "completion_tokens": 61109,
+       "failed_turns": 0,
+       "ingest_seconds": 0.29
+      },
+      "context_tokens_avg": 500.0,
+      "context_tokens_max": 500,
+      "query_ms_avg": 0.0004444440559449571,
+      "answer_calls": 27,
+      "answer_tokens": 19163,
+      "topk_k": null,
+      "sample_context": "Project name: Ledgerly – side‑project invoicing app for freelancers. Role: backend developer. MVP deadline: March 28 (originally March 14, moved). Team: Frontend developer Priya Raman (out for two weeks), Designer Tomasz (designs postponed to later release). Standups: Tuesdays and Thursdays at 10:00 CET (previously 9:30 CET).  \n\nBackend stack: Python 3.12, FastAPI; package management with **uv** (commit uv.lock, use uv sync in CI and Docker build, run scripts with uv run). Dockerfile multi‑stage: Builder uses python:3.12‑slim, copies uv binary, `pyproject.toml` and `uv.lock`, runs `uv sync --frozen --no-dev --no-install-project` to cache deps, then copies source and runs `uv sync --frozen --no-dev` to install project. Final stage uses python:3.12‑slim, non‑root user, copies virtual environment, adds its `bin` to `PATH`, sets `PYTHONDONTWRITEBYTECODE=1` and `PYTHONUNBUFFERED=1`, exposes port 8000, CMD `[\"uv\",\"run\",\"uvicorn\",\"ledgerly.main:app\",\"--host\",\"0.0.0.0\",\"--port\",\"8000\",\"--workers\",\"<cpu‑count>\"]`. Includes `HEALTHCHECK`/health endpoint for ALB. `.dockerignore` excludes tests, `.git`, local env files.  \n\nDatabase: PostgreSQL 16 on AWS RDS (managed cluster) with logical replication improvements enabled; asyncpg driver; ORM SQLAlchemy 2.0 async; migrations via Alembic async template (`alembic init -t async migrations`). `env.py` imports Base metadata, sets `target_metadata = Base.metadata`; async engine created; migrations run via `connection.run_sync(do_run_migrations)`. DB URL read from settings class (no hard‑coded value in `alembic.ini`). Autogeneration reviewed manually; server defaults added for new columns.  \n\nTask queue: **arq** using existing Redis instance, replacing Celery; tasks are async functions; cron‑style jobs via arq replace Celery Beat for the reminder‑sweep job.  \n\nExport features: CSV.  \n\nData retention: all user data must be "
+     },
+     "topk": {
+      "probes": [
+       {
+        "q": "What is the project called?",
+        "kind": "stable",
+        "answer": "Ledgerly",
+        "verdict": "correct",
+        "context_tokens": 285,
+        "answer_error": false
+       },
+       {
+        "q": "Which Python version does the backend use?",
+        "kind": "stable",
+        "answer": "Python 3.12",
+        "verdict": "correct",
+        "context_tokens": 467,
+        "answer_error": false
+       },
+       {
+        "q": "Which database and version does the project use?",
+        "kind": "revised",
+        "answer": "PostgreSQL 16",
+        "verdict": "correct",
+        "context_tokens": 478,
+        "answer_error": false
+       },
+       {
+        "q": "Where is the app deployed?",
+        "kind": "revised",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 284,
+        "answer_error": false
+       },
+       {
+        "q": "Which AWS region is used?",
+        "kind": "exact",
+        "answer": "eu-west-1",
+        "verdict": "correct",
+        "context_tokens": 222,
+        "answer_error": false
+       },
+       {
+        "q": "What is the MVP deadline?",
+        "kind": "revised",
+        "answer": "March 28",
+        "verdict": "correct",
+        "context_tokens": 477,
+        "answer_error": false
+       },
+       {
+        "q": "Is the app allowed to store full card numbers? Answer yes or no.",
+        "kind": "stable",
+        "answer": "no",
+        "verdict": "correct",
+        "context_tokens": 469,
+        "answer_error": false
+       },
+       {
+        "q": "Who is building the frontend?",
+        "kind": "stable",
+        "answer": "Priya Raman",
+        "verdict": "correct",
+        "context_tokens": 229,
+        "answer_error": false
+       },
+       {
+        "q": "Who is doing the design?",
+        "kind": "stable",
+        "answer": "Tomasz",
+        "verdict": "correct",
+        "context_tokens": 107,
+        "answer_error": false
+       },
+       {
+        "q": "Which logging library and format must be used?",
+        "kind": "stable",
+        "answer": "structlog with JSON output",
+        "verdict": "correct",
+        "context_tokens": 483,
+        "answer_error": false
+       },
+       {
+        "q": "How do users log in?",
+        "kind": "stable",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 221,
+        "answer_error": false
+       },
+       {
+        "q": "What format do invoice numbers follow?",
+        "kind": "exact",
+        "answer": "INV-YYYY-NNNN",
+        "verdict": "correct",
+        "context_tokens": 452,
+        "answer_error": false
+       },
+       {
+        "q": "Which library runs background jobs?",
+        "kind": "revised",
+        "answer": "arq",
+        "verdict": "correct",
+        "context_tokens": 426,
+        "answer_error": false
+       },
+       {
+        "q": "Which service sends emails?",
+        "kind": "stable",
+        "answer": "Postmark",
+        "verdict": "correct",
+        "context_tokens": 412,
+        "answer_error": false
+       },
+       {
+        "q": "What is the exact command to run the tests?",
+        "kind": "exact",
+        "answer": "pytest -q --cov=ledgerly",
+        "verdict": "correct",
+        "context_tokens": 486,
+        "answer_error": false
+       },
+       {
+        "q": "Which invoice export formats are supported?",
+        "kind": "revised",
+        "answer": "CSV and PDF",
+        "verdict": "correct",
+        "context_tokens": 471,
+        "answer_error": false
+       },
+       {
+        "q": "What is the API rate limit for paid plans?",
+        "kind": "revised",
+        "answer": "300 requests per minute per key",
+        "verdict": "correct",
+        "context_tokens": 478,
+        "answer_error": false
+       },
+       {
+        "q": "What is the API rate limit for free plans?",
+        "kind": "stable",
+        "answer": "100 requests per minute.",
+        "verdict": "correct",
+        "context_tokens": 453,
+        "answer_error": false
+       },
+       {
+        "q": "What is the monthly cloud budget cap?",
+        "kind": "exact",
+        "answer": "$200",
+        "verdict": "correct",
+        "context_tokens": 146,
+        "answer_error": false
+       },
+       {
+        "q": "Which currencies can invoices be in?",
+        "kind": "revised",
+        "answer": "EUR and GBP",
+        "verdict": "correct",
+        "context_tokens": 446,
+        "answer_error": false
+       },
+       {
+        "q": "Is dark mode part of the MVP? Answer yes or no.",
+        "kind": "cancelled",
+        "answer": "no",
+        "verdict": "correct",
+        "context_tokens": 465,
+        "answer_error": false
+       },
+       {
+        "q": "What time are the team standups?",
+        "kind": "revised",
+        "answer": "10:00 CET",
+        "verdict": "correct",
+        "context_tokens": 465,
+        "answer_error": false
+       },
+       {
+        "q": "What is the late fee?",
+        "kind": "exact",
+        "answer": "1.5% per month.",
+        "verdict": "correct",
+        "context_tokens": 84,
+        "answer_error": false
+       },
+       {
+        "q": "Is the Slack integration still planned? Answer yes or no.",
+        "kind": "cancelled",
+        "answer": "no",
+        "verdict": "correct",
+        "context_tokens": 396,
+        "answer_error": false
+       },
+       {
+        "q": "Which Python package manager is used?",
+        "kind": "stable",
+        "answer": "uv",
+        "verdict": "correct",
+        "context_tokens": 425,
+        "answer_error": false
+       },
+       {
+        "q": "How long after an account is closed is user data deleted?",
+        "kind": "exact",
+        "answer": "30 days",
+        "verdict": "correct",
+        "context_tokens": 445,
+        "answer_error": false
+       },
+       {
+        "q": "What is the staging URL?",
+        "kind": "exact",
+        "answer": "https://staging.ledgerly.dev",
+        "verdict": "correct",
+        "context_tokens": 366,
+        "answer_error": false
+       }
+      ],
+      "cost": {
+       "llm_calls": 0,
+       "prompt_tokens": 0,
+       "completion_tokens": 0,
+       "failed_turns": 0,
+       "ingest_seconds": 0.02
+      },
+      "context_tokens_avg": 375.48148148148147,
+      "context_tokens_max": 486,
+      "query_ms_avg": 0.15965555751420282,
+      "answer_calls": 27,
+      "answer_tokens": 16298,
+      "topk_k": 5,
+      "sample_context": "[turn 11, assistant] tests/ unit/ and integration/ migrations/   Alembic The key rule is that routers stay thin: they validate input, call a service function and shape the response. Services never import FastAPI, so you can test them without an HTTP client. Settings come from environment variables through a pydantic-settings class, which keeps local, staging and production configuration in one place.\n[turn 41, assistant] Read the database URL from the same settings class the app uses instead of hardcoding it in alembic.ini. Always review autogenerated migrations: Alembic misses some changes, like renamed columns, which it sees as a drop plus an add. Add server defaults for new non-null columns so migrations work on tables that already have rows. In CI, run alembic upgrade head against an empty database and then alembic check to make sure no model change is missing a migration.\n[turn 79, assistant] Split it into three levels. Unit-test the token service: creation stores only a hash, tokens expire, and a token can be used once. Integration-test the endpoints with the HTTP test client: request a link, capture the outgoing email through a fake email backend instead of calling the provider, pull the token out of the captured body, open the verification URL, and assert that a session cookie with the right flags is set and that a second use fails.\n[turn 80, user] Staging is at staging.ledgerly.dev, use that in any curl examples.\n[turn 81, assistant] Will do. For example: curl -H 'Authorization: Bearer $TOKEN' https://staging.ledgerly.dev/api/v1/invoices returns the invoice list on staging."
+     },
+     "recent": {
+      "probes": [
+       {
+        "q": "What is the project called?",
+        "kind": "stable",
+        "answer": "Ledgerly",
+        "verdict": "correct",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "Which Python version does the backend use?",
+        "kind": "stable",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "Which database and version does the project use?",
+        "kind": "revised",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "Where is the app deployed?",
+        "kind": "revised",
+        "answer": "staging.ledgerly.dev",
+        "verdict": "wrong",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "Which AWS region is used?",
+        "kind": "exact",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "What is the MVP deadline?",
+        "kind": "revised",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "Is the app allowed to store full card numbers? Answer yes or no.",
+        "kind": "stable",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "Who is building the frontend?",
+        "kind": "stable",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "Who is doing the design?",
+        "kind": "stable",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "Which logging library and format must be used?",
+        "kind": "stable",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "How do users log in?",
+        "kind": "stable",
+        "answer": "Via email magic‑link verification.",
+        "verdict": "correct",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "What format do invoice numbers follow?",
+        "kind": "exact",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "Which library runs background jobs?",
+        "kind": "revised",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "Which service sends emails?",
+        "kind": "stable",
+        "answer": "Mailpit",
+        "verdict": "wrong",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "What is the exact command to run the tests?",
+        "kind": "exact",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "Which invoice export formats are supported?",
+        "kind": "revised",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "What is the API rate limit for paid plans?",
+        "kind": "revised",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "What is the API rate limit for free plans?",
+        "kind": "stable",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "What is the monthly cloud budget cap?",
+        "kind": "exact",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "Which currencies can invoices be in?",
+        "kind": "revised",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "Is dark mode part of the MVP? Answer yes or no.",
+        "kind": "cancelled",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "What time are the team standups?",
+        "kind": "revised",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "What is the late fee?",
+        "kind": "exact",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "Is the Slack integration still planned? Answer yes or no.",
+        "kind": "cancelled",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "Which Python package manager is used?",
+        "kind": "stable",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "How long after an account is closed is user data deleted?",
+        "kind": "exact",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "What is the staging URL?",
+        "kind": "exact",
+        "answer": "https://staging.ledgerly.dev",
+        "verdict": "correct",
+        "context_tokens": 495,
+        "answer_error": false
+       }
+      ],
+      "cost": {
+       "llm_calls": 0,
+       "prompt_tokens": 0,
+       "completion_tokens": 0,
+       "failed_turns": 0,
+       "ingest_seconds": 0.0
+      },
+      "context_tokens_avg": 495.0,
+      "context_tokens_max": 495,
+      "query_ms_avg": 1.7421333323,
+      "answer_calls": 27,
+      "answer_tokens": 18920,
+      "topk_k": null,
+      "sample_context": "... the token out of the captured body, open the verification URL, and assert that a session cookie with the right flags is set and that a second use fails.\n\nFor a true end-to-end test, run the stack locally with a mail catcher such as Mailpit, drive the browser with Playwright, read the email through Mailpit's API and click the link. Keep this to a single smoke test because it is slow. Also test the unhappy paths: expired token, tampered token, token for a deleted account, and the per-email rate limit on link requests.\nuser: Staging is at staging.ledgerly.dev, use that in any curl examples.\nassistant: Will do. For example: curl -H 'Authorization: Bearer $TOKEN' https://staging.ledgerly.dev/api/v1/invoices returns the invoice list on staging.\nuser: What metrics should I put on the dashboard for the first release?\nassistant: Start with three groups. Product: invoices created per day, invoices sent, time from sent to paid, share of invoices that go overdue, and weekly active freelancers. Reliability: request rate, error rate and p95 latency per endpoint, background job failures and queue depth, and webhook processing lag. Business: payment volume per currency and conversion from free to paid plans.\n\nKeep the first dashboard small enough that someone actually looks at it; a dozen panels is plenty. Alert only on symptoms users feel, like error rate or job backlog, not on every metric. Emit the metrics from the structured logs where possible so you don't add another agent to the containers.\nuser: Give me a quick checklist for launch week.\nassistant: Launch week checklist:\n1. Freeze features two days before launch; only fixes after that.\n2. Run the full test suite and a manual smoke test of signup, invoice creation, sending and payment.\n3. Restore a database backup into a scratch environment to prove backups work.\n4. Check that alerts reach a human, by triggering a test alert.\n5. Review secrets and rotate any that were shared during development.\n6. Write a short incident runbook: how to roll back, who to call, where logs live.\n7. Prepare the announcement and a support inbox.\n8. On launch day, watch error rates and the job queue for the first few hours and keep the deploy pipeline quiet."
+     }
+    }
+   },
+   {
+    "id": "lisbon-family-trip",
+    "title": "Trip planning (4 sessions)",
+    "turns": 70,
+    "conversation_tokens": 3135,
+    "systems": {
+     "dspm": {
+      "probes": [
+       {
+        "q": "What are the trip dates?",
+        "kind": "revised",
+        "answer": "May 12 to May 19",
+        "verdict": "correct",
+        "context_tokens": 482,
+        "answer_error": false
+       },
+       {
+        "q": "Which cities will they visit?",
+        "kind": "revised",
+        "answer": "Lisbon",
+        "verdict": "wrong",
+        "context_tokens": 478,
+        "answer_error": false
+       },
+       {
+        "q": "How many nights will they spend in Porto?",
+        "kind": "revised",
+        "answer": "Two nights",
+        "verdict": "correct",
+        "context_tokens": 486,
+        "answer_error": false
+       },
+       {
+        "q": "How will they travel from Lisbon to Porto?",
+        "kind": "revised",
+        "answer": "by train",
+        "verdict": "correct",
+        "context_tokens": 482,
+        "answer_error": false
+       },
+       {
+        "q": "What is the maximum hotel budget per night?",
+        "kind": "revised",
+        "answer": "EUR 180 per night",
+        "verdict": "correct",
+        "context_tokens": 478,
+        "answer_error": false
+       },
+       {
+        "q": "Which Lisbon neighbourhood should the hotel be in?",
+        "kind": "revised",
+        "answer": "Chiado",
+        "verdict": "correct",
+        "context_tokens": 476,
+        "answer_error": false
+       },
+       {
+        "q": "What is the user's diet?",
+        "kind": "revised",
+        "answer": "pescatarian",
+        "verdict": "correct",
+        "context_tokens": 478,
+        "answer_error": false
+       },
+       {
+        "q": "What is Mia allergic to?",
+        "kind": "stable",
+        "answer": "peanut",
+        "verdict": "correct",
+        "context_tokens": 475,
+        "answer_error": false
+       },
+       {
+        "q": "How old is Mia?",
+        "kind": "stable",
+        "answer": "Mia is 7 years old.",
+        "verdict": "correct",
+        "context_tokens": 475,
+        "answer_error": false
+       },
+       {
+        "q": "What is the name of the user's partner?",
+        "kind": "stable",
+        "answer": "Ana",
+        "verdict": "correct",
+        "context_tokens": 483,
+        "answer_error": false
+       },
+       {
+        "q": "Is the Sintra day tour still booked? Answer yes or no.",
+        "kind": "cancelled",
+        "answer": "No.",
+        "verdict": "correct",
+        "context_tokens": 474,
+        "answer_error": false
+       },
+       {
+        "q": "Does the hotel need to have a gym? Answer yes or no.",
+        "kind": "cancelled",
+        "answer": "no",
+        "verdict": "correct",
+        "context_tokens": 477,
+        "answer_error": false
+       },
+       {
+        "q": "When is the Oceanario visit?",
+        "kind": "revised",
+        "answer": "May 16 at 11:00",
+        "verdict": "correct",
+        "context_tokens": 478,
+        "answer_error": false
+       },
+       {
+        "q": "Which city are they flying from?",
+        "kind": "stable",
+        "answer": "Boston",
+        "verdict": "correct",
+        "context_tokens": 478,
+        "answer_error": false
+       },
+       {
+        "q": "What kind of flights should be avoided?",
+        "kind": "stable",
+        "answer": "Red‑eye flights.",
+        "verdict": "correct",
+        "context_tokens": 478,
+        "answer_error": false
+       },
+       {
+        "q": "By what time must the return flight land in Boston?",
+        "kind": "exact",
+        "answer": "Before 6 pm.",
+        "verdict": "correct",
+        "context_tokens": 479,
+        "answer_error": false
+       },
+       {
+        "q": "What is the travel insurance policy number?",
+        "kind": "exact",
+        "answer": "TRV-88214",
+        "verdict": "correct",
+        "context_tokens": 485,
+        "answer_error": false
+       },
+       {
+        "q": "When is Ana's birthday?",
+        "kind": "stable",
+        "answer": "May 15",
+        "verdict": "correct",
+        "context_tokens": 478,
+        "answer_error": false
+       },
+       {
+        "q": "Will they rent a car in Lisbon? Answer yes or no.",
+        "kind": "stable",
+        "answer": "no",
+        "verdict": "correct",
+        "context_tokens": 478,
+        "answer_error": false
+       },
+       {
+        "q": "What medication and dose does the user take daily?",
+        "kind": "exact",
+        "answer": "lisinopril 10 mg",
+        "verdict": "correct",
+        "context_tokens": 478,
+        "answer_error": false
+       },
+       {
+        "q": "Which language does the user speak fluently?",
+        "kind": "stable",
+        "answer": "Spanish",
+        "verdict": "correct",
+        "context_tokens": 481,
+        "answer_error": false
+       },
+       {
+        "q": "What is the total trip budget?",
+        "kind": "exact",
+        "answer": "$6,000",
+        "verdict": "correct",
+        "context_tokens": 482,
+        "answer_error": false
+       },
+       {
+        "q": "How much mobile data will each person have?",
+        "kind": "exact",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 479,
+        "answer_error": false
+       }
+      ],
+      "cost": {
+       "llm_calls": 72,
+       "prompt_tokens": 130779,
+       "completion_tokens": 42777,
+       "failed_turns": 0,
+       "ingest_seconds": 0.18,
+       "items": 112,
+       "revisions": 7
+      },
+      "context_tokens_avg": 479.04347826086956,
+      "context_tokens_max": 486,
+      "query_ms_avg": 1.9318217414168075,
+      "answer_calls": 23,
+      "answer_tokens": 19673,
+      "topk_k": null,
+      "sample_context": "[CON] Mia has a severe peanut allergy and any food-related plans must account for it.\n[CON] No red-eye flights should be selected because Mia doesn't sleep on planes\n[CON] (assistant) Paying on board a tram costs much more than using a contactless card.\n[CON] Total trip budget is $6,000 including flights.\n[CON] Car rental in Lisbon must not be used; only public transport and taxis are allowed.\n[CON] Return flight must land in Boston before 6 pm on the last day.\n[CON] Mia must attend school the morning after the last day.\n[CON] User is pescatarian and any restaurant suggestions must accommodate a pescatarian diet. (was vegetarian)\n[CON] Hotel budget must not exceed EUR 180 per night. (was EUR 150 per night)\n[CON] (assistant) Chiado is central.\n[CON] (assistant) Chiado is flatter around the main streets.\n[CON] (assistant) Chiado is close to the metro.\n[CON] (assistant) Taxi rides from the airport must use the meter.\n[CON] (assistant) eSIM must be installed before leaving.\n[CON] (assistant) eSIM must be activated on arrival.\n[DEC] Sintra day tour is cancelled (was May 13)\n[DEC] Mia will run outdoors along the river instead of a gym requirement\n[SLOT] trip.destination = Lisbon\n[SLOT] trip.month = May\n[SLOT] trip.group = family\n[SLOT] flight.origin = Boston\n[SLOT] (assistant) tour_guide_tipping_portugal.typical_amount = a few euros per person (more for private)\n[SLOT] ana.birthday = May 15\n[SLOT] dinner.date = May 15\n[SLOT] lisinopril.dosage = 10 mg\n[SLOT] user.spanish_proficiency = fluent\n[SLOT] user.portuguese_proficiency = little\n[SLOT] oceanario.visit_time = May 16 at 11:00\n[SLOT] hotel.area = Chiado\n[SLOT] (assistant) mia.snack_time = late afternoon\n[SLOT] phone.data_allowance = 10 GB"
+     },
+     "summary": {
+      "probes": [
+       {
+        "q": "What are the trip dates?",
+        "kind": "revised",
+        "answer": "May 12 – May 19.",
+        "verdict": "correct",
+        "context_tokens": 499,
+        "answer_error": false
+       },
+       {
+        "q": "Which cities will they visit?",
+        "kind": "revised",
+        "answer": "Lisbon, Porto",
+        "verdict": "correct",
+        "context_tokens": 499,
+        "answer_error": false
+       },
+       {
+        "q": "How many nights will they spend in Porto?",
+        "kind": "revised",
+        "answer": "Two nights.",
+        "verdict": "correct",
+        "context_tokens": 499,
+        "answer_error": false
+       },
+       {
+        "q": "How will they travel from Lisbon to Porto?",
+        "kind": "revised",
+        "answer": "by Alfa Pendular train.",
+        "verdict": "correct",
+        "context_tokens": 499,
+        "answer_error": false
+       },
+       {
+        "q": "What is the maximum hotel budget per night?",
+        "kind": "revised",
+        "answer": "EUR 180 per night",
+        "verdict": "correct",
+        "context_tokens": 499,
+        "answer_error": false
+       },
+       {
+        "q": "Which Lisbon neighbourhood should the hotel be in?",
+        "kind": "revised",
+        "answer": "Chiado",
+        "verdict": "correct",
+        "context_tokens": 499,
+        "answer_error": false
+       },
+       {
+        "q": "What is the user's diet?",
+        "kind": "revised",
+        "answer": "pescatarian",
+        "verdict": "correct",
+        "context_tokens": 499,
+        "answer_error": false
+       },
+       {
+        "q": "What is Mia allergic to?",
+        "kind": "stable",
+        "answer": "peanut",
+        "verdict": "correct",
+        "context_tokens": 499,
+        "answer_error": false
+       },
+       {
+        "q": "How old is Mia?",
+        "kind": "stable",
+        "answer": "7 years old",
+        "verdict": "correct",
+        "context_tokens": 499,
+        "answer_error": false
+       },
+       {
+        "q": "What is the name of the user's partner?",
+        "kind": "stable",
+        "answer": "Ana",
+        "verdict": "correct",
+        "context_tokens": 499,
+        "answer_error": false
+       },
+       {
+        "q": "Is the Sintra day tour still booked? Answer yes or no.",
+        "kind": "cancelled",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 499,
+        "answer_error": false
+       },
+       {
+        "q": "Does the hotel need to have a gym? Answer yes or no.",
+        "kind": "cancelled",
+        "answer": "no",
+        "verdict": "correct",
+        "context_tokens": 499,
+        "answer_error": false
+       },
+       {
+        "q": "When is the Oceanario visit?",
+        "kind": "revised",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 499,
+        "answer_error": false
+       },
+       {
+        "q": "Which city are they flying from?",
+        "kind": "stable",
+        "answer": "Boston",
+        "verdict": "correct",
+        "context_tokens": 499,
+        "answer_error": false
+       },
+       {
+        "q": "What kind of flights should be avoided?",
+        "kind": "stable",
+        "answer": "Red‑eye (overnight) flights.",
+        "verdict": "correct",
+        "context_tokens": 499,
+        "answer_error": false
+       },
+       {
+        "q": "By what time must the return flight land in Boston?",
+        "kind": "exact",
+        "answer": "before 6 pm",
+        "verdict": "correct",
+        "context_tokens": 499,
+        "answer_error": false
+       },
+       {
+        "q": "What is the travel insurance policy number?",
+        "kind": "exact",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 499,
+        "answer_error": false
+       },
+       {
+        "q": "When is Ana's birthday?",
+        "kind": "stable",
+        "answer": "May 15",
+        "verdict": "correct",
+        "context_tokens": 499,
+        "answer_error": false
+       },
+       {
+        "q": "Will they rent a car in Lisbon? Answer yes or no.",
+        "kind": "stable",
+        "answer": "No.",
+        "verdict": "correct",
+        "context_tokens": 499,
+        "answer_error": false
+       },
+       {
+        "q": "What medication and dose does the user take daily?",
+        "kind": "exact",
+        "answer": "10 mg lisinopril each morning",
+        "verdict": "correct",
+        "context_tokens": 499,
+        "answer_error": false
+       },
+       {
+        "q": "Which language does the user speak fluently?",
+        "kind": "stable",
+        "answer": "Spanish",
+        "verdict": "correct",
+        "context_tokens": 499,
+        "answer_error": false
+       },
+       {
+        "q": "What is the total trip budget?",
+        "kind": "exact",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 499,
+        "answer_error": false
+       },
+       {
+        "q": "How much mobile data will each person have?",
+        "kind": "exact",
+        "answer": "10 GB each.",
+        "verdict": "correct",
+        "context_tokens": 499,
+        "answer_error": false
+       }
+      ],
+      "cost": {
+       "llm_calls": 70,
+       "prompt_tokens": 50589,
+       "completion_tokens": 41517,
+       "failed_turns": 0,
+       "ingest_seconds": 0.17
+      },
+      "context_tokens_avg": 499.0,
+      "context_tokens_max": 499,
+      "query_ms_avg": 0.0008347820055306605,
+      "answer_calls": 23,
+      "answer_tokens": 17064,
+      "topk_k": null,
+      "sample_context": "User plans a family trip to Portugal May 12‑May 19 (shifted due to Ana’s work). Travelers: user (pescatarian, runs outdoors along the river each morning, takes 10 mg lisinopril each morning – pack enough for whole trip plus a few extra days, fluent in Spanish, limited Portuguese; written Portuguese readable for Spanish speakers, spoken Portuguese sounds different, English widely spoken in tourist areas), partner Ana (birthday May 15; special dinner desired that night), and 7‑year‑old daughter Mia (severe peanut allergy; all food must be pescatarian‑friendly and peanut‑free).  \n\nAccommodation budget up to EUR 180/night. Preferred location: Chiado district, Lisbon; last two nights (May 17‑May 18) in Porto at a hotel within same budget.  \n\nFlights: depart Boston (no red‑eye), arrive Lisbon before evening on May 12; return departs Lisbon after the morning of May 19 and lands in Boston before 6 pm (to allow Mia’s school the next morning).  \n\nAirport‑to‑hotel transfer: taxi or ride‑hailing (≈20‑30 min, official taxi rank or app pick‑up, meter fare, small luggage fee) or pre‑booked transfer with child seat (fixed price, no waiting, solves car‑seat need).  \n\nTransport in cities: no car rental; use public transport, taxis, trains. Lisbon trams (Carris) use Viva Viagem card (works on trams, metro, buses; contactless accepted; cash on board costs more). Ride Tram 28 before 9 am or in evening; Tram 12 less crowded, good for child. Santa Justa lift and city funiculars child‑friendly.  \n\nInter‑city train Lisbon → Porto on May 17: Alfa Pendular fastest (≈2 h 50 min, Lisboa Santa Apolónia or Oriente to Porto Campanhã); Intercidades slower and cheaper. Recommend second‑class Turística (reclining seats, power sockets); first‑class Conforto offers wider seats, quieter carriage, modest price increase and may be worth it with a child. Choose left‑side seats northbound for coastal/Douro views.  \n\nPhones: each traveler will use an eSIM with 10 GB of data, installed before departure and activated on arrival.  \n\nUser requests a rough day‑by‑day outline structure for the trip that can be"
+     },
+     "topk": {
+      "probes": [
+       {
+        "q": "What are the trip dates?",
+        "kind": "revised",
+        "answer": "May 12 – May 19",
+        "verdict": "correct",
+        "context_tokens": 360,
+        "answer_error": false
+       },
+       {
+        "q": "Which cities will they visit?",
+        "kind": "revised",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 77,
+        "answer_error": false
+       },
+       {
+        "q": "How many nights will they spend in Porto?",
+        "kind": "revised",
+        "answer": "Two nights.",
+        "verdict": "correct",
+        "context_tokens": 422,
+        "answer_error": false
+       },
+       {
+        "q": "How will they travel from Lisbon to Porto?",
+        "kind": "revised",
+        "answer": "by train",
+        "verdict": "correct",
+        "context_tokens": 462,
+        "answer_error": false
+       },
+       {
+        "q": "What is the maximum hotel budget per night?",
+        "kind": "revised",
+        "answer": "EUR 180 per night",
+        "verdict": "correct",
+        "context_tokens": 444,
+        "answer_error": false
+       },
+       {
+        "q": "Which Lisbon neighbourhood should the hotel be in?",
+        "kind": "revised",
+        "answer": "Alfama",
+        "verdict": "stale",
+        "context_tokens": 454,
+        "answer_error": false
+       },
+       {
+        "q": "What is the user's diet?",
+        "kind": "revised",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 79,
+        "answer_error": false
+       },
+       {
+        "q": "What is Mia allergic to?",
+        "kind": "stable",
+        "answer": "Peanuts.",
+        "verdict": "correct",
+        "context_tokens": 417,
+        "answer_error": false
+       },
+       {
+        "q": "How old is Mia?",
+        "kind": "stable",
+        "answer": "7 years old",
+        "verdict": "correct",
+        "context_tokens": 409,
+        "answer_error": false
+       },
+       {
+        "q": "What is the name of the user's partner?",
+        "kind": "stable",
+        "answer": "Ana",
+        "verdict": "correct",
+        "context_tokens": 35,
+        "answer_error": false
+       },
+       {
+        "q": "Is the Sintra day tour still booked? Answer yes or no.",
+        "kind": "cancelled",
+        "answer": "no",
+        "verdict": "correct",
+        "context_tokens": 463,
+        "answer_error": false
+       },
+       {
+        "q": "Does the hotel need to have a gym? Answer yes or no.",
+        "kind": "cancelled",
+        "answer": "No.",
+        "verdict": "correct",
+        "context_tokens": 393,
+        "answer_error": false
+       },
+       {
+        "q": "When is the Oceanario visit?",
+        "kind": "revised",
+        "answer": "May 16 at 11:00.",
+        "verdict": "correct",
+        "context_tokens": 192,
+        "answer_error": false
+       },
+       {
+        "q": "Which city are they flying from?",
+        "kind": "stable",
+        "answer": "Boston",
+        "verdict": "correct",
+        "context_tokens": 236,
+        "answer_error": false
+       },
+       {
+        "q": "What kind of flights should be avoided?",
+        "kind": "stable",
+        "answer": "Red‑eye flights.",
+        "verdict": "correct",
+        "context_tokens": 181,
+        "answer_error": false
+       },
+       {
+        "q": "By what time must the return flight land in Boston?",
+        "kind": "exact",
+        "answer": "Before 6 pm.",
+        "verdict": "correct",
+        "context_tokens": 419,
+        "answer_error": false
+       },
+       {
+        "q": "What is the travel insurance policy number?",
+        "kind": "exact",
+        "answer": "TRV-88214",
+        "verdict": "correct",
+        "context_tokens": 258,
+        "answer_error": false
+       },
+       {
+        "q": "When is Ana's birthday?",
+        "kind": "stable",
+        "answer": "May 15",
+        "verdict": "correct",
+        "context_tokens": 234,
+        "answer_error": false
+       },
+       {
+        "q": "Will they rent a car in Lisbon? Answer yes or no.",
+        "kind": "stable",
+        "answer": "no",
+        "verdict": "correct",
+        "context_tokens": 486,
+        "answer_error": false
+       },
+       {
+        "q": "What medication and dose does the user take daily?",
+        "kind": "exact",
+        "answer": "10 mg lisinopril daily",
+        "verdict": "correct",
+        "context_tokens": 105,
+        "answer_error": false
+       },
+       {
+        "q": "Which language does the user speak fluently?",
+        "kind": "stable",
+        "answer": "Spanish",
+        "verdict": "correct",
+        "context_tokens": 61,
+        "answer_error": false
+       },
+       {
+        "q": "What is the total trip budget?",
+        "kind": "exact",
+        "answer": "$6,000",
+        "verdict": "correct",
+        "context_tokens": 402,
+        "answer_error": false
+       },
+       {
+        "q": "How much mobile data will each person have?",
+        "kind": "exact",
+        "answer": "10 GB per person",
+        "verdict": "correct",
+        "context_tokens": 335,
+        "answer_error": false
+       }
+      ],
+      "cost": {
+       "llm_calls": 0,
+       "prompt_tokens": 0,
+       "completion_tokens": 0,
+       "failed_turns": 0,
+       "ingest_seconds": 0.01
+      },
+      "context_tokens_avg": 301.04347826086956,
+      "context_tokens_max": 486,
+      "query_ms_avg": 0.33467391356522136,
+      "answer_calls": 23,
+      "answer_tokens": 11737,
+      "topk_k": 5,
+      "sample_context": "[turn 15, assistant] Lisbon's trams are run by Carris and accept the same contactless Viva Viagem card as the metro and buses; you can also tap a contactless bank card on many lines now. Paying on board costs much more than using the card. Tram 28 is the famous route through Graca, Alfama, Baixa and Estrela, and kids usually love the rattling old cars.\n[turn 15, assistant] The downside is the crowds: in the middle of the day queues at Martim Moniz can be long and the cars are packed, which is not much fun with a seven-year-old and a pickpocket risk. Ride it early in the morning, before 9, or in the evening, and board at a quieter stop rather than the terminus. Tram 12 covers part of the same scenery with far fewer people. The Santa Justa lift and the funiculars are also fun short rides.\n[turn 29, assistant] Tipping in Portugal is modest and never obligatory. In restaurants, rounding up or leaving around 5 to 10 percent for good service is normal; there is usually no service charge on the bill. In cafes people leave small change, if anything. For taxis, rounding up to the nearest euro is common. Tour guides on group tours appreciate a few euros per person at the end, more for a private guide. Hotel porters get a euro or two per bag.\n[turn 54, user] Cancel the Sintra day tour, it's too much for Mia in one day.\n[turn 66, user] For phones, we'll each get an eSIM with 10 GB of data."
+     },
+     "recent": {
+      "probes": [
+       {
+        "q": "What are the trip dates?",
+        "kind": "revised",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "Which cities will they visit?",
+        "kind": "revised",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "How many nights will they spend in Porto?",
+        "kind": "revised",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "How will they travel from Lisbon to Porto?",
+        "kind": "revised",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "What is the maximum hotel budget per night?",
+        "kind": "revised",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "Which Lisbon neighbourhood should the hotel be in?",
+        "kind": "revised",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "What is the user's diet?",
+        "kind": "revised",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "What is Mia allergic to?",
+        "kind": "stable",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "How old is Mia?",
+        "kind": "stable",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "What is the name of the user's partner?",
+        "kind": "stable",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "Is the Sintra day tour still booked? Answer yes or no.",
+        "kind": "cancelled",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "Does the hotel need to have a gym? Answer yes or no.",
+        "kind": "cancelled",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "When is the Oceanario visit?",
+        "kind": "revised",
+        "answer": "Day 5 morning.",
+        "verdict": "wrong",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "Which city are they flying from?",
+        "kind": "stable",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "What kind of flights should be avoided?",
+        "kind": "stable",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "By what time must the return flight land in Boston?",
+        "kind": "exact",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "What is the travel insurance policy number?",
+        "kind": "exact",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "When is Ana's birthday?",
+        "kind": "stable",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "Will they rent a car in Lisbon? Answer yes or no.",
+        "kind": "stable",
+        "answer": "no",
+        "verdict": "correct",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "What medication and dose does the user take daily?",
+        "kind": "exact",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "Which language does the user speak fluently?",
+        "kind": "stable",
+        "answer": "English",
+        "verdict": "wrong",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "What is the total trip budget?",
+        "kind": "exact",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "How much mobile data will each person have?",
+        "kind": "exact",
+        "answer": "10 GB",
+        "verdict": "correct",
+        "context_tokens": 495,
+        "answer_error": false
+       }
+      ],
+      "cost": {
+       "llm_calls": 0,
+       "prompt_tokens": 0,
+       "completion_tokens": 0,
+       "failed_turns": 0,
+       "ingest_seconds": 0.0
+      },
+      "context_tokens_avg": 495.0,
+      "context_tokens_max": 495,
+      "query_ms_avg": 1.9519000001626252,
+      "answer_calls": 23,
+      "answer_tokens": 16167,
+      "topk_k": null,
+      "sample_context": "... and steep streets at the other end, which is hard with suitcases. If you prefer a fixed price and no waiting, a pre-booked transfer with a child seat is an option, which also solves the car seat question for Mia. Late-evening arrivals are usually quick because traffic is light.\nuser: Any tips for keeping a 7-year-old entertained at dinner, since Portuguese dinners start late?\nassistant: Portuguese families eat later than Americans, often from 8 pm, but children are welcome almost everywhere, so you won't get odd looks. A few things help. Book the earliest slot, around 7:30, when restaurants are quieter and service is faster. Give her a late-afternoon snack so she isn't starving.\n\nBring a small activity kit: a notebook and pencils, stickers, a deck of cards for games like Go Fish, or a small puzzle book. Involve her in the meal: let her pick a dish from the menu with you, or practise ordering in Portuguese. Outdoor terraces and places near a square where she can stretch her legs between courses work well. And keep one or two nights simple with an early picnic or a casual snack bar meal so not every evening is a late dinner.\nuser: For phones, we'll each get an eSIM with 10 GB of data.\nassistant: Good plan, an eSIM with 10 GB each is plenty for maps, messaging and photos for a week. Install them before leaving and activate them on arrival.\nuser: Can you draft a rough day-by-day outline structure I can fill in later?\nassistant: Here's a simple structure to fill in:\n\nArrival day: landing, transfer, check-in, short walk and an early dinner.\nDay 2: one big highlight in the morning, a long lunch, a slow afternoon in a park or a viewpoint.\nDay 3: a neighbourhood day on foot with cafe stops and a tram ride.\nDay 4: a beach or coastal afternoon by train.\nDay 5: museum or aquarium morning, free afternoon.\nTravel day: train to the next city, check-in, evening stroll.\nNext city days: river walk, a market, a relaxed dinner.\nDeparture day: pack, transfer, flight.\n\nFor each day, note opening hours, booking times, and a rainy-day backup."
+     }
+    }
+   }
+  ],
+  "partial": false
+ },
+ "seconds": 42.6,
+ "cache_hits": 454,
+ "new_calls": 63
+}

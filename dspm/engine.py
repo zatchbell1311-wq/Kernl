@@ -1,667 +1,758 @@
-# dspm/engine.py  --  UNIVERSAL v4.5
-#
-# Goal: CRR = 100% at ANY budget the user sets.
-#
-# Compression ladder (escalates only as far as needed):
-#   Stage 1  proportional numeric-first trim         (target word count from budget/n)
-#   Stage 2  iteratively trim longest down to 1 word
-#   Stage 3  ultra-compact per patch                 (keyword + numbers + units, ~3 tokens)
-#   Stage 4  dense-merge                             (one line per type, semicolon-separated)
-#   Stage 5  ultra-dense                             (single token per critical, ONE line)
-#
-# The absolute physical floor for N criticals is N+4 tokens:
-#   ~1 token per critical payload + 2 tag tokens per type ([CON] + [DEC]).
-# Below that floor it is mathematically impossible to represent N distinct items,
-# so the engine raises a clear BudgetTooSmallError instead of silently dropping CRR.
-#
-# Companion test: tests/test_universal_budgets.py sweeps budgets 10..2000 in steps.
+"""DSPMEngine: choose and render memory under a hard token budget.
+
+Guarantees (with respect to the engine's token counter):
+
+* The returned context never exceeds the budget.  If the active constraints
+  and decisions cannot fit, the engine raises :class:`BudgetTooSmallError`
+  (policy ``"raise"``), grows the budget (``"expand"``), or keeps the most
+  relevant ones and appends an explicit omission line (``"prioritize"``).
+* With ``"expand"`` the larger budget applies to that call only (see
+  ``ContextResult.expanded_from``); the configured budget is not changed.
+* Constraints and decisions are never cut into fragments.  Under pressure the
+  engine first drops "(was X)" lineage, then switches individual items to a
+  compact ``entity attribute: value`` form, which is only used when it keeps
+  the value, its unit and any negation.
+* Only active patches are rendered; superseded values never appear as current.
+
+Layouts: ``"lines"`` (default) renders one tagged line per item; ``"grouped"`` renders sections
+("Rules and conditions:", "Facts:", ...) with one line per subject ("- Mr. Nowak: item; item"),
+which says the same in fewer tokens.  The budget is enforced the same way for both.
+"""
+from __future__ import annotations
+
+import heapq
+import logging
 import re
-import math
-from collections import defaultdict, Counter
-from copy import deepcopy
-# sentence_transformers is imported lazily in _get_embedder() to keep
-# import-time lightweight and allow tests to inject a stub embedder.
-from sklearn.metrics.pairwise import cosine_similarity
+from collections import Counter
+from dataclasses import dataclass, field
+from typing import Dict, Iterable, List, Optional, Tuple
 
-from .patch import SemanticPatch, count_tokens, _tag
+from .errors import BudgetTooSmallError
+from .patch import CRITICAL_TYPES, PATCH_TYPES, SemanticPatch  # noqa: F401 (CRITICAL_TYPES re-exported)
+from .relevance import Embedder, RelevanceScorer
+from .textutil import has_negation
+from .tokens import CachedCounter, TokenCounter
 
-EMBED_MODEL = "all-MiniLM-L6-v2"
+logger = logging.getLogger(__name__)
 
-ALPHA_EMA        = 0.5
-SHADOW_THRESHOLD = 0.05
-RECENCY_LAMBDA   = 0.15
-DELTA_MIN_SAVING = 1
-W_ALIGN, W_DEP, W_RECENCY, W_COST = 0.45, 0.20, 0.15, 0.20
-REVISION_OVERLAP = 0.40
+TYPE_ORDER = {t: i for i, t in enumerate(PATCH_TYPES)}
+TYPE_PRIOR = {"constraint": 1.0, "decision": 0.9, "slot": 0.7, "code": 0.6, "equation": 0.6,
+              "entity": 0.45, "structure": 0.45}
+POLICIES = ("raise", "expand", "prioritize")
+# How items the assistant said are ranked against the user's (see DSPMEngine):
+#   after_user    the user's items first; the assistant's constraints/decisions are not guaranteed a place
+#   weighted      the assistant's items count ASSISTANT_WEIGHT of their utility and are not guaranteed
+#   unguaranteed  the assistant's constraints/decisions are not guaranteed; no other speaker preference
+#   legacy        speaker ignored (dspm <= 0.7.0)
+ASSISTANT_RANKS = ("after_user", "weighted", "unguaranteed", "legacy")
+ASSISTANT_WEIGHT = 0.5
+# Line order of the rendered memory:
+#   type    grouped by type (constraints, decisions, slots, ...), oldest first inside a group
+#   stable  guaranteed items (constraints/decisions) oldest first, then the others oldest first.
+#           New items land at the end of their block, so consecutive contexts share a longer
+#           common beginning: better for provider prompt caches (vLLM prefix cache, OpenAI/Groq caching).
+ORDERS = ("type", "stable")
+LAYOUTS = ("lines", "grouped")
+SECTION_TITLES = {"constraint": "Rules and conditions:", "decision": "Decisions and agreed actions:",
+                  "slot": "Current values:", "entity": "Facts:", "structure": "Structure:",
+                  "code": "Code (reproduce exactly):", "equation": "Formulas:"}
+GROUP_CHUNK = 8                                   # most items on one grouped line
+_UNGROUPED = frozenset({"code", "equation"})      # always one item per line (may hold ";")
+W_RELEVANCE, W_RECENCY, W_TYPE, W_DEPS = 0.55, 0.25, 0.10, 0.10
+# Selection without a query (no question to rank by): spread over subjects and over the
+# conversation, with a weaker recency preference.  An item's score is divided by
+# (1 + ALPHA * items already chosen about the same subject) * (1 + BETA * items from the same part).
+COVERAGE_ALPHA, COVERAGE_BETA, COVERAGE_PARTS = 0.5, 0.3, 8
 
-BASE_BUDGET_FRACTIONS = {
-    "constraint": 0.25,
-    "decision":   0.15,
-    "slot":       0.30,
-    "code":       0.05,
-    "equation":   0.10,
-    "entity":     0.10,
-    "structure":  0.05,
-}
-PATCH_TYPES    = list(BASE_BUDGET_FRACTIONS.keys())
-CRITICAL_TYPES = {"constraint", "decision"}
-CRITICAL_SHARE = 1.0
-
-# Tag overhead in tokens: [CON] + [DEC] = ~4 tokens
-TAG_OVERHEAD_TOKENS = 4
-
-_embedder = None  # lazy-loaded on first use
+_PAREN_RE = re.compile(r"\s*\([^)]*\)")
+_NUM_RE = re.compile(r"\d+(?:[.,:/]\d+)*")
+_WORD_RE = re.compile(r"[a-z][a-z'’-]{2,}")
+_STOP = frozenset("""the and for with that this from was were are has have had his her their its they them
+she him not but who what when where which into onto over under than then also about after before during
+will would should could can may might must been being does did done each very more most some such only
+own same other just""".split())
 
 
-def _get_embedder():
-    global _embedder
-    if _embedder is None:
-        from sentence_transformers import SentenceTransformer
-        _embedder = SentenceTransformer(EMBED_MODEL)
-    return _embedder
+def entity_key(entity: str) -> str:
+    """Grouping key of an entity: "Mr. Nowak (Edward)", "mr. nowak" and "the Mr. Nowak's" match."""
+    e = _PAREN_RE.sub("", (entity or "").replace("_", " ")).strip()
+    e = re.sub(r"(?:'s|’s)$", "", e)
+    e = re.sub(r"^(?:the|a|an)\s+", "", e, flags=re.IGNORECASE)
+    return " ".join(e.lower().split())
 
 
-class BudgetTooSmallError(RuntimeError):
-    """Raised when the budget is physically too small to fit all criticals.
+def _signature(text: str):
+    low = text.lower()
+    return (has_negation(text), frozenset(_NUM_RE.findall(low)),
+            frozenset(w for w in _WORD_RE.findall(low) if w not in _STOP))
 
-    The absolute floor is N_criticals + TAG_OVERHEAD_TOKENS tokens.
-    Below that, N distinct items cannot be represented in N-1 tokens.
-    """
-    pass
+
+def _covered_by(c, s) -> bool:
+    """Whether an item with signature ``c`` adds nothing to one with signature ``s``: same negation,
+    no new number and (almost) no new word."""
+    if c[0] != s[0] or not c[1] <= s[1] or not c[2]:
+        return False
+    share = len(c[2] & s[2]) / len(c[2])
+    return share >= (1.0 if len(c[2]) <= 3 else 0.85)
+
+_State = Tuple[str, bool, str, int]   # (form, lineage, rendered text, tokens)
+
+
+@dataclass
+class ContextItem:
+    patch: SemanticPatch
+    form: str
+    lineage: bool
+    text: str
+    tokens: int
+
+
+@dataclass
+class ContextResult:
+    """Outcome of one :meth:`DSPMEngine.select` call."""
+
+    text: str
+    items: List[ContextItem]
+    tokens: int
+    budget: int
+    omitted_criticals: List[SemanticPatch] = field(default_factory=list)
+    skipped_noncriticals: int = 0
+    mode: str = "full"                 # full | compact | prioritized | empty
+    expanded_from: Optional[int] = None
+    active_criticals: int = 0
+    guaranteed_ids: Optional[frozenset] = None   # ids of the items the budget had to hold (None: all criticals)
+    skipped_duplicates: int = 0        # optional items left out because a chosen item already says them
+    layout: str = "lines"
+
+    @property
+    def selected(self) -> List[SemanticPatch]:
+        return [it.patch for it in self.items]
+
+    @property
+    def critical_rendered(self) -> int:
+        if self.guaranteed_ids is not None:
+            return sum(1 for it in self.items if it.patch.patch_id in self.guaranteed_ids)
+        return sum(1 for it in self.items if it.patch.is_critical)
+
+    @property
+    def critical_coverage(self) -> float:
+        """Share (%) of active constraints/decisions present in the context (each rendered intact)."""
+        if not self.active_criticals:
+            return 100.0
+        return round(100.0 * self.critical_rendered / self.active_criticals, 1)
+
+
+class _LineCost:
+    """Token accounting for ``layout="lines"``: one line per item."""
+
+    def __init__(self, sep: int):
+        self.sep, self.n, self.total = sep, 0, 0
+        self._cur: Dict[int, int] = {}
+
+    def cost(self, p: SemanticPatch, text: str, tokens: int) -> int:
+        return tokens + (self.sep if self.n else 0)
+
+    def add(self, p: SemanticPatch, text: str, tokens: int) -> int:
+        c = self.cost(p, text, tokens)
+        self.n += 1
+        self.total += c
+        self._cur[id(p)] = tokens
+        return c
+
+    def change(self, p: SemanticPatch, text: str, tokens: int) -> int:
+        d = tokens - self._cur[id(p)]
+        self._cur[id(p)] = tokens
+        self.total += d
+        return d
+
+
+class _GroupCost:
+    """Token accounting for ``layout="grouped"``: a section title per type and one line per
+    subject (re-rendered and counted whenever a member is added or changes)."""
+
+    def __init__(self, engine: "DSPMEngine", headers: Dict[tuple, str], okey, sep: int):
+        self.e, self.headers, self.okey, self.sep = engine, headers, okey, sep
+        self.n, self.total = 0, 0
+        self.groups: Dict[tuple, List[list]] = {}
+        self.gcost: Dict[tuple, int] = {}
+        self.sections: Counter = Counter()
+
+    def _tokens(self, g: tuple, members: List[list]) -> int:
+        lines = self.e._group_lines(self.headers.get(g), [(m[1], m[2]) for m in members])
+        return sum(self.e._count(line) + self.sep for line in lines)
+
+    def _section(self, p: SemanticPatch) -> int:
+        if self.sections[p.patch_type]:
+            return 0
+        return self.e._count(SECTION_TITLES[p.patch_type]) + self.sep
+
+    def cost(self, p: SemanticPatch, text: str, tokens: int) -> int:
+        g = self.e._gkey(p, self.headers)
+        members = sorted(self.groups.get(g, []) + [[self.okey(p), p, text]], key=lambda m: m[0])
+        return self._tokens(g, members) - self.gcost.get(g, 0) + self._section(p)
+
+    def add(self, p: SemanticPatch, text: str, tokens: int) -> int:
+        g = self.e._gkey(p, self.headers)
+        c = self.cost(p, text, tokens)
+        if g not in self.groups:
+            self.sections[p.patch_type] += 1
+        members = self.groups.setdefault(g, [])
+        members.append([self.okey(p), p, text])
+        members.sort(key=lambda m: m[0])
+        self.gcost[g] = self._tokens(g, members)
+        self.n += 1
+        self.total += c
+        return c
+
+    def change(self, p: SemanticPatch, text: str, tokens: int) -> int:
+        g = self.e._gkey(p, self.headers)
+        members = self.groups[g]
+        for m in members:
+            if m[1] is p:
+                m[2] = text
+        new = self._tokens(g, members)
+        d = new - self.gcost[g]
+        self.gcost[g] = new
+        self.total += d
+        return d
+
+
+class _Queue:
+    """Candidates in priority order.  ``key(p)`` gives the fixed part of the sort key and
+    ``score(p)`` the score (higher first).  With coverage, a score is divided by how often its
+    subject and its part of the conversation were already chosen (see :data:`COVERAGE_ALPHA`);
+    scores only fall, so a lazily re-scored heap gives the exact greedy order."""
+
+    def __init__(self, items, key, score, cover=None):
+        self._key, self._score, self._cover = key, score, cover
+        self._subj: Counter = Counter()
+        self._part: Counter = Counter()
+        self._heap = [(key(p), -self._current(p), i, p) for i, p in enumerate(items)]
+        heapq.heapify(self._heap)
+
+    def _current(self, p) -> float:
+        base = self._score(p)
+        if self._cover is None:
+            return base
+        subj, part = self._cover(p)
+        return base / ((1 + COVERAGE_ALPHA * self._subj[subj] if subj else 1)
+                       * (1 + COVERAGE_BETA * self._part[part]))
+
+    def __iter__(self):
+        while self._heap:
+            k, neg, i, p = heapq.heappop(self._heap)
+            cur = -self._current(p)
+            if self._cover is not None and cur > neg + 1e-12 and self._heap and \
+                    (k, cur, i) > self._heap[0][:3]:
+                heapq.heappush(self._heap, (k, cur, i, p))
+                continue
+            yield p
+
+    def chosen(self, p) -> None:
+        if self._cover is not None:
+            subj, part = self._cover(p)
+            if subj:
+                self._subj[subj] += 1
+            self._part[part] += 1
+
+
+def _split_sentences(text: str) -> List[str]:
+    parts = re.split(r"(?<=[.!?])\s+|\n+", text)
+    return [p.strip() for p in parts if p and p.strip()]
 
 
 class DSPMEngine:
-    def __init__(self, budget: int = 400):
-        if budget < 1:
-            raise ValueError(f"budget must be >= 1, got {budget}")
-        self.budget    = budget
-        self.ema_query = {t: 0.0 for t in PATCH_TYPES}
-        # Per-compress state:
-        self._dense_mode = "off"   # off | dense | ultra
-        self._last_diag  = {}
+    """Selects and renders active patches within ``budget`` tokens."""
 
-    # ── public API ────────────────────────────────────────────────
-    def compress(self, patches, query: str, turn_index: int):
-        if not patches:
-            return [], {}
-        working = deepcopy(patches)          # never mutate caller's patches
-        diag    = {}
-        self._dense_mode = "off"
-        self._update_ema(query)
-        working, diag["t1_removed"] = self._fingerprint_dedup(working)
-        working, diag["t2_removed"] = self._slot_fusion(working)
-        working, diag["t3_deltas"]  = self._delta_encode(working)
-        working, diag["t4_removed"] = self._causal_prune(working)
-        working                      = self._score_utility(working, query, turn_index)
-        type_budgets                 = self._adaptive_budget()
-        selected, diag["t6_removed"] = self._shadow_select(working, type_budgets)
-        diag["selected_count"] = len(selected)
-        diag["total_tokens"]   = sum(p.token_cost for p in selected)
-        diag["type_budgets"]   = type_budgets
-        diag["dense_mode"]     = self._dense_mode
-        diag["floor_tokens"]   = self._floor_for(len([p for p in patches
-                                                      if p.patch_type in CRITICAL_TYPES]))
-        self._last_diag = diag
-        return selected, diag
+    def __init__(self, budget: int = 400, *, token_counter: Optional[TokenCounter] = None,
+                 embedder: Optional[Embedder] = None, lineage: bool = True,
+                 on_budget_too_small: str = "raise", recency_half_life: float = 8.0,
+                 allow_compact: bool = True, assistant_rank: str = "weighted", order: str = "type",
+                 layout: str = "lines", coverage: bool = True, dedupe: bool = True):
+        if on_budget_too_small not in POLICIES:
+            raise ValueError(f"on_budget_too_small must be one of {POLICIES}, got {on_budget_too_small!r}")
+        if assistant_rank not in ASSISTANT_RANKS:
+            raise ValueError(f"assistant_rank must be one of {ASSISTANT_RANKS}, got {assistant_rank!r}")
+        if order not in ORDERS:
+            raise ValueError(f"order must be one of {ORDERS}, got {order!r}")
+        if layout not in LAYOUTS:
+            raise ValueError(f"layout must be one of {LAYOUTS}, got {layout!r}")
+        self.assistant_rank = assistant_rank
+        self.order = order
+        self.layout = layout
+        self.coverage = bool(coverage)
+        self.dedupe = bool(dedupe)
+        self.budget = budget
+        self.lineage = lineage
+        self.on_budget_too_small = on_budget_too_small
+        self.recency_half_life = float(recency_half_life)
+        self.allow_compact = allow_compact
+        self._count = CachedCounter(token_counter)
+        self._scorer = RelevanceScorer(embedder)
+        self.last_result: Optional[ContextResult] = None
 
-    def build_context(self, patches) -> str:
-        """Build the prompt-context string. Honours dense/ultra-dense modes."""
-        if self._dense_mode == "ultra":
-            # ONE line for ALL criticals: "[C] word1 word2 ... wordN"
-            # plus non-criticals on subsequent lines (if budget allows).
-            crits  = [p for p in patches if p.patch_type in CRITICAL_TYPES]
-            others = [p for p in patches if p.patch_type not in CRITICAL_TYPES]
-            words  = []
-            for ptype in ("constraint", "decision"):
-                grp = [p for p in crits if p.patch_type == ptype]
-                if grp:
-                    tag = "C" if ptype == "constraint" else "D"
-                    words.append(f"[{tag}]")
-                    words.extend(p.payload for p in grp)
-            lines = [" ".join(words)]
-            for p in others:
-                lines.append(p.to_prompt_str())
-            return "\n".join(lines)
+    # ------------------------------------------------------------------ utils
+    def count_tokens(self, text: str) -> int:
+        return self._count(text)
 
-        if self._dense_mode == "dense":
-            # One line per critical type, semicolon-separated payloads.
-            crits  = [p for p in patches if p.patch_type in CRITICAL_TYPES]
-            others = [p for p in patches if p.patch_type not in CRITICAL_TYPES]
-            lines = []
-            for ptype in ("constraint", "decision"):
-                grp = [p for p in crits if p.patch_type == ptype]
-                if grp:
-                    merged = "; ".join(p.payload for p in grp)
-                    lines.append(f"[{_tag(ptype)}] {merged}")
-            for p in others:
-                lines.append(p.to_prompt_str())
-            return "\n".join(lines)
+    def _budget(self) -> int:
+        b = self.budget
+        if isinstance(b, bool) or not isinstance(b, (int, float)) or int(b) < 1:
+            raise ValueError(f"budget must be a positive integer, got {b!r}")
+        return int(b)
 
-        # Normal mode: one line per patch.
-        return "\n".join(p.to_prompt_str() for p in patches)
+    def _sep(self) -> int:
+        return max(1, self._count("\n"))
 
-    def reset_ema(self):
-        self.ema_query = {t: 0.0 for t in PATCH_TYPES}
+    @staticmethod
+    def _from_assistant(p: SemanticPatch) -> bool:
+        return (p.speaker or "").strip().lower() == "assistant"
 
-    # ── v0.6.4 FIX-4: batch whole-passage compression ──────────────
-    def compress_passage(self, full_text: str, target_tokens: int,
-                         query: str = "") -> str:
-        """Compress a raw passage of text into <= target_tokens tokens.
+    def is_guaranteed(self, p: SemanticPatch) -> bool:
+        """Whether the budget must hold ``p`` (a constraint/decision; with ``assistant_rank`` other than
+        ``legacy``, only one the assistant did not say)."""
+        if not p.is_critical:
+            return False
+        return self.assistant_rank == "legacy" or not self._from_assistant(p)
 
-        This is the apples-to-apples answer to Piotr's batch baselines:
-        instead of feeding the dialogue turn-by-turn through extract_patches
-        (DSPM's per-turn streaming mode), compress the whole passage as one
-        unit. Use this when a benchmark gives you the full transcript up
-        front and asks for a fixed-token summary.
+    def score(self, patches: List[SemanticPatch], query: str, turn_index: int) -> None:
+        """Set ``utility`` on each patch: relevance, recency, type prior, dependants.
 
-        Internally: splits the passage into ~40-word pseudo-patches (type
-        'slot'), runs the normal compress() pipeline at target_tokens, and
-        returns build_context() output. CRR does not apply (no criticals),
-        but the same scoring/dedup/delta machinery runs.
+        Without a query and with ``coverage``, recency is weaker: its half-life is at least half
+        the span of the conversation."""
+        has_query = bool(query and query.strip())
+        docs = [p.payload for p in patches]
+        rel = self._scorer.scores(query, docs) if has_query else [0.0] * len(patches)
+        ids = {p.patch_id for p in patches}
+        indeg = Counter(d for p in patches for d in p.dependencies if d in ids)
+        hl = self.recency_half_life
+        if not has_query and self.coverage and hl > 0 and patches:
+            span = turn_index - min(p.turn_index for p in patches)
+            hl = max(hl, span / 2.0)
+        for p, r in zip(patches, rel):
+            age = max(turn_index - p.turn_index, 0)
+            recency = 0.5 ** (age / hl) if hl > 0 else 1.0
+            deps = min(indeg.get(p.patch_id, 0), 3) / 3.0
+            p.utility = (W_RELEVANCE * r + W_RECENCY * recency
+                         + W_TYPE * TYPE_PRIOR[p.patch_type] + W_DEPS * deps)
+            if self.assistant_rank == "weighted" and self._from_assistant(p):
+                p.utility *= ASSISTANT_WEIGHT
 
-        Example:
-            eng = DSPMEngine(budget=400)
-            ctx = eng.compress_passage(dialogue_text, target_tokens=400)
-            # ctx is a <= 400-token string ready to prepend to a reader LLM
-        """
-        if not full_text or not full_text.strip():
-            return ""
-        target_tokens = max(20, int(target_tokens))
+    # -------------------------------------------------------------- rendering
+    def _text(self, p: SemanticPatch, form: str = "full", lineage: bool = False) -> str:
+        if self.layout == "grouped":
+            # code and formulas stay exact: their subject goes in the line header, never cut from the text
+            return p.member_text(form, lineage, names=[] if p.patch_type in _UNGROUPED else None)
+        return p.render(form, lineage)
 
-        # Split into ~40-word chunks on sentence boundaries where possible.
-        import re as _re
-        sentences = _re.split(r"(?<=[.!?])\s+", full_text)
-        chunks, buf, wc = [], [], 0
-        for s in sentences:
-            sw = len(s.split())
-            if wc + sw > 40 and buf:
-                chunks.append(" ".join(buf))
-                buf, wc = [s], sw
+    def _states(self, p: SemanticPatch) -> List[_State]:
+        """Renderings of a critical patch from richest to smallest (strictly cheaper)."""
+        has_lineage = self.lineage and bool(p.meta.get("was"))
+        compact_ok = self.allow_compact and p.compact_form() is not None
+        candidates = []
+        if has_lineage:
+            candidates.append(("full", True))
+        candidates.append(("full", False))
+        if compact_ok:
+            if has_lineage:
+                candidates.append(("compact", True))
+            candidates.append(("compact", False))
+        states: List[_State] = []
+        for form, lineage in candidates:
+            text = self._text(p, form, lineage)
+            tokens = self._count(text)
+            if not states or tokens < states[-1][3]:
+                states.append((form, lineage, text, tokens))
+        return states
+
+    @staticmethod
+    def _group_headers(patches: Iterable[SemanticPatch]) -> Dict[tuple, str]:
+        """Line header of each (type, subject) group: its most frequent spelling, preferring one with
+        a parenthesis ("Mr. Nowak (Edward)"), whose extra name members lose when the subject is cut."""
+        forms: Dict[tuple, Counter] = {}
+        single: Dict[tuple, str] = {}
+        for p in patches:
+            k = entity_key(p.entity)
+            if not k:
+                continue
+            name = p.entity.replace("_", " ").strip()
+            if p.patch_type in _UNGROUPED:
+                single[(p.patch_type, "#" + p.patch_id)] = name
             else:
-                buf.append(s); wc += sw
-        if buf:
-            chunks.append(" ".join(buf))
+                forms.setdefault((p.patch_type, k), Counter())[name] += 1
+        headers = {g: max(c.items(), key=lambda kv: ("(" in kv[0], kv[1], len(kv[0])))[0] for g, c in forms.items()}
+        headers.update(single)
+        return headers
 
-        # Build pseudo-patches of type 'slot' (non-critical, high-priority).
-        # v0.6.4: assign unique slot_keys so _slot_fusion doesn't collapse
-        # them all into one (default _topic_keyword would return same word
-        # for similar sentences).
-        pseudo = []
-        for i, chunk in enumerate(chunks):
-            p = SemanticPatch(
-                patch_id    = f"passage_{i}",
-                turn_index  = i,
-                patch_type  = "slot",
-                payload     = chunk[:200],   # MAX_PAYLOAD_CHARS guard
-            )
-            p.slot_key = f"passage::{i}"     # override default topic-key
-            pseudo.append(p)
+    @staticmethod
+    def _gkey(p: SemanticPatch, headers: Dict[tuple, str]) -> tuple:
+        g = (p.patch_type, entity_key(p.entity)) if p.patch_type not in _UNGROUPED else None
+        return g if g in headers else (p.patch_type, "#" + p.patch_id)
 
-        # Temporarily set budget to target_tokens and compress.
-        prev_budget = self.budget
-        try:
-            self.budget = target_tokens
-            selected, _ = self.compress(pseudo, query or "summarise",
-                                        turn_index=len(chunks) - 1)
-            return self.build_context(selected)
-        finally:
-            self.budget = prev_budget
+    @staticmethod
+    def _group_lines(header: Optional[str], members: List[Tuple[SemanticPatch, str]]) -> List[str]:
+        """Lines of one group: "- header: a; b; (Agent) c", at most GROUP_CHUNK items a line.
+        "(name)" marks a change of speaker inside the line; the user needs no mark until then."""
+        size = GROUP_CHUNK if header else 1      # an item without a subject gets its own line
+        lines = []
+        for start in range(0, len(members), size):
+            parts, prev = [], None
+            for p, text in members[start:start + size]:
+                spk = p.speaker if p.speaker and p.speaker.lower() != "user" else None
+                parts.append(text if spk == prev else f"({spk or 'user'}) {text}")
+                prev = spk
+            body = "; ".join(parts)
+            lines.append(f"- {header}: {body}" if header else f"- {body}")
+        return lines
+
+    def _render_grouped(self, items: List[ContextItem], headers: Dict[tuple, str], okey) -> List[str]:
+        by_type: Dict[str, Dict[tuple, List[ContextItem]]] = {}
+        for it in items:
+            by_type.setdefault(it.patch.patch_type, {}).setdefault(self._gkey(it.patch, headers), []).append(it)
+        lines: List[str] = []
+        for t in PATCH_TYPES:
+            groups = by_type.get(t)
+            if not groups:
+                continue
+            lines.append(SECTION_TITLES[t])
+            for g, its in sorted(groups.items(), key=lambda kv: min(okey(i.patch) for i in kv[1])):
+                its.sort(key=lambda i: okey(i.patch))
+                lines.extend(self._group_lines(headers.get(g), [(i.patch, i.text) for i in its]))
+        return lines
+
+    @staticmethod
+    def _note(k: int, budget: int, required: int) -> str:
+        return f"[!] {k} more constraint/decision item(s) omitted (need {required} tokens)"
+
+    def _accounting(self, headers: Optional[Dict[tuple, str]], okey):
+        if self.layout == "grouped":
+            return _GroupCost(self, headers or {}, okey, self._sep())
+        return _LineCost(self._sep())
+
+    def required_budget(self, patches: Iterable[SemanticPatch]) -> int:
+        """Smallest budget that renders every active constraint/decision intact."""
+        patches = [p for p in patches if p.status == "active"]
+        crit = [p for p in patches if self.is_guaranteed(p)]
+        if not crit:
+            return 1
+        if self.layout == "lines":
+            return sum(self._states(p)[-1][3] for p in crit) + self._sep() * (len(crit) - 1)
+        acct = self._accounting(self._group_headers(patches), lambda p: (p.turn_index, p.patch_id))
+        for p in crit:
+            st = self._states(p)[-1]
+            acct.add(p, st[2], st[3])
+        return max(1, acct.total - self._sep())
 
     @staticmethod
     def min_budget_for_crr(n_criticals: int) -> int:
-        """Conservative lower bound on the budget (in tokens) at which
-        CRR = 100% is achievable AND the context fits within budget.
+        """Rough static estimate (12 tokens per critical).  Prefer :meth:`required_budget`."""
+        return max(1, 12 * int(n_criticals))
 
-        Uses 2.5 tokens per critical (empirical safety margin: payloads like
-        'Fargate', '1000', 'Access' are 2 tokens in cl100k_base; some are 3)
-        + 4 tag overhead.
+    # ------------------------------------------------------------------ main
+    def select(self, patches: Iterable[SemanticPatch], query: str = "",
+               turn_index: Optional[int] = None) -> ContextResult:
+        budget = self._budget()
+        active = [p for p in patches if p.status == "active"]
+        if turn_index is None:
+            turn_index = max((p.turn_index for p in active), default=0)
+        if not active:
+            res = ContextResult("", [], 0, budget, mode="empty", layout=self.layout)
+            self.last_result = res
+            return res
 
-        Below this floor the engine raises BudgetTooSmallError instead of
-        silently dropping criticals or overflowing the budget.
-        """
-        return max(1, int(n_criticals * 2.5) + TAG_OVERHEAD_TOKENS)
+        self.score(active, query, turn_index)
+        seq = {id(p): i for i, p in enumerate(active)}
+        grouped = self.layout == "grouped"
+        headers = self._group_headers(active) if grouped else {}
 
-    def _floor_for(self, n_criticals: int) -> int:
-        return self.min_budget_for_crr(n_criticals)
+        def order_key(p: SemanticPatch):
+            if self.order == "stable":
+                return (0 if self.is_guaranteed(p) else 1, p.turn_index, seq[id(p)])
+            return (TYPE_ORDER[p.patch_type], p.turn_index, seq[id(p)])
 
-    # ── T1 fingerprint dedup ──────────────────────────────────────
-    def _fingerprint_dedup(self, patches):
-        kept, pos_of, removed = [], {}, 0
-        for p in patches:
-            if p.patch_type in CRITICAL_TYPES:
-                kept.append(p)
-                continue
-            idx = pos_of.get(p.fingerprint)
-            if idx is None:
-                pos_of[p.fingerprint] = len(kept)
-                kept.append(p)
+        def member_key(p: SemanticPatch):          # order inside a grouped line
+            return (p.turn_index, seq[id(p)])
+
+        cover = None
+        if self.coverage and not (query and query.strip()):
+            first = min(p.turn_index for p in active)
+            span = max(turn_index - first, 1)
+
+            def cover(p: SemanticPatch):
+                part = min(COVERAGE_PARTS - 1, (p.turn_index - first) * COVERAGE_PARTS // (span + 1))
+                return entity_key(p.entity), part
+
+        crit = [p for p in active if self.is_guaranteed(p)]
+        others = [p for p in active if not self.is_guaranteed(p)]
+        assistant_last = self.assistant_rank == "after_user"
+        sep = self._sep()
+        states: Dict[int, List[_State]] = {id(p): self._states(p) for p in crit}
+        level: Dict[int, int] = {id(p): 0 for p in crit}
+
+        def account(group: List[SemanticPatch]):
+            acct = self._accounting(headers, member_key)
+            for p in group:
+                st = states[id(p)][level[id(p)]]
+                acct.add(p, st[2], st[3])
+            return acct
+
+        def set_level(acct, p: SemanticPatch, j: int) -> int:
+            level[id(p)] = j
+            st = states[id(p)][j]
+            return acct.change(p, st[2], st[3])
+
+        kept = list(crit)
+        omitted: List[SemanticPatch] = []
+        mode = "full"
+        expanded_from: Optional[int] = None
+        original_budget = budget
+        required = 0
+        acct = account(kept)
+        total = acct.total - (sep if kept else 0) if grouped else acct.total
+
+        if crit and total > budget:
+            low_first = sorted(crit, key=lambda p: (p.utility, p.turn_index))
+            for p in low_first:                               # stage A: drop lineage
+                st, i = states[id(p)], level[id(p)]
+                if st[i][1]:
+                    j = next((k for k in range(i + 1, len(st)) if not st[k][1]), i)
+                    total += set_level(acct, p, j)
+                    if total <= budget:
+                        break
+            if total > budget:                                # stage B: compact forms
+                for p in low_first:
+                    st, i = states[id(p)], level[id(p)]
+                    j = len(st) - 1
+                    if j > i:
+                        total += set_level(acct, p, j)
+                        mode = "compact"
+                        if total <= budget:
+                            break
+            if total > budget:
+                for p in crit:
+                    level[id(p)] = len(states[id(p)]) - 1
+                acct = account(crit)
+                required = acct.total - (sep if grouped else 0)
+                policy = self.on_budget_too_small
+                if policy == "raise":
+                    raise BudgetTooSmallError(
+                        f"Budget {budget} cannot hold the {len(crit)} active constraints/decisions "
+                        f"intact; at least {required} tokens are needed.  Increase the budget or use "
+                        f"on_budget_too_small='expand' or 'prioritize'.",
+                        required=required, budget=budget, n_criticals=len(crit))
+                if policy == "expand":
+                    logger.warning("dspm: budget %d too small for %d constraints/decisions; expanded to %d",
+                                   budget, len(crit), required)
+                    expanded_from = budget
+                    budget = required          # this call only; the configured budget is unchanged
+                    total = required
+                    mode = "compact"
+                else:                                         # prioritize
+                    mode = "prioritized"
+                    queue = _Queue(crit, key=lambda p: (0,), cover=cover,
+                                   score=lambda p: p.utility + 1e-9 * (p.turn_index + seq[id(p)] / 1e6))
+                    note_cost = self._count(self._note(len(crit), budget, required)) + sep
+                    acct = self._accounting(headers, member_key)
+                    chosen_ids, used_c, reserve = set(), 0, 0
+                    for p in queue:
+                        if len(chosen_ids) == 1 and not reserve and used_c + note_cost <= budget:
+                            reserve = note_cost   # the omission note outranks all but the top item
+                        st = states[id(p)][-1]
+                        c = acct.cost(p, st[2], st[3])
+                        if used_c + c + reserve <= budget:
+                            acct.add(p, st[2], st[3])
+                            chosen_ids.add(id(p))
+                            used_c += c
+                            queue.chosen(p)
+                    kept = [p for p in crit if id(p) in chosen_ids]
+                    omitted = [p for p in crit if id(p) not in chosen_ids]
+                    total = acct.total
+
+        used = total
+        want_note = bool(omitted)
+        if want_note:
+            note_cost = self._count(self._note(len(omitted), original_budget, required)) + (sep if kept else 0)
+            if used + note_cost <= budget:
+                used += note_cost
             else:
-                if p.turn_index > kept[idx].turn_index:
-                    kept[idx] = p
-                removed += 1
-        return kept, removed
+                want_note = False
 
-    # ── T2 slot fusion ────────────────────────────────────────────
-    def _slot_fusion(self, patches):
-        slots = defaultdict(list)
-        for p in patches:
-            if p.patch_type not in CRITICAL_TYPES:
-                slots[p.slot_key].append(p)
-        winners = {id(max(sl, key=lambda q: (q.utility, q.turn_index))) for sl in slots.values()}
-        fused   = [p for p in patches if p.patch_type in CRITICAL_TYPES or id(p) in winners]
-        return fused, len(patches) - len(fused)
-
-    # ── T3 delta encoding ─────────────────────────────────────────
-    def _delta_encode(self, patches):
-        slot_base, delta_count = {}, 0
-        for p in sorted(patches, key=lambda x: x.turn_index):
-            sk = p.slot_key
-            if p.patch_type in CRITICAL_TYPES or sk not in slot_base:
-                slot_base[sk] = p
-                continue
-            base          = slot_base[sk]
-            delta_payload = self._compute_delta(p.payload, base.payload)
-            if count_tokens(delta_payload) <= p.token_cost - DELTA_MIN_SAVING:
-                p.payload    = delta_payload
-                p.is_delta   = True
-                p.delta_base = base.patch_id
-                p.recount()
-                delta_count += 1
-            slot_base[sk] = p
-        return patches, delta_count
-
-    @staticmethod
-    def _compute_delta(new_text, base_text):
-        nw, bw = set(new_text.lower().split()), set(base_text.lower().split())
-        parts  = []
-        if nw - bw: parts.append("+[" + " ".join(sorted(nw - bw)) + "]")
-        if bw - nw: parts.append("-[" + " ".join(sorted(bw - nw)) + "]")
-        return " ".join(parts) if parts else new_text
-
-    # ── T4 causal prune ───────────────────────────────────────────
-    def _causal_prune(self, patches):
-        id_map   = {p.patch_id: p for p in patches}
-        children = defaultdict(list)
-        for p in patches:
-            for dep in p.dependencies:
-                if dep in id_map:
-                    children[dep].append(p.patch_id)
-        depth, visited = {}, set()
-        queue = [p.patch_id for p in patches if not p.dependencies]
-        for pid in queue:
-            depth[pid] = 0
-        visited.update(queue)
-        while queue:
-            nxt = []
-            for pid in queue:
-                for child in children.get(pid, []):
-                    if child not in visited:
-                        depth[child] = depth[pid] + 1
-                        visited.add(child)
-                        nxt.append(child)
-            queue = nxt
-        pruned, removed = [], 0
-        for p in patches:
-            d = depth.get(p.patch_id, 0)
-            if d > 0 and children.get(p.patch_id) and p.patch_type not in CRITICAL_TYPES:
-                removed += 1
+        # optional items: dependencies of rendered criticals first, then score per token
+        needed = {d for p in kept for d in p.dependencies}
+        text_of: Dict[int, Tuple[str, int]] = {}
+        for p in others:
+            t = self._text(p, "full")
+            text_of[id(p)] = (t, self._count(t))
+        sigs = [_signature(p.payload) for p in kept] if self.dedupe else []
+        queue = _Queue(others, cover=cover,
+                       key=lambda p: (p.patch_id not in needed, assistant_last and self._from_assistant(p)),
+                       score=lambda p: (p.utility / max(text_of[id(p)][1], 1)
+                                        + 1e-9 * p.utility + 1e-12 * p.turn_index))
+        if cover is not None:
+            for p in kept:
+                queue.chosen(p)
+        chosen_others: List[ContextItem] = []
+        skipped = duplicates = 0
+        for p in queue:
+            text, tok = text_of[id(p)]
+            if self.dedupe:
+                sig = _signature(p.payload)
+                if any(_covered_by(sig, s) for s in sigs):
+                    duplicates += 1
+                    continue
+            c = acct.cost(p, text, tok)
+            if used + c <= budget:
+                acct.add(p, text, tok)
+                chosen_others.append(ContextItem(p, "full", False, text, tok))
+                used += c
+                queue.chosen(p)
+                if self.dedupe:
+                    sigs.append(sig)
             else:
-                p.causal_depth = d
-                pruned.append(p)
-        return pruned, removed
+                skipped += 1
 
-    # ── utility scoring ───────────────────────────────────────────
-    def _score_utility(self, patches, query, turn_index):
-        if not patches:
-            return patches
-        texts       = [query] + [p.payload for p in patches]
-        embs        = _get_embedder().encode(texts, show_progress_bar=False)
-        q_emb, p_embs = embs[0], embs[1:]
-        dep_counts  = Counter(dep for p in patches for dep in p.dependencies)
-        max_dep     = max(dep_counts.values(), default=1)
-        max_cost    = max(p.token_cost for p in patches) or 1
-        type_boost  = {
-            "constraint": 0.20, "decision": 0.18, "code": 0.12,
-            "equation":   0.10, "entity":   0.06, "structure": 0.04,
+        # "(was X)" on revised non-critical items, only with budget left over, in fill order:
+        # the marker never displaces an item (the final check below removes markers first)
+        plain_of: Dict[int, ContextItem] = {}
+        if self.lineage:
+            for i, it in enumerate(chosen_others):
+                if not it.patch.meta.get("was"):
+                    continue
+                text = self._text(it.patch, "full", True)
+                tok = self._count(text)
+                before = acct.total
+                d = acct.change(it.patch, text, tok)
+                if used + d <= budget:
+                    used += d
+                    chosen_others[i] = ContextItem(it.patch, "full", True, text, tok)
+                    plain_of[id(chosen_others[i])] = it
+                else:
+                    acct.change(it.patch, it.text, it.tokens)
+                    acct.total = before
+
+        items = [ContextItem(p, *states[id(p)][level[id(p)]]) for p in kept] + chosen_others
+        items.sort(key=lambda it: order_key(it.patch))
+
+        def assemble() -> str:
+            lines = self._render_grouped(items, headers, member_key) if grouped else [it.text for it in items]
+            if want_note and omitted:
+                lines.append(self._note(len(omitted), original_budget, required))
+            return "\n".join(lines)
+
+        text = assemble()
+        tokens = self._count(text)
+        while tokens > budget:       # exact final check against the joined string
+            removable = [it for it in items if not self.is_guaranteed(it.patch)]
+            marked = [it for it in items if id(it) in plain_of]
+            if marked:
+                victim = min(marked, key=lambda it: it.patch.utility)
+                items[items.index(victim)] = plain_of.pop(id(victim))
+            elif removable:
+                victim = min(removable, key=lambda it: it.patch.utility)
+                items.remove(victim)
+                skipped += 1
+            elif want_note:
+                want_note = False
+            elif self.on_budget_too_small == "prioritize" and items:
+                victim = min(items, key=lambda it: it.patch.utility)
+                items.remove(victim)
+                omitted.append(victim.patch)
+                mode = "prioritized"
+            elif self.on_budget_too_small == "expand":
+                expanded_from = expanded_from if expanded_from is not None else original_budget
+                budget = tokens
+                mode = "compact"
+                break
+            else:
+                raise BudgetTooSmallError(
+                    f"Budget {budget} cannot hold the active constraints/decisions intact "
+                    f"({tokens} tokens needed).", required=tokens, budget=budget,
+                    n_criticals=len(crit))
+            text = assemble()
+            tokens = self._count(text)
+
+        res = ContextResult(text=text, items=items, tokens=tokens, budget=budget,
+                            omitted_criticals=omitted, skipped_noncriticals=skipped, mode=mode,
+                            expanded_from=expanded_from, active_criticals=len(crit),
+                            guaranteed_ids=frozenset(p.patch_id for p in crit),
+                            skipped_duplicates=duplicates, layout=self.layout)
+        self.last_result = res
+        return res
+
+    # ------------------------------------------------------------ compat API
+    def compress(self, patches: Iterable[SemanticPatch], query: str = "",
+                 turn_index: Optional[int] = None):
+        """dspm <= 0.6 API: returns ``(selected_patches, diagnostics)``."""
+        res = self.select(patches, query, turn_index)
+        diag = {
+            "mode": res.mode,
+            "dense_mode": {"full": "off", "empty": "off"}.get(res.mode, res.mode),
+            "context_tokens": res.tokens, "budget": res.budget, "n_selected": len(res.items),
+            "critical_rendered": res.critical_rendered, "active_criticals": res.active_criticals,
+            "critical_coverage": res.critical_coverage,
+            "omitted_criticals": [p.patch_id for p in res.omitted_criticals],
+            "skipped_noncriticals": res.skipped_noncriticals,
+            "expanded_from": res.expanded_from, "context": res.text,
         }
-        for i, p in enumerate(patches):
-            cos_sim   = float(cosine_similarity([q_emb], [p_embs[i]])[0][0])
-            align     = cos_sim + type_boost.get(p.patch_type, 0.0)
-            dep_c     = dep_counts.get(p.patch_id, 0) / max_dep
-            recency   = math.exp(-RECENCY_LAMBDA * max(turn_index - p.turn_index, 0))
-            cost_n    = p.token_cost / max_cost
-            p.utility = W_ALIGN * align + W_DEP * dep_c + W_RECENCY * recency - W_COST * cost_n
-        return patches
+        return res.selected, diag
 
-    def _update_ema(self, query):
-        q = query.lower()
-        for t in PATCH_TYPES:
-            self.ema_query[t] = (
-                ALPHA_EMA * (1.0 if t in q else 0.0)
-                + (1 - ALPHA_EMA) * self.ema_query[t]
-            )
+    def build_context(self, selected: Optional[Iterable[SemanticPatch]] = None) -> str:
+        """Render ``selected`` (defaults to the last selection, exactly as chosen)."""
+        last = self.last_result
+        if selected is None:
+            return last.text if last else ""
+        selected = list(selected)
+        if last is not None and [id(p) for p in selected] == [id(it.patch) for it in last.items]:
+            return last.text
+        ordered = sorted(selected, key=lambda p: (TYPE_ORDER[p.patch_type], p.turn_index))
+        return "\n".join(p.render("full") for p in ordered)
 
-    def _adaptive_budget(self):
-        raw = {
-            t: BASE_BUDGET_FRACTIONS[t] * (1 + ALPHA_EMA * self.ema_query[t])
-            for t in PATCH_TYPES
-        }
-        tw = sum(raw.values())
-        return {t: max(5, int(self.budget * raw[t] / tw)) for t in PATCH_TYPES}
+    def reset_ema(self) -> None:
+        """Kept for dspm <= 0.6 compatibility (no adaptive state any more)."""
+        return None
 
-    # ── T6 shadow select ──────────────────────────────────────────
-    def _shadow_select(self, patches, type_budgets):
-        criticals    = sorted(
-            [p for p in patches if p.patch_type in CRITICAL_TYPES],
-            key=lambda p: p.utility, reverse=True,
-        )
-        others       = [p for p in patches if p.patch_type not in CRITICAL_TYPES]
-        # v0.6.5: count slots in the FULL patch list (not just selected) to
-        # detect slot-heavy dialogues for adaptive CRITICAL_SHARE.
-        self._slot_count_full = sum(1 for p in others if p.patch_type == "slot")
-        self._critical_count_full = len(criticals)
-        pos_sum      = sum(max(p.utility, 0.0) for p in others) or 1e-9
-        kept_others  = [
-            p for p in others
-            if p.utility <= 0.0 or (p.utility / pos_sum) >= SHADOW_THRESHOLD
-        ]
-        selected     = list(criticals)
-        self._fit_criticals(selected)             # tiered, never drops
-        used         = {t: 0 for t in PATCH_TYPES}
-        for p in selected:
-            used[p.patch_type] = used.get(p.patch_type, 0) + p.token_cost
-        kept_others.sort(key=lambda p: p.utility / max(p.token_cost, 1), reverse=True)
-        total = sum(p.token_cost for p in selected)
-        for p in kept_others:
-            if total >= self.budget:
-                break
-            # v0.4.0: fill TOTAL budget, not per-type budget.
-            # Type budgets are soft preferences, not hard caps.
-            if total + p.token_cost <= self.budget:
-                selected.append(p)
-                used[p.patch_type] = used.get(p.patch_type, 0) + p.token_cost
-                total              += p.token_cost
-        while len(selected) > 1 and sum(p.token_cost for p in selected) > self.budget:
-            nc     = [q for q in selected if q.patch_type not in CRITICAL_TYPES]
-            if not nc:
-                break  # never drop a critical
-            victim = min(nc, key=lambda q: q.utility)
-            selected.remove(victim)
-        return selected, len(patches) - len(selected)
+    # ------------------------------------------------------ passage utility
+    def compress_passage(self, full_text: str, target_tokens: int, query: str = "") -> str:
+        """Extractive compression of a passage to at most ``target_tokens`` (no LLM call).
 
-    # ── numeric-first trimmer ─────────────────────────────────────
-    @staticmethod
-    def _trim_numeric_first(payload, max_words):
-        words = payload.split()
-        if len(words) <= max_words:
-            return payload
-
-        # v0.6.5: directional words get HIGH weight so revision direction
-        # is never lost during trimming. Without this, "JWT expiry changed
-        # from 15 to 30 minutes" becomes "JWT 15 30" — both numbers present
-        # but no indication which is current vs superseded.
-        DIRECTIONAL_WORDS = {
-            "changed", "from", "to", "updated", "revised", "superseded",
-            "new", "old", "was", "now", "becomes", "became", "replaced",
-            "previous", "formerly", "earlier", "modified", "adjusted",
-            "moved", "reduced", "increased", "lowered", "raised",
-        }
-
-        def weight(i, w):
-            s = 0
-            low = w.lower().rstrip(".,;:!?")
-            if low in DIRECTIONAL_WORDS:    s += 4  # directional words highest priority
-            if re.search(r"\d", w):         s += 3  # numbers (v0.6.5: was 2, raised to beat acronyms)
-            if "%" in w or w.isupper():     s += 1
-            if w[:1].isupper():             s += 1
-            return (s, -i)
-
-        idx = sorted(range(len(words)),
-                     key=lambda i: weight(i, words[i]),
-                     reverse=True)[:max_words]
-        return " ".join(words[i] for i in sorted(idx))
-
-    # ── v4.5 ultra-compact: numbers + units + 1 keyword ──────────
-    @staticmethod
-    def _ultra_compact(payload):
-        """JWT tokens expire after 15 minutes  ->  JWT 15 minutes
-           S3 pre-signed URL expiry 1 hour      ->  S3 1 hour
-           Rate limit 100 req/min per user      ->  100 req min user
+        Keeps whole sentences in original order, preferring query-relevant ones
+        and ones carrying numbers, names or negations.
         """
-        words = payload.split()
-        if not words:
-            return payload
-        keep, keyword = [], None
-        for w in words:
-            low = w.lower().rstrip(".,;:")
-            if re.search(r"\d", w) or "%" in w:
-                keep.append(low)
-            elif low in {"s", "h", "m", "min", "max", "kb", "mb", "gb",
-                         "ms", "sec", "hour", "day", "week", "year",
-                         "req", "rpm", "rps", "vcpu", "ram", "cpu"}:
-                keep.append(low)
-            elif keyword is None and w[:1].isupper() and len(w) >= 2:
-                keyword = w
-        parts = ([keyword] if keyword else []) + keep
-        return " ".join(parts[:4]) if parts else words[0]
-
-    # ── v4.5 single-token key extraction ─────────────────────────
-    @staticmethod
-    def _single_token_key(payload):
-        """Reduce a payload to its single most distinguishing token.
-
-        Priority: number > ALLCAPS acronym > Capitalized word > first word.
-        'JWT auth: 15-min access'    -> 'JWT'
-        'Rate limiting 100 req/min'  -> '100'
-        'GDPR mandates deletion'     -> 'GDPR'
-        """
-        words = payload.split()
-        if not words:
-            return "?"
-        # 1. First standalone number with a unit context
-        for w in words:
-            if re.search(r"\d", w):
-                return w.rstrip(".,;:")
-        # 2. First ALLCAPS acronym (>= 2 chars)
-        for w in words:
-            stripped = w.rstrip(".,;:")
-            if len(stripped) >= 2 and stripped.isupper():
-                return stripped
-        # 3. First Capitalized word
-        for w in words:
-            stripped = w.rstrip(".,;:")
-            if stripped[:1].isupper():
-                return stripped
-        return words[0].rstrip(".,;:")
-
-    # ── v4.5 universal tiered critical fit ───────────────────────
-    def _fit_criticals(self, selected):
-        """Universal 6-stage compression. NEVER drops a critical.
-
-        v0.6.4 FIX-5: Stage 0 added — try dense-merge of ORIGINAL payloads
-        FIRST, before any per-patch trim. This eliminates the fragment bug
-        where Stage 1 trimmed every payload to 2 words and then exited,
-        bypassing dense-merge entirely. Stage 1 target_words also raised
-        from max(2,...) to max(5,...) so payloads stay readable.
-
-        Stage 0: dense-merge of original payloads (v0.6.4)
-        Stage 1: proportional numeric-first trim (target word count from budget/n)
-        Stage 2: iteratively trim longest down to 1 word
-        Stage 3: incremental ultra-compact (keyword + numbers + units)
-        Stage 4: dense-merge  (one line per type, semicolon-separated)
-        Stage 5: ultra-dense  (single token per critical, ONE line for all)
-
-        Stage 5 is the universal floor: N criticals + ~4 tag tokens.
-        Below that, raise BudgetTooSmallError — it is physically impossible.
-        """
-        crits = [p for p in selected if p.patch_type in CRITICAL_TYPES]
-        if not crits:
-            return
-
-        n = len(crits)
-
-        # v0.6.5: Adaptive CRITICAL_SHARE — detect dialogue type
-        # Uses slot/critical counts from the FULL patch list (set in
-        # _shadow_select), not from `selected` (which only has criticals
-        # at this point).
-        slot_count = getattr(self, "_slot_count_full", 0)
-        crit_count_full = getattr(self, "_critical_count_full", n)
-        if slot_count > crit_count_full * 2:
-            # Slot-heavy dialogue (MultiWOZ): answers live in [SLOT]
-            critical_share = 0.5
-        elif slot_count > crit_count_full:
-            # Mixed: moderate sharing
-            critical_share = 0.7
-        else:
-            # Constraint-heavy: criticals get full budget
-            critical_share = CRITICAL_SHARE
-
-        limit = max(8, int(self.budget * critical_share))
-        floor = self._floor_for(n)   # absolute minimum for CRR=100%
-
-        # If even ultra-dense can't fit, raise — never silently drop.
-        if self.budget < floor:
-            raise BudgetTooSmallError(
-                f"Budget {self.budget} is below the absolute floor "
-                f"({floor} tokens for {n} criticals). "
-                f"Use DSPMEngine.min_budget_for_crr({n}) to compute the minimum."
-            )
-
-        # ── Stage 0 (v0.6.4): try dense-merge of ORIGINAL payloads first ──
-        # If the per-patch form obviously won't fit (limit/n is small), go
-        # straight to dense-merge on the un-trimmed payloads. This preserves
-        # full payload content semicolon-separated on one line per type,
-        # instead of fragmenting each payload to 2 words.
-        per_patch_estimate = sum(p.token_cost for p in crits)
-        if per_patch_estimate > limit:
-            dense_str = self._synth_dense_str(crits)
-            dense_tok = count_tokens(dense_str)
-            if dense_tok <= limit:
-                self._dense_mode = "dense"
-                return
-            # dense doesn't fit either — fall through to Stage 1 trim,
-            # but at least we tried dense first.
-
-        # ── Stage 1: proportional trim (v0.6.4: max(5,...) not max(2,...)) ──
-        target_words = max(5, int((limit / n - 4) / 1.4))
-        for p in crits:
-            p.payload = self._trim_numeric_first(p.payload, target_words)
-            p.recount()
-
-        if sum(p.token_cost for p in crits) <= limit:
-            self._dense_mode = "off"
-            return
-
-        # v0.6.4 FIX-5b: try dense-merge of Stage-1-trimmed payloads BEFORE
-        # Stage 2 trims them further to 1 word. Dense mode renders all payloads
-        # semicolon-separated on one line per type, which is far more readable
-        # than 30 individual 1-word fragments.
-        dense_str_s1 = self._synth_dense_str(crits)
-        dense_tok_s1 = count_tokens(dense_str_s1)
-        if dense_tok_s1 <= limit:
-            self._dense_mode = "dense"
-            return
-
-        # ── Stage 2: iteratively trim longest ──
-        # v0.6.4: check dense-merge after each trim step; exit as soon as
-        # dense mode fits, instead of trimming all the way to 1 word.
-        for _ in range(n * 4):
-            if sum(p.token_cost for p in crits) <= limit:
-                break
-            # Check if dense-merge fits at current word counts
-            dense_str_now = self._synth_dense_str(crits)
-            if count_tokens(dense_str_now) <= limit:
-                self._dense_mode = "dense"
-                return
-            trimmable = [q for q in crits if len(q.payload.split()) > 1]
-            if not trimmable:
-                break
-            tgt = max(trimmable, key=lambda q: len(q.payload.split()))
-            tgt.payload = self._trim_numeric_first(
-                tgt.payload, max(1, len(tgt.payload.split()) - 1)
-            )
-            tgt.recount()
-
-        # Final dense-merge check after Stage 2 completes
-        dense_str_s2 = self._synth_dense_str(crits)
-        if count_tokens(dense_str_s2) <= limit:
-            self._dense_mode = "dense"
-            return
-
-        if sum(p.token_cost for p in crits) <= limit:
-            self._dense_mode = "off"
-            return
-
-        # ── Stage 3: incrementally ultra-compact the longest patches ──
-        for p in crits:
-            p._ultra_compacted = False
-        for _ in range(n * 2):
-            if sum(p.token_cost for p in crits) <= limit:
-                break
-            candidates = [q for q in crits if not q._ultra_compacted]
-            if not candidates:
-                break
-            tgt = max(candidates, key=lambda q: q.token_cost)
-            tgt.payload = self._ultra_compact(tgt.payload)
-            tgt.recount()
-            tgt._ultra_compacted = True
-
-        # Re-check whether individual-patch form now fits.
-        # If yes, we're done — no dense mode needed.
-        per_patch_tokens = sum(p.token_cost for p in crits)
-        if per_patch_tokens <= limit:
-            self._dense_mode = "off"
-            return
-
-        # ── Stage 4: dense-merge ──
-        # Compute the actual dense-merge cost: 2 lines (one per type),
-        # each = tag + semicolon-separated payloads.
-        # Estimate via tiktoken on a synthetic dense string.
-        dense_str = self._synth_dense_str(crits)
-        dense_tok = count_tokens(dense_str)
-        if dense_tok <= limit:
-            self._dense_mode = "dense"
-            return
-
-        # ── Stage 5: ultra-dense ──
-        # Reduce each critical to a single distinguishing token, merge into ONE line.
-        for p in crits:
-            p.payload = self._single_token_key(p.payload)
-            p.recount()
-        ultra_str = self._synth_ultra_str(crits)
-        ultra_tok = count_tokens(ultra_str)
-        if ultra_tok <= limit:
-            self._dense_mode = "ultra"
-            return
-
-        # Ultra-dense still overflows budget. This means even single-token
-        # keys for N criticals exceed the budget. Raise rather than silently
-        # overflow or drop CRR.
-        raise BudgetTooSmallError(
-            f"Budget {self.budget} cannot fit {n} criticals even in ultra-dense mode "
-            f"(needs {ultra_tok} tokens, floor was estimated at {floor}). "
-            f"Use DSPMEngine.min_budget_for_crr({n}) = "
-            f"{self.min_budget_for_crr(n)} as the safe minimum, "
-            f"or reduce the number of criticals."
-        )
-
-    @staticmethod
-    def _synth_dense_str(crits):
-        lines = []
-        for ptype in ("constraint", "decision"):
-            grp = [p for p in crits if p.patch_type == ptype]
-            if grp:
-                merged = "; ".join(p.payload for p in grp)
-                lines.append(f"[{_tag(ptype)}] {merged}")
-        return "\n".join(lines)
-
-    @staticmethod
-    def _synth_ultra_str(crits):
-        words = []
-        for ptype in ("constraint", "decision"):
-            grp = [p for p in crits if p.patch_type == ptype]
-            if grp:
-                tag = "C" if ptype == "constraint" else "D"
-                words.append(f"[{tag}]")
-                words.extend(p.payload for p in grp)
-        return " ".join(words)
+        if isinstance(target_tokens, bool) or int(target_tokens) < 1:
+            raise ValueError("target_tokens must be a positive integer")
+        target = int(target_tokens)
+        text = (full_text or "").strip()
+        if not text:
+            return ""
+        if self._count(text) <= target:
+            return text
+        sents = _split_sentences(text)
+        rel = self._scorer.scores(query, sents) if query.strip() else [0.0] * len(sents)
+        n = len(sents)
+        scored = []
+        for i, s in enumerate(sents):
+            salience = (0.5 * rel[i] + 0.2 * bool(re.search(r"\d", s))
+                        + 0.1 * min(len(re.findall(r"\b[A-Z][A-Za-z0-9]+", s)), 3) / 3
+                        + 0.1 * has_negation(s) + 0.1 * (i == 0 or i == n - 1))
+            tok = self._count(s)
+            scored.append((salience / max(tok, 1) ** 0.5, i, tok))
+        chosen: List[int] = []
+        used = 0
+        for _, i, tok in sorted(scored, reverse=True):
+            c = tok + (1 if chosen else 0)
+            if used + c <= target:
+                chosen.append(i)
+                used += c
+        rank = {i: r for r, (_, i, _) in enumerate(sorted(scored, reverse=True))}
+        out = " ".join(sents[i] for i in sorted(chosen))
+        while chosen and self._count(out) > target:
+            chosen.remove(max(chosen, key=lambda i: rank[i]))
+            out = " ".join(sents[i] for i in sorted(chosen))
+        if not chosen:
+            words_out: List[str] = []
+            for w in sents[0].split():
+                if self._count(" ".join(words_out + [w])) > target:
+                    break
+                words_out.append(w)
+            out = " ".join(words_out)
+        return out

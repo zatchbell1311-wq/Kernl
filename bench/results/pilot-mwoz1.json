@@ -1,0 +1,246 @@
+{
+ "model": "groq/openai/gpt-oss-120b",
+ "variant": "",
+ "systems": [
+  "dspm",
+  "summary",
+  "topk",
+  "recent"
+ ],
+ "started": "2026-12-17 17:23:05",
+ "multiwoz": {
+  "budget": 150,
+  "summary": {
+   "dspm": {
+    "dialogues": 1,
+    "slot_recall": 0.3333333333333333,
+    "slot_precision": 1.0,
+    "joint_goal": 0.0,
+    "joint_goal_with_changes": 0.0,
+    "stale_given": 0,
+    "stale_checked": 1,
+    "context_tokens_avg": 142.0,
+    "ingest_calls_per_dialogue": 14.0,
+    "ingest_tokens_per_dialogue": 21125.0,
+    "failed_turns": 0,
+    "answer_errors": 0,
+    "query_ms_avg": 1.3523000015993603
+   },
+   "summary": {
+    "dialogues": 1,
+    "slot_recall": 0.7777777777777778,
+    "slot_precision": 1.0,
+    "joint_goal": 0.0,
+    "joint_goal_with_changes": 0.0,
+    "stale_given": 0,
+    "stale_checked": 1,
+    "context_tokens_avg": 92.0,
+    "ingest_calls_per_dialogue": 14.0,
+    "ingest_tokens_per_dialogue": 8615.0,
+    "failed_turns": 0,
+    "answer_errors": 0,
+    "query_ms_avg": 0.0024000000848900527
+   },
+   "topk": {
+    "dialogues": 1,
+    "slot_recall": 0.2222222222222222,
+    "slot_precision": 0.6666666666666666,
+    "joint_goal": 0.0,
+    "joint_goal_with_changes": 0.0,
+    "stale_given": 1,
+    "stale_checked": 1,
+    "context_tokens_avg": 93.0,
+    "ingest_calls_per_dialogue": 0.0,
+    "ingest_tokens_per_dialogue": 0.0,
+    "failed_turns": 0,
+    "answer_errors": 0,
+    "query_ms_avg": 0.14240000018617138
+   },
+   "recent": {
+    "dialogues": 1,
+    "slot_recall": 0.2222222222222222,
+    "slot_precision": 1.0,
+    "joint_goal": 0.0,
+    "joint_goal_with_changes": 0.0,
+    "stale_given": 0,
+    "stale_checked": 1,
+    "context_tokens_avg": 143.0,
+    "ingest_calls_per_dialogue": 0.0,
+    "ingest_tokens_per_dialogue": 0.0,
+    "failed_turns": 0,
+    "answer_errors": 0,
+    "query_ms_avg": 0.25570000070729293
+   }
+  },
+  "results": [
+   {
+    "id": "PMUL2119.json",
+    "turns": 14,
+    "has_revision": true,
+    "conversation_tokens": 264,
+    "systems": {
+     "dspm": {
+      "score": {
+       "gold": 9,
+       "pred": 3,
+       "correct": 3,
+       "stale_given": 0,
+       "stale_checked": 1,
+       "extra": 0,
+       "joint": false,
+       "missed": [
+        "attraction-name",
+        "attraction-type",
+        "restaurant-area",
+        "restaurant-food",
+        "restaurant-name",
+        "restaurant-pricerange"
+       ],
+       "stale_slots": []
+      },
+      "pred": {
+       "restaurant-bookpeople": 5,
+       "restaurant-booktime": "17:00",
+       "restaurant-bookday": "Friday"
+      },
+      "cost": {
+       "llm_calls": 14,
+       "prompt_tokens": 14431,
+       "completion_tokens": 6694,
+       "failed_turns": 0,
+       "ingest_seconds": 93.94,
+       "items": 17,
+       "revisions": 3
+      },
+      "context_tokens": 142,
+      "query_ms": 1.3523000015993603,
+      "answer_tokens": 1196,
+      "topk_k": null,
+      "answer_error": false,
+      "context": "[CON] (assistant) There is no cheap vegetarian restaurant available\n[CON] (assistant) There is no vegetarian restaurant that is expensive and located in the centre of town\n[SLOT] restaurant_reservation.party_size = 5\n[SLOT] restaurant_reservation.time = 17:00\n[SLOT] restaurant_reservation.day = Friday\n[SLOT] (assistant) restaurant_reservation.reference = B3LAV5Z1\n[SLOT] (assistant) restaurant_reservation.hold_time = 15 minutes\n[SLOT] user.interest = architecture"
+     },
+     "summary": {
+      "score": {
+       "gold": 9,
+       "pred": 7,
+       "correct": 7,
+       "stale_given": 0,
+       "stale_checked": 1,
+       "extra": 0,
+       "joint": false,
+       "missed": [
+        "attraction-name",
+        "attraction-type"
+       ],
+       "stale_slots": []
+      },
+      "pred": {
+       "restaurant-food": "French",
+       "restaurant-pricerange": "expensive",
+       "restaurant-area": "town centre",
+       "restaurant-name": "Cote",
+       "restaurant-bookday": "Friday",
+       "restaurant-bookpeople": 5,
+       "restaurant-booktime": "17:00"
+      },
+      "cost": {
+       "llm_calls": 14,
+       "prompt_tokens": 4315,
+       "completion_tokens": 4300,
+       "failed_turns": 0,
+       "ingest_seconds": 82.67
+      },
+      "context_tokens": 92,
+      "query_ms": 0.0024000000848900527,
+      "answer_tokens": 819,
+      "topk_k": null,
+      "answer_error": false,
+      "context": "User wants an expensive French restaurant in the town centre; assistant recommended Cote on Bridge Street City Centre. A table for 5 is booked for Friday at 17:00 at Cote, reference B3LAV5Z1, reservation held for 15 minutes. Assistant suggested four churches and the Old Schools as architectural sites, all in town centre. Phone number for the Old Schools is 01223332320."
+     },
+     "topk": {
+      "score": {
+       "gold": 9,
+       "pred": 3,
+       "correct": 2,
+       "stale_given": 1,
+       "stale_checked": 1,
+       "extra": 0,
+       "joint": false,
+       "missed": [
+        "attraction-name",
+        "attraction-type",
+        "restaurant-bookday",
+        "restaurant-bookpeople",
+        "restaurant-booktime",
+        "restaurant-food",
+        "restaurant-name"
+       ],
+       "stale_slots": [
+        "restaurant-food"
+       ]
+      },
+      "pred": {
+       "restaurant-food": "vegetarian",
+       "restaurant-pricerange": "expensive",
+       "restaurant-area": "centre"
+      },
+      "cost": {
+       "llm_calls": 0,
+       "prompt_tokens": 0,
+       "completion_tokens": 0,
+       "failed_turns": 0,
+       "ingest_seconds": 0.0
+      },
+      "context_tokens": 93,
+      "query_ms": 0.14240000018617138,
+      "answer_tokens": 658,
+      "topk_k": 3,
+      "answer_error": false,
+      "context": "[turn 0, user] Please find me a place to dine that serves vegetarian food that's in the expensive price range.\n[turn 1, assistant] Oh dear. I did a search for a cheap vegetarian restaurant and my computer doesn't list one. Would you like me to check the moderate range?\n[turn 2, user] I am actually wanting the restaurant to be expensive and in the centre of town."
+     },
+     "recent": {
+      "score": {
+       "gold": 9,
+       "pred": 2,
+       "correct": 2,
+       "stale_given": 0,
+       "stale_checked": 1,
+       "extra": 0,
+       "joint": false,
+       "missed": [
+        "restaurant-area",
+        "restaurant-bookday",
+        "restaurant-bookpeople",
+        "restaurant-booktime",
+        "restaurant-food",
+        "restaurant-name",
+        "restaurant-pricerange"
+       ],
+       "stale_slots": []
+      },
+      "pred": {
+       "attraction-name": "old schools",
+       "attraction-type": "architecture"
+      },
+      "cost": {
+       "llm_calls": 0,
+       "prompt_tokens": 0,
+       "completion_tokens": 0,
+       "failed_turns": 0,
+       "ingest_seconds": 0.0
+      },
+      "context_tokens": 143,
+      "query_ms": 0.25570000070729293,
+      "answer_tokens": 1005,
+      "topk_k": null,
+      "answer_error": false,
+      "context": "assistant: I booked a table for your party of 5 at Cote for Friday at 17:00. Your reference is B3LAV5Z1 and the table will be reserved for 15 minutes\nuser: Can you help me with places to go? I like architecture.\nassistant: There are four churches and a place called old schools for architecture. They are all conveniently located in the center of town.\nuser: Can you get me the phone number for old schools please?\nassistant: Yes, the phone number is 01223332320.\nuser: Thank you for all your help today. Goodbye.\nassistant: You're welcome! Have a wonderful day!"
+     }
+    }
+   }
+  ]
+ },
+ "seconds": 212.4,
+ "cache_hits": 0,
+ "new_calls": 32
+}

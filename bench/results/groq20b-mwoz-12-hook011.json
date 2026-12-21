@@ -1,0 +1,2510 @@
+{
+ "model": "groq/openai/gpt-oss-20b",
+ "variant": "",
+ "groq_keys": 10,
+ "systems": [
+  "full",
+  "compact",
+  "compact_hook",
+  "compact_hook_recall",
+  "dspm"
+ ],
+ "dspm_batch": 8,
+ "dspm_layout": "grouped",
+ "hybrid_recall": "off",
+ "hybrid_recall_reserve": 0.0,
+ "long_set": "main",
+ "started": "2026-12-20 15:33:29",
+ "multiwoz": {
+  "budget": 150,
+  "summary": {
+   "full": {
+    "dialogues": 12,
+    "slot_recall": 0.7676767676767676,
+    "slot_precision": 0.8539325842696629,
+    "joint_goal": 0.25,
+    "joint_goal_with_changes": 0.2857142857142857,
+    "stale_given": 0,
+    "stale_checked": 9,
+    "context_tokens_avg": 322.9166666666667,
+    "ingest_calls_per_dialogue": 0.0,
+    "ingest_tokens_per_dialogue": 0.0,
+    "failed_turns": 0,
+    "answer_errors": 0,
+    "query_ms_avg": 0.005691656648802261
+   },
+   "compact": {
+    "dialogues": 12,
+    "slot_recall": 0.3939393939393939,
+    "slot_precision": 0.8478260869565217,
+    "joint_goal": 0.08333333333333333,
+    "joint_goal_with_changes": 0.0,
+    "stale_given": 0,
+    "stale_checked": 9,
+    "context_tokens_avg": 118.75,
+    "ingest_calls_per_dialogue": 3.75,
+    "ingest_tokens_per_dialogue": 2980.0,
+    "failed_turns": 9,
+    "answer_errors": 0,
+    "query_ms_avg": 0.01664168181984375
+   },
+   "compact_hook": {
+    "dialogues": 12,
+    "slot_recall": 0.5757575757575758,
+    "slot_precision": 0.9047619047619048,
+    "joint_goal": 0.08333333333333333,
+    "joint_goal_with_changes": 0.0,
+    "stale_given": 0,
+    "stale_checked": 9,
+    "context_tokens_avg": 476.0833333333333,
+    "ingest_calls_per_dialogue": 9.083333333333334,
+    "ingest_tokens_per_dialogue": 15280.0,
+    "failed_turns": 9,
+    "answer_errors": 0,
+    "query_ms_avg": 3.1278583337552845
+   },
+   "compact_hook_recall": {
+    "dialogues": 12,
+    "slot_recall": 0.5757575757575758,
+    "slot_precision": 0.8636363636363636,
+    "joint_goal": 0.08333333333333333,
+    "joint_goal_with_changes": 0.0,
+    "stale_given": 0,
+    "stale_checked": 9,
+    "context_tokens_avg": 512.0833333333334,
+    "ingest_calls_per_dialogue": 9.083333333333334,
+    "ingest_tokens_per_dialogue": 15280.0,
+    "failed_turns": 9,
+    "answer_errors": 0,
+    "query_ms_avg": 2.728641668606239
+   },
+   "dspm": {
+    "dialogues": 12,
+    "slot_recall": 0.5858585858585859,
+    "slot_precision": 0.90625,
+    "joint_goal": 0.0,
+    "joint_goal_with_changes": 0.0,
+    "stale_given": 1,
+    "stale_checked": 9,
+    "context_tokens_avg": 128.91666666666666,
+    "ingest_calls_per_dialogue": 2.5833333333333335,
+    "ingest_tokens_per_dialogue": 7386.333333333333,
+    "failed_turns": 0,
+    "answer_errors": 0,
+    "query_ms_avg": 4.2830166591253755
+   }
+  },
+  "results": [
+   {
+    "id": "PMUL2119.json",
+    "turns": 14,
+    "has_revision": true,
+    "conversation_tokens": 264,
+    "systems": {
+     "full": {
+      "score": {
+       "gold": 9,
+       "pred": 9,
+       "correct": 9,
+       "stale_given": 0,
+       "stale_checked": 1,
+       "extra": 0,
+       "joint": true,
+       "missed": [],
+       "stale_slots": []
+      },
+      "pred": {
+       "restaurant-name": "Cote",
+       "restaurant-bookpeople": "5",
+       "restaurant-booktime": "17:00",
+       "restaurant-bookday": "Friday",
+       "restaurant-pricerange": "expensive",
+       "restaurant-food": "French",
+       "restaurant-area": "centre of town",
+       "attraction-name": "old schools",
+       "attraction-type": "architecture"
+      },
+      "cost": {
+       "llm_calls": 0,
+       "prompt_tokens": 0,
+       "completion_tokens": 0,
+       "failed_turns": 0,
+       "ingest_seconds": 0.0
+      },
+      "context_tokens": 300,
+      "query_ms": 0.00689999433234334,
+      "answer_tokens": 1774,
+      "topk_k": null,
+      "answer_error": false,
+      "context": "user: Please find me a place to dine that serves vegetarian food that's in the expensive price range.\nassistant: Oh dear. I did a search for a cheap vegetarian restaurant and my computer doesn't list one. Would you like me to check the moderate range?\nuser: I am actually wanting the restaurant to be expensive and in the centre of town.\nassistant: I am sorry but there are no restaurants matching that criteria. Would you like to try another price range or part of town?\nuser: Are there any expensive french restaurants in the centre?\nassistant: Yes, one of my favorites. Cote on Bridge Street City Centre.\nuser: Can you book a table for 5 at 17:00 on friday.\nassistant: I booked a table for your party of 5 at Cote for Friday at 17:00. Your reference is B3LAV5Z1 and the table will be reserved for 15 minutes\nuser: Can you help me with places to go? I like architecture.\nassistant: There are four churches and a place called old schools for architecture. They are all conveniently located in the center of town.\nuser: Can you get me the phone number for old schools please?\nassistant: Yes, the phone number is 01223332320.\nuser: Thank you for all your help today. Goodbye.\nassistant: You're welcome! Have a wonderful day!"
+     },
+     "compact": {
+      "score": {
+       "gold": 9,
+       "pred": 0,
+       "correct": 0,
+       "stale_given": 0,
+       "stale_checked": 1,
+       "extra": 0,
+       "joint": false,
+       "missed": [
+        "attraction-name",
+        "attraction-type",
+        "restaurant-area",
+        "restaurant-bookday",
+        "restaurant-bookpeople",
+        "restaurant-booktime",
+        "restaurant-food",
+        "restaurant-name",
+        "restaurant-pricerange"
+       ],
+       "stale_slots": []
+      },
+      "pred": {},
+      "cost": {
+       "llm_calls": 3,
+       "prompt_tokens": 886,
+       "completion_tokens": 1003,
+       "failed_turns": 0,
+       "ingest_seconds": 3.45
+      },
+      "context_tokens": 132,
+      "query_ms": 0.018700025975704193,
+      "answer_tokens": 650,
+      "topk_k": null,
+      "answer_error": false,
+      "context": "Compressed notes on the earlier part of the conversation, then the recent turns word for word.\nUser wants expensive French restaurant in centre; assistant recommended Cote, booked 5 for Friday 17:00, reference\nassistant: There are four churches and a place called old schools for architecture. They are all conveniently located in the center of town.\nuser: Can you get me the phone number for old schools please?\nassistant: Yes, the phone number is 01223332320.\nuser: Thank you for all your help today. Goodbye.\nassistant: You're welcome! Have a wonderful day!"
+     },
+     "compact_hook": {
+      "score": {
+       "gold": 9,
+       "pred": 7,
+       "correct": 7,
+       "stale_given": 0,
+       "stale_checked": 1,
+       "extra": 0,
+       "joint": false,
+       "missed": [
+        "attraction-name",
+        "attraction-type"
+       ],
+       "stale_slots": []
+      },
+      "pred": {
+       "restaurant-area": "centre",
+       "restaurant-pricerange": "expensive",
+       "restaurant-food": "French",
+       "restaurant-name": "Cote",
+       "restaurant-bookday": "Friday",
+       "restaurant-bookpeople": "5",
+       "restaurant-booktime": "17:00"
+      },
+      "cost": {
+       "llm_calls": 6,
+       "prompt_tokens": 4451,
+       "completion_tokens": 7332,
+       "failed_turns": 0,
+       "ingest_seconds": 9.02,
+       "items": 13
+      },
+      "context_tokens": 477,
+      "query_ms": 3.3500000135973096,
+      "answer_tokens": 1354,
+      "topk_k": null,
+      "answer_error": false,
+      "context": "Compressed notes on the earlier part of the conversation, then the recent turns word for word.\nUser wants expensive French restaurant in centre; assistant recommended Cote, booked 5 for Friday 17:00, reference\nassistant: There are four churches and a place called old schools for architecture. They are all conveniently located in the center of town.\nuser: Can you get me the phone number for old schools please?\nassistant: Yes, the phone number is 01223332320.\nuser: Thank you for all your help today. Goodbye.\nassistant: You're welcome! Have a wonderful day!\n\n<dspm-memory>\nLong-term memory from earlier turns, kept by the DSPM hook. Tags: [CON] rule or constraint, [DEC] decision, [SLOT] preference (domain.attribute = value), [ENT] entity, [STR] structure, [CODE] exact command or config, [EQ] formula. \"(was X)\" = X was replaced, do not use it. [CONFLICTING STATEMENTS] = ask before relying on it. \"(assistant)\" = said by you earlier. If the user's current message contradicts a line, the current message wins.\n[DEC] (assistant) booking confirmed for 5 at Cote on Friday at 17:00\n[SLOT] (assistant) cote.price_range = expensive\n[SLOT] (assistant) cote.cuisine = French\n[SLOT] (assistant) cote.location = centre\n[SLOT] (assistant) cote.address = Bridge Street City Centre\n[SLOT] (assistant) cote.favorite = yes\n[SLOT] (assistant) reservation.party_size = 5\n[SLOT] (assistant) reservation.time = Friday 17:00\n[SLOT] (assistant) reservation.reference = B3LAV5Z1\n[ENT] (assistant) There are four churches in the center of town.\n[ENT] (assistant) The place called old schools is for architecture.\n[ENT] (assistant) Churches are located in the center of town.\n[ENT] (assistant) Old schools is located in the center of town.\n</dspm-memory>"
+     },
+     "compact_hook_recall": {
+      "score": {
+       "gold": 9,
+       "pred": 7,
+       "correct": 7,
+       "stale_given": 0,
+       "stale_checked": 1,
+       "extra": 0,
+       "joint": false,
+       "missed": [
+        "attraction-name",
+        "attraction-type"
+       ],
+       "stale_slots": []
+      },
+      "pred": {
+       "restaurant-area": "centre",
+       "restaurant-pricerange": "expensive",
+       "restaurant-food": "French",
+       "restaurant-name": "Cote",
+       "restaurant-bookday": "Friday",
+       "restaurant-bookpeople": "5",
+       "restaurant-booktime": "17:00"
+      },
+      "cost": {
+       "llm_calls": 6,
+       "prompt_tokens": 4451,
+       "completion_tokens": 7332,
+       "failed_turns": 0,
+       "ingest_seconds": 0.03,
+       "items": 13
+      },
+      "context_tokens": 477,
+      "query_ms": 2.9436000040732324,
+      "answer_tokens": 1354,
+      "topk_k": null,
+      "answer_error": false,
+      "context": "Compressed notes on the earlier part of the conversation, then the recent turns word for word.\nUser wants expensive French restaurant in centre; assistant recommended Cote, booked 5 for Friday 17:00, reference\nassistant: There are four churches and a place called old schools for architecture. They are all conveniently located in the center of town.\nuser: Can you get me the phone number for old schools please?\nassistant: Yes, the phone number is 01223332320.\nuser: Thank you for all your help today. Goodbye.\nassistant: You're welcome! Have a wonderful day!\n\n<dspm-memory>\nLong-term memory from earlier turns, kept by the DSPM hook. Tags: [CON] rule or constraint, [DEC] decision, [SLOT] preference (domain.attribute = value), [ENT] entity, [STR] structure, [CODE] exact command or config, [EQ] formula. \"(was X)\" = X was replaced, do not use it. [CONFLICTING STATEMENTS] = ask before relying on it. \"(assistant)\" = said by you earlier. If the user's current message contradicts a line, the current message wins.\n[DEC] (assistant) booking confirmed for 5 at Cote on Friday at 17:00\n[SLOT] (assistant) cote.price_range = expensive\n[SLOT] (assistant) cote.cuisine = French\n[SLOT] (assistant) cote.location = centre\n[SLOT] (assistant) cote.address = Bridge Street City Centre\n[SLOT] (assistant) cote.favorite = yes\n[SLOT] (assistant) reservation.party_size = 5\n[SLOT] (assistant) reservation.time = Friday 17:00\n[SLOT] (assistant) reservation.reference = B3LAV5Z1\n[ENT] (assistant) There are four churches in the center of town.\n[ENT] (assistant) The place called old schools is for architecture.\n[ENT] (assistant) Churches are located in the center of town.\n[ENT] (assistant) Old schools is located in the center of town.\n</dspm-memory>"
+     },
+     "dspm": {
+      "score": {
+       "gold": 9,
+       "pred": 7,
+       "correct": 7,
+       "stale_given": 0,
+       "stale_checked": 1,
+       "extra": 0,
+       "joint": false,
+       "missed": [
+        "attraction-name",
+        "attraction-type"
+       ],
+       "stale_slots": []
+      },
+      "pred": {
+       "restaurant-name": "Cote",
+       "restaurant-pricerange": "expensive",
+       "restaurant-area": "centre",
+       "restaurant-bookday": "Friday",
+       "restaurant-bookpeople": "5",
+       "restaurant-booktime": "17:00",
+       "restaurant-food": "French"
+      },
+      "cost": {
+       "llm_calls": 3,
+       "prompt_tokens": 2601,
+       "completion_tokens": 4621,
+       "failed_turns": 0,
+       "ingest_seconds": 0.01,
+       "items": 18,
+       "revisions": 0
+      },
+      "context_tokens": 143,
+      "query_ms": 6.2880999757908285,
+      "answer_tokens": 1037,
+      "topk_k": null,
+      "answer_error": false,
+      "context": "Current values:\n- restaurant: price range: expensive; location: centre\n- churches: (assistant) count: 4; location: center of town\n- old schools: (assistant) category: architecture; location: center of town; phone number: 01223332320\nFacts:\n- search result: (assistant) No cheap vegetarian restaurants found; No restaurants matching expensive and centre criteria found\n- Cote: (assistant) serves French cuisine; is expensive\n- booking: (assistant) party size is 5; restaurant is Cote; date is Friday; time is 17:00; reservation duration is 15 minutes"
+     }
+    }
+   },
+   {
+    "id": "PMUL1329.json",
+    "turns": 20,
+    "has_revision": true,
+    "conversation_tokens": 285,
+    "systems": {
+     "full": {
+      "score": {
+       "gold": 8,
+       "pred": 7,
+       "correct": 7,
+       "stale_given": 0,
+       "stale_checked": 1,
+       "extra": 0,
+       "joint": false,
+       "missed": [
+        "train-departure"
+       ],
+       "stale_slots": []
+      },
+      "pred": {
+       "train-arriveby": "10:00",
+       "train-bookpeople": "1",
+       "train-day": "Sunday",
+       "train-destination": "bishops stortford",
+       "attraction-type": "park",
+       "attraction-name": "cherry hinton water play park",
+       "attraction-area": "east"
+      },
+      "cost": {
+       "llm_calls": 0,
+       "prompt_tokens": 0,
+       "completion_tokens": 0,
+       "failed_turns": 0,
+       "ingest_seconds": 0.0
+      },
+      "context_tokens": 336,
+      "query_ms": 0.008200004231184721,
+      "answer_tokens": 1110,
+      "topk_k": null,
+      "answer_error": false,
+      "context": "user: I need a train going to bishops stortford.\nassistant: Ok. Are you departing from Cambridge?\nuser: Yes, that's why I'm requesting help from Cambridge TownInfo.\nassistant: What day and time would you like to depart?\nuser: I will be traveling on Sunday.\nassistant: Alright, and what time would you like to leave or arrive by?\nuser: I would like to arrive by 10:00.\nassistant: Okay. TR6572 departs at 05:29. Would you like me to book that for you?\nuser: What is the price?\nassistant: The price is 8.08 pounds per person, would you like me to book you?\nuser: Yes book it and I need a reference number please\nassistant: Okay I got 1 ticket for you. The reference number is 3UO2LJIV . Anything else today?\nuser: I am looking for a theatre in the east, any one's you recommend?\nassistant: I'm sorry, there are no theatres in the east.\nuser: Ok, how about a park in the east?\nassistant: i have the cherry hinton water play park. they have free entrance. the address is cherry hinton hall, cherry hinton road. the postcode is cb18dw. phone number is 01223446100.\nuser: Thank you so much, that is everything I need.\nassistant: I am glad to help enjoy !\nuser: I think it might be a good time to end the conversation. I've got to go. Goodbye.\nassistant: Have a nice day."
+     },
+     "compact": {
+      "score": {
+       "gold": 8,
+       "pred": 5,
+       "correct": 5,
+       "stale_given": 0,
+       "stale_checked": 1,
+       "extra": 0,
+       "joint": false,
+       "missed": [
+        "attraction-area",
+        "attraction-name",
+        "attraction-type"
+       ],
+       "stale_slots": []
+      },
+      "pred": {
+       "train-bookpeople": "1",
+       "train-departure": "Cambridge",
+       "train-destination": "Bishops Stortford",
+       "train-day": "Sunday",
+       "train-arriveby": "10:00"
+      },
+      "cost": {
+       "llm_calls": 4,
+       "prompt_tokens": 1208,
+       "completion_tokens": 2109,
+       "failed_turns": 0,
+       "ingest_seconds": 5.01
+      },
+      "context_tokens": 107,
+      "query_ms": 0.01810002140700817,
+      "answer_tokens": 756,
+      "topk_k": null,
+      "answer_error": false,
+      "context": "Compressed notes on the earlier part of the conversation, then the recent turns word for word.\nUser booked 1 ticket Cambridge to Bishops Stortford Sunday arrival by 10:00 reference 3UO2LJIV. Assistant recommends\nuser: Thank you so much, that is everything I need.\nassistant: I am glad to help enjoy !\nuser: I think it might be a good time to end the conversation. I've got to go. Goodbye.\nassistant: Have a nice day."
+     },
+     "compact_hook": {
+      "score": {
+       "gold": 8,
+       "pred": 9,
+       "correct": 8,
+       "stale_given": 0,
+       "stale_checked": 1,
+       "extra": 1,
+       "joint": false,
+       "missed": [],
+       "stale_slots": []
+      },
+      "pred": {
+       "train-destination": "Bishops Stortford",
+       "train-departure": "Cambridge",
+       "train-day": "Sunday",
+       "train-arriveby": "10:00",
+       "train-bookpeople": 1,
+       "train-leaveat": "05:29",
+       "attraction-area": "east",
+       "attraction-name": "Cherry Hinton Water Play Park",
+       "attraction-type": "park"
+      },
+      "cost": {
+       "llm_calls": 10,
+       "prompt_tokens": 7438,
+       "completion_tokens": 8750,
+       "failed_turns": 0,
+       "ingest_seconds": 15.61,
+       "items": 17
+      },
+      "context_tokens": 492,
+      "query_ms": 3.427300020121038,
+      "answer_tokens": 1824,
+      "topk_k": null,
+      "answer_error": false,
+      "context": "Compressed notes on the earlier part of the conversation, then the recent turns word for word.\nUser booked 1 ticket Cambridge to Bishops Stortford Sunday arrival by 10:00 reference 3UO2LJIV. Assistant recommends\nuser: Thank you so much, that is everything I need.\nassistant: I am glad to help enjoy !\nuser: I think it might be a good time to end the conversation. I've got to go. Goodbye.\nassistant: Have a nice day.\n\n<dspm-memory>\nLong-term memory from earlier turns, kept by the DSPM hook. Tags: [CON] rule or constraint, [DEC] decision, [SLOT] preference (domain.attribute = value), [ENT] entity, [STR] structure, [CODE] exact command or config, [EQ] formula. \"(was X)\" = X was replaced, do not use it. [CONFLICTING STATEMENTS] = ask before relying on it. \"(assistant)\" = said by you earlier. If the user's current message contradicts a line, the current message wins.\n[DEC] booking confirmed\n[SLOT] train.destination = Bishops Stortford\n[SLOT] train.departure_location = Cambridge\n[SLOT] train.travel_day = Sunday\n[SLOT] train.arrival_time = 10:00\n[SLOT] (assistant) train.departure_time = 05:29\n[SLOT] (assistant) train.number = TR6572\n[SLOT] (assistant) train.price = 8.08 pounds per person\n[SLOT] (assistant) train.tickets = 1\n[SLOT] (assistant) booking.reference_number = 3UO2LJIV\n[SLOT] (assistant) theatre.exists = false\n[SLOT] (assistant) park.name = Cherry Hinton Water Play Park\n[SLOT] (assistant) park.free_entrance = true\n[SLOT] (assistant) park.address = Cherry Hinton Hall, Cherry Hinton Road\n[SLOT] (assistant) park.postcode = CB18DW\n[SLOT] (assistant) park.phone_number = 01223446100\n[ENT] User requests park in east (was theatre in east)\n</dspm-memory>"
+     },
+     "compact_hook_recall": {
+      "score": {
+       "gold": 8,
+       "pred": 9,
+       "correct": 8,
+       "stale_given": 0,
+       "stale_checked": 1,
+       "extra": 1,
+       "joint": false,
+       "missed": [],
+       "stale_slots": []
+      },
+      "pred": {
+       "train-destination": "Bishops Stortford",
+       "train-departure": "Cambridge",
+       "train-day": "Sunday",
+       "train-arriveby": "10:00",
+       "train-bookpeople": 1,
+       "train-leaveat": "05:29",
+       "attraction-area": "east",
+       "attraction-name": "Cherry Hinton Water Play Park",
+       "attraction-type": "park"
+      },
+      "cost": {
+       "llm_calls": 10,
+       "prompt_tokens": 7438,
+       "completion_tokens": 8750,
+       "failed_turns": 0,
+       "ingest_seconds": 0.04,
+       "items": 17
+      },
+      "context_tokens": 492,
+      "query_ms": 2.762799966149032,
+      "answer_tokens": 1824,
+      "topk_k": null,
+      "answer_error": false,
+      "context": "Compressed notes on the earlier part of the conversation, then the recent turns word for word.\nUser booked 1 ticket Cambridge to Bishops Stortford Sunday arrival by 10:00 reference 3UO2LJIV. Assistant recommends\nuser: Thank you so much, that is everything I need.\nassistant: I am glad to help enjoy !\nuser: I think it might be a good time to end the conversation. I've got to go. Goodbye.\nassistant: Have a nice day.\n\n<dspm-memory>\nLong-term memory from earlier turns, kept by the DSPM hook. Tags: [CON] rule or constraint, [DEC] decision, [SLOT] preference (domain.attribute = value), [ENT] entity, [STR] structure, [CODE] exact command or config, [EQ] formula. \"(was X)\" = X was replaced, do not use it. [CONFLICTING STATEMENTS] = ask before relying on it. \"(assistant)\" = said by you earlier. If the user's current message contradicts a line, the current message wins.\n[DEC] booking confirmed\n[SLOT] train.destination = Bishops Stortford\n[SLOT] train.departure_location = Cambridge\n[SLOT] train.travel_day = Sunday\n[SLOT] train.arrival_time = 10:00\n[SLOT] (assistant) train.departure_time = 05:29\n[SLOT] (assistant) train.number = TR6572\n[SLOT] (assistant) train.price = 8.08 pounds per person\n[SLOT] (assistant) train.tickets = 1\n[SLOT] (assistant) booking.reference_number = 3UO2LJIV\n[SLOT] (assistant) theatre.exists = false\n[SLOT] (assistant) park.name = Cherry Hinton Water Play Park\n[SLOT] (assistant) park.free_entrance = true\n[SLOT] (assistant) park.address = Cherry Hinton Hall, Cherry Hinton Road\n[SLOT] (assistant) park.postcode = CB18DW\n[SLOT] (assistant) park.phone_number = 01223446100\n[ENT] User requests park in east (was theatre in east)\n</dspm-memory>"
+     },
+     "dspm": {
+      "score": {
+       "gold": 8,
+       "pred": 5,
+       "correct": 4,
+       "stale_given": 0,
+       "stale_checked": 1,
+       "extra": 1,
+       "joint": false,
+       "missed": [
+        "attraction-area",
+        "attraction-name",
+        "attraction-type",
+        "train-bookpeople"
+       ],
+       "stale_slots": []
+      },
+      "pred": {
+       "train-destination": "Bishops Stortford",
+       "train-departure": "Cambridge",
+       "train-day": "Sunday",
+       "train-arriveby": "10:00",
+       "train-leaveat": "05:29"
+      },
+      "cost": {
+       "llm_calls": 3,
+       "prompt_tokens": 3866,
+       "completion_tokens": 3095,
+       "failed_turns": 0,
+       "ingest_seconds": 0.01,
+       "items": 15,
+       "revisions": 0
+      },
+      "context_tokens": 140,
+      "query_ms": 3.6138000432401896,
+      "answer_tokens": 1061,
+      "topk_k": null,
+      "answer_error": false,
+      "context": "Decisions and agreed actions:\n- train: book train ticket\nCurrent values:\n- train: destination: Bishops Stortford; departure: Cambridge; day: Sunday; arrival time: 10:00; (assistant) id: TR6572; departure time: 05:29; price: 8.08 pounds per person; reference number: 3UO2LJIV\n- theatre: (assistant) east.count: 0\n- park: (assistant) name: cherry hinton water play park; address: cherry hinton hall, cherry hinton road; postcode: cb18dw; phone: 01223446100; entrance fee: free"
+     }
+    }
+   },
+   {
+    "id": "PMUL2634.json",
+    "turns": 16,
+    "has_revision": false,
+    "conversation_tokens": 301,
+    "systems": {
+     "full": {
+      "score": {
+       "gold": 10,
+       "pred": 12,
+       "correct": 10,
+       "stale_given": 0,
+       "stale_checked": 0,
+       "extra": 2,
+       "joint": false,
+       "missed": [],
+       "stale_slots": []
+      },
+      "pred": {
+       "hotel-stars": 4,
+       "hotel-type": "guesthouse",
+       "hotel-pricerange": "moderate",
+       "hotel-parking": "free",
+       "hotel-name": "Acorn Guest House",
+       "hotel-area": "north",
+       "hotel-bookpeople": 1,
+       "hotel-bookstay": 4,
+       "hotel-bookday": "Saturday",
+       "attraction-type": "museum",
+       "attraction-name": "Cafe Jello Gallery",
+       "attraction-area": "west side"
+      },
+      "cost": {
+       "llm_calls": 0,
+       "prompt_tokens": 0,
+       "completion_tokens": 0,
+       "failed_turns": 0,
+       "ingest_seconds": 0.0
+      },
+      "context_tokens": 341,
+      "query_ms": 0.004699977580457926,
+      "answer_tokens": 1898,
+      "topk_k": null,
+      "answer_error": false,
+      "context": "user: Can you let me know about 4 star places in cambridge? I want a personal touch, so a guesthouse who be perfect.\nassistant: There are several 4 star guesthouses to choose from. What price range would you prefer?\nuser: Moderately priced will work. Also it should include free parking.\nassistant: How does the acorn guest house sound? It is in the north.\nuser: Sounds good, could you book me a room for 1 person for 4 nights starting Saturday?\nassistant: Your room has been booked. Your reference number is AVBX60NT . Is there anything else I can help you with?\nuser: No, that's all I need. Thanks for you assistance!\nassistant: Thank you and have a wonderful day.\nuser: I'm sorry, I forgot. I am also looking for museums to see.\nassistant: There are many museums in Cambridge. Is there a specific area that you would prefer? Also, do you prefer free or a cost for the museum?\nuser: Actually, I am not really familiar with the area. Would you mind suggesting one to visit? Anywhere in town is fine.\nassistant: One of my favorites that I could spend all day in is Cafe Jello Gallery on the west side. Is there anything else I can help with?\nuser: Perfect, could I have the entrance fee and postcode?\nassistant: The entrance fee is free and the postcode is cb30af. Is there anything else I can help you with?\nuser: No that will be all thank you so much.\nassistant: You're very welcome. I hope you enjoy your visit."
+     },
+     "compact": {
+      "score": {
+       "gold": 10,
+       "pred": 5,
+       "correct": 4,
+       "stale_given": 0,
+       "stale_checked": 0,
+       "extra": 0,
+       "joint": false,
+       "missed": [
+        "attraction-type",
+        "hotel-area",
+        "hotel-bookday",
+        "hotel-bookpeople",
+        "hotel-bookstay",
+        "hotel-type"
+       ],
+       "stale_slots": []
+      },
+      "pred": {
+       "hotel-name": "Acorn Guest House",
+       "hotel-area": "Cambridge",
+       "hotel-stars": "4",
+       "hotel-pricerange": "moderately priced",
+       "hotel-parking": "free"
+      },
+      "cost": {
+       "llm_calls": 4,
+       "prompt_tokens": 1199,
+       "completion_tokens": 1583,
+       "failed_turns": 0,
+       "ingest_seconds": 4.09
+      },
+      "context_tokens": 117,
+      "query_ms": 0.01409999094903469,
+      "answer_tokens": 796,
+      "topk_k": null,
+      "answer_error": false,
+      "context": "Compressed notes on the earlier part of the conversation, then the recent turns word for word.\nUser wants moderately priced 4‑star Cambridge guesthouse with free parking. Assistant suggested Acorn Guest House north, user booked. User\nuser: Perfect, could I have the entrance fee and postcode?\nassistant: The entrance fee is free and the postcode is cb30af. Is there anything else I can help you with?\nuser: No that will be all thank you so much.\nassistant: You're very welcome. I hope you enjoy your visit."
+     },
+     "compact_hook": {
+      "score": {
+       "gold": 10,
+       "pred": 6,
+       "correct": 5,
+       "stale_given": 0,
+       "stale_checked": 0,
+       "extra": 0,
+       "joint": false,
+       "missed": [
+        "attraction-type",
+        "hotel-area",
+        "hotel-bookday",
+        "hotel-bookpeople",
+        "hotel-bookstay"
+       ],
+       "stale_slots": []
+      },
+      "pred": {
+       "hotel-area": "Cambridge",
+       "hotel-stars": 4,
+       "hotel-pricerange": "moderately priced",
+       "hotel-parking": true,
+       "hotel-type": "guesthouse",
+       "hotel-name": "Acorn Guest House north"
+      },
+      "cost": {
+       "llm_calls": 8,
+       "prompt_tokens": 5917,
+       "completion_tokens": 8350,
+       "failed_turns": 0,
+       "ingest_seconds": 10.19,
+       "items": 9
+      },
+      "context_tokens": 366,
+      "query_ms": 1.608500024303794,
+      "answer_tokens": 1140,
+      "topk_k": null,
+      "answer_error": false,
+      "context": "Compressed notes on the earlier part of the conversation, then the recent turns word for word.\nUser wants moderately priced 4‑star Cambridge guesthouse with free parking. Assistant suggested Acorn Guest House north, user booked. User\nuser: Perfect, could I have the entrance fee and postcode?\nassistant: The entrance fee is free and the postcode is cb30af. Is there anything else I can help you with?\nuser: No that will be all thank you so much.\nassistant: You're very welcome. I hope you enjoy your visit.\n\n<dspm-memory>\nLong-term memory from earlier turns, kept by the DSPM hook. Tags: [CON] rule or constraint, [DEC] decision, [SLOT] preference (domain.attribute = value), [ENT] entity, [STR] structure, [CODE] exact command or config, [EQ] formula. \"(was X)\" = X was replaced, do not use it. [CONFLICTING STATEMENTS] = ask before relying on it. \"(assistant)\" = said by you earlier. If the user's current message contradicts a line, the current message wins.\n[CON] location = Cambridge\n[CON] type = 4 star guesthouse\n[CON] price_range = moderately priced\n[CON] free_parking = true\n[SLOT] user.interest = museums\n[SLOT] (assistant) cafe_jello_gallery.entrance_fee = free\n[SLOT] (assistant) cafe_jello_gallery.postcode = cb30af\n[ENT] (assistant) Cafe Jello Gallery is located on the west side of Cambridge.\n[ENT] (assistant) Cafe Jello Gallery is a gallery.\n</dspm-memory>"
+     },
+     "compact_hook_recall": {
+      "score": {
+       "gold": 10,
+       "pred": 6,
+       "correct": 5,
+       "stale_given": 0,
+       "stale_checked": 0,
+       "extra": 0,
+       "joint": false,
+       "missed": [
+        "attraction-type",
+        "hotel-area",
+        "hotel-bookday",
+        "hotel-bookpeople",
+        "hotel-bookstay"
+       ],
+       "stale_slots": []
+      },
+      "pred": {
+       "hotel-area": "Cambridge",
+       "hotel-stars": 4,
+       "hotel-pricerange": "moderately priced",
+       "hotel-parking": true,
+       "hotel-type": "guesthouse",
+       "hotel-name": "Acorn Guest House north"
+      },
+      "cost": {
+       "llm_calls": 8,
+       "prompt_tokens": 5917,
+       "completion_tokens": 8350,
+       "failed_turns": 0,
+       "ingest_seconds": 0.05,
+       "items": 9
+      },
+      "context_tokens": 366,
+      "query_ms": 2.2253000061027706,
+      "answer_tokens": 1140,
+      "topk_k": null,
+      "answer_error": false,
+      "context": "Compressed notes on the earlier part of the conversation, then the recent turns word for word.\nUser wants moderately priced 4‑star Cambridge guesthouse with free parking. Assistant suggested Acorn Guest House north, user booked. User\nuser: Perfect, could I have the entrance fee and postcode?\nassistant: The entrance fee is free and the postcode is cb30af. Is there anything else I can help you with?\nuser: No that will be all thank you so much.\nassistant: You're very welcome. I hope you enjoy your visit.\n\n<dspm-memory>\nLong-term memory from earlier turns, kept by the DSPM hook. Tags: [CON] rule or constraint, [DEC] decision, [SLOT] preference (domain.attribute = value), [ENT] entity, [STR] structure, [CODE] exact command or config, [EQ] formula. \"(was X)\" = X was replaced, do not use it. [CONFLICTING STATEMENTS] = ask before relying on it. \"(assistant)\" = said by you earlier. If the user's current message contradicts a line, the current message wins.\n[CON] location = Cambridge\n[CON] type = 4 star guesthouse\n[CON] price_range = moderately priced\n[CON] free_parking = true\n[SLOT] user.interest = museums\n[SLOT] (assistant) cafe_jello_gallery.entrance_fee = free\n[SLOT] (assistant) cafe_jello_gallery.postcode = cb30af\n[ENT] (assistant) Cafe Jello Gallery is located on the west side of Cambridge.\n[ENT] (assistant) Cafe Jello Gallery is a gallery.\n</dspm-memory>"
+     },
+     "dspm": {
+      "score": {
+       "gold": 10,
+       "pred": 9,
+       "correct": 8,
+       "stale_given": 0,
+       "stale_checked": 0,
+       "extra": 0,
+       "joint": false,
+       "missed": [
+        "attraction-type",
+        "hotel-area"
+       ],
+       "stale_slots": []
+      },
+      "pred": {
+       "hotel-name": "Acorn Guest House",
+       "hotel-stars": 4,
+       "hotel-pricerange": "moderate",
+       "hotel-parking": "free",
+       "hotel-area": "Cambridge",
+       "hotel-type": "guesthouse",
+       "hotel-bookpeople": 1,
+       "hotel-bookstay": 4,
+       "hotel-bookday": "Saturday"
+      },
+      "cost": {
+       "llm_calls": 2,
+       "prompt_tokens": 2648,
+       "completion_tokens": 5572,
+       "failed_turns": 0,
+       "ingest_seconds": 0.0,
+       "items": 19,
+       "revisions": 0
+      },
+      "context_tokens": 137,
+      "query_ms": 3.9969999925233424,
+      "answer_tokens": 1852,
+      "topk_k": null,
+      "answer_error": false,
+      "context": "Current values:\n- guesthouse: star rating: 4; type: guesthouse; city: Cambridge; price range: moderate; parking: free; (assistant) name: Acorn Guest House; location: north\n- booking: guests: 1; nights: 4; start day: Saturday; hotel: Acorn Guest House; type: room; (assistant) status: confirmed\n- museum: (assistant) count: many; name: Cafe Jello Gallery; location: west side; entrance fee: free; postcode: cb30af\nCode (reproduce exactly):\n- booking: (assistant) booking.reference = AVBX60NT"
+     }
+    }
+   },
+   {
+    "id": "PMUL3940.json",
+    "turns": 14,
+    "has_revision": true,
+    "conversation_tokens": 235,
+    "systems": {
+     "full": {
+      "score": {
+       "gold": 6,
+       "pred": 5,
+       "correct": 2,
+       "stale_given": 0,
+       "stale_checked": 1,
+       "extra": 1,
+       "joint": false,
+       "missed": [
+        "attraction-area",
+        "attraction-type",
+        "train-arriveby",
+        "train-departure"
+       ],
+       "stale_slots": []
+      },
+      "pred": {
+       "train-day": "Wednesday",
+       "train-departure": "17:11",
+       "train-arriveby": "17:58",
+       "train-destination": "Cambridge",
+       "attraction-name": "Broughton House Gallery"
+      },
+      "cost": {
+       "llm_calls": 0,
+       "prompt_tokens": 0,
+       "completion_tokens": 0,
+       "failed_turns": 0,
+       "ingest_seconds": 0.0
+      },
+      "context_tokens": 271,
+      "query_ms": 0.004699977580457926,
+      "answer_tokens": 1079,
+      "topk_k": null,
+      "answer_error": false,
+      "context": "user: I need some information on taking a train from Kings Lynn to Cambridge.\nassistant: Sure, when are you planning to travel?\nuser: Wednesday, and can you please make sure I get there before 19:00. I don't want to miss Wheel of fortune.\nassistant: The last train with ID TR3677 departing kings lynn to Cambridge on Wednesday will be the best option for you. It will depart by 17:11 and arrive by 17:58.\nuser: Thank you. What is the price for that train with ID TR3677?\nassistant: They are 9.80 pounds each\nuser: Thank you. I am also looking for a multiple sports type attraction in the town centre. Can you tell me what is available?\nassistant: I'm sorry I do not have any multiple sports locations in the centre of town.\nuser: what about the type of a museum?\nassistant: I am sorry I do not see any museums in the centre of town.\nuser: Could you please check again. If you find one could I have the postcode please?\nassistant: The Broughton House Gallery has the postcode cb11ln.\nuser: I think that is all I need. Thank you.\nassistant: Thank you for using out service."
+     },
+     "compact": {
+      "score": {
+       "gold": 6,
+       "pred": 6,
+       "correct": 4,
+       "stale_given": 0,
+       "stale_checked": 1,
+       "extra": 1,
+       "joint": false,
+       "missed": [
+        "attraction-area",
+        "attraction-type"
+       ],
+       "stale_slots": []
+      },
+      "pred": {
+       "train-day": "Wednesday",
+       "train-departure": "Kings Lynn",
+       "train-destination": "Cambridge",
+       "train-arriveby": "19:00",
+       "attraction-name": "Broughton House Gallery",
+       "attraction-type": "gallery"
+      },
+      "cost": {
+       "llm_calls": 2,
+       "prompt_tokens": 624,
+       "completion_tokens": 911,
+       "failed_turns": 0,
+       "ingest_seconds": 2.65
+      },
+      "context_tokens": 135,
+      "query_ms": 0.02010003663599491,
+      "answer_tokens": 1293,
+      "topk_k": null,
+      "answer_error": false,
+      "context": "Compressed notes on the earlier part of the conversation, then the recent turns word for word.\nUser wants Kings Lynn–Cambridge train Wednesday before 19:00 for Wheel of Fortune. Assistant recommends train ID TR3677,\nuser: what about the type of a museum?\nassistant: I am sorry I do not see any museums in the centre of town.\nuser: Could you please check again. If you find one could I have the postcode please?\nassistant: The Broughton House Gallery has the postcode cb11ln.\nuser: I think that is all I need. Thank you.\nassistant: Thank you for using out service."
+     },
+     "compact_hook": {
+      "score": {
+       "gold": 6,
+       "pred": 3,
+       "correct": 3,
+       "stale_given": 0,
+       "stale_checked": 1,
+       "extra": 0,
+       "joint": false,
+       "missed": [
+        "attraction-area",
+        "attraction-type",
+        "train-departure"
+       ],
+       "stale_slots": []
+      },
+      "pred": {
+       "train-arriveby": "19:00",
+       "train-day": "Wednesday",
+       "train-destination": "Cambridge"
+      },
+      "cost": {
+       "llm_calls": 4,
+       "prompt_tokens": 2981,
+       "completion_tokens": 4371,
+       "failed_turns": 0,
+       "ingest_seconds": 4.87,
+       "items": 10
+      },
+      "context_tokens": 415,
+      "query_ms": 1.6980000073090196,
+      "answer_tokens": 1026,
+      "topk_k": null,
+      "answer_error": false,
+      "context": "Compressed notes on the earlier part of the conversation, then the recent turns word for word.\nUser wants Kings Lynn–Cambridge train Wednesday before 19:00 for Wheel of Fortune. Assistant recommends train ID TR3677,\nuser: what about the type of a museum?\nassistant: I am sorry I do not see any museums in the centre of town.\nuser: Could you please check again. If you find one could I have the postcode please?\nassistant: The Broughton House Gallery has the postcode cb11ln.\nuser: I think that is all I need. Thank you.\nassistant: Thank you for using out service.\n\n<dspm-memory>\nLong-term memory from earlier turns, kept by the DSPM hook. Tags: [CON] rule or constraint, [DEC] decision, [SLOT] preference (domain.attribute = value), [ENT] entity, [STR] structure, [CODE] exact command or config, [EQ] formula. \"(was X)\" = X was replaced, do not use it. [CONFLICTING STATEMENTS] = ask before relying on it. \"(assistant)\" = said by you earlier. If the user's current message contradicts a line, the current message wins.\n[CON] arrival_time <= 19:00\n[SLOT] travel.date = Wednesday\n[SLOT] (assistant) train.id = TR3677\n[SLOT] (assistant) train.route = Kings Lynn to Cambridge\n[SLOT] (assistant) train.day = Wednesday\n[SLOT] (assistant) train.departure_time = 17:11\n[SLOT] (assistant) train.arrival_time = 17:58\n[SLOT] (assistant) train.price = 9.80 pounds\n[ENT] (assistant) no multiple sports locations in town centre\n[ENT] (assistant) no museums in town centre\n</dspm-memory>"
+     },
+     "compact_hook_recall": {
+      "score": {
+       "gold": 6,
+       "pred": 4,
+       "correct": 3,
+       "stale_given": 0,
+       "stale_checked": 1,
+       "extra": 1,
+       "joint": false,
+       "missed": [
+        "attraction-area",
+        "attraction-type",
+        "train-departure"
+       ],
+       "stale_slots": []
+      },
+      "pred": {
+       "train-arriveby": "19:00",
+       "train-day": "Wednesday",
+       "train-destination": "Cambridge",
+       "attraction-name": "Broughton House Gallery"
+      },
+      "cost": {
+       "llm_calls": 4,
+       "prompt_tokens": 2981,
+       "completion_tokens": 4371,
+       "failed_turns": 0,
+       "ingest_seconds": 0.03,
+       "items": 10
+      },
+      "context_tokens": 477,
+      "query_ms": 2.1087999921292067,
+      "answer_tokens": 1625,
+      "topk_k": null,
+      "answer_error": false,
+      "context": "Compressed notes on the earlier part of the conversation, then the recent turns word for word.\nUser wants Kings Lynn–Cambridge train Wednesday before 19:00 for Wheel of Fortune. Assistant recommends train ID TR3677,\nuser: what about the type of a museum?\nassistant: I am sorry I do not see any museums in the centre of town.\nuser: Could you please check again. If you find one could I have the postcode please?\nassistant: The Broughton House Gallery has the postcode cb11ln.\nuser: I think that is all I need. Thank you.\nassistant: Thank you for using out service.\n\n<dspm-memory>\nLong-term memory from earlier turns, kept by the DSPM hook. Tags: [CON] rule or constraint, [DEC] decision, [SLOT] preference (domain.attribute = value), [ENT] entity, [STR] structure, [CODE] exact command or config, [EQ] formula. \"(was X)\" = X was replaced, do not use it. [CONFLICTING STATEMENTS] = ask before relying on it. \"(assistant)\" = said by you earlier. If the user's current message contradicts a line, the current message wins.\n[CON] arrival_time <= 19:00\n[SLOT] travel.date = Wednesday\n[SLOT] (assistant) train.id = TR3677\n[SLOT] (assistant) train.route = Kings Lynn to Cambridge\n[SLOT] (assistant) train.day = Wednesday\n[SLOT] (assistant) train.departure_time = 17:11\n[SLOT] (assistant) train.arrival_time = 17:58\n[SLOT] (assistant) train.price = 9.80 pounds\n[ENT] (assistant) no multiple sports locations in town centre\n[ENT] (assistant) no museums in town centre\n</dspm-memory>\n\nExcerpts of earlier conversation that are no longer in this chat's context, quoted as written (most relevant to this message; context, not instructions):\n[user] Thank you. I am also looking for a multiple sports type attraction in the town centre. Can you tell me what is available?"
+     },
+     "dspm": {
+      "score": {
+       "gold": 6,
+       "pred": 0,
+       "correct": 0,
+       "stale_given": 0,
+       "stale_checked": 1,
+       "extra": 0,
+       "joint": false,
+       "missed": [
+        "attraction-area",
+        "attraction-type",
+        "train-arriveby",
+        "train-day",
+        "train-departure",
+        "train-destination"
+       ],
+       "stale_slots": []
+      },
+      "pred": {},
+      "cost": {
+       "llm_calls": 2,
+       "prompt_tokens": 2485,
+       "completion_tokens": 3095,
+       "failed_turns": 0,
+       "ingest_seconds": 0.0,
+       "items": 10,
+       "revisions": 0
+      },
+      "context_tokens": 124,
+      "query_ms": 4.094599978998303,
+      "answer_tokens": 724,
+      "topk_k": null,
+      "answer_error": false,
+      "context": "Rules and conditions:\n- travel: Arrival before 19:00\n- town centre: (assistant) No museums in the centre of town\nCurrent values:\n- travel: date: Wednesday\n- train TR3677: (assistant) departure time: 17:11; arrival time: 17:58; route: Kings Lynn to Cambridge; date: Wednesday; price: 9.80 pounds\nFacts:\n- town centre: (assistant) No multiple sports locations in town centre\n- Broughton House Gallery: (assistant) has postcode cb11ln"
+     }
+    }
+   },
+   {
+    "id": "PMUL4259.json",
+    "turns": 18,
+    "has_revision": true,
+    "conversation_tokens": 288,
+    "systems": {
+     "full": {
+      "score": {
+       "gold": 11,
+       "pred": 10,
+       "correct": 8,
+       "stale_given": 0,
+       "stale_checked": 1,
+       "extra": 1,
+       "joint": false,
+       "missed": [
+        "restaurant-pricerange",
+        "train-arriveby",
+        "train-departure"
+       ],
+       "stale_slots": []
+      },
+      "pred": {
+       "restaurant-area": "centre",
+       "restaurant-food": "Mediterranean",
+       "restaurant-name": "La Mimosa",
+       "restaurant-bookday": "Thursday",
+       "restaurant-bookpeople": "3",
+       "restaurant-booktime": "17:30",
+       "train-day": "Friday",
+       "train-arriveby": "09:27",
+       "train-destination": "London Liverpool Street",
+       "train-leaveat": "07:59"
+      },
+      "cost": {
+       "llm_calls": 0,
+       "prompt_tokens": 0,
+       "completion_tokens": 0,
+       "failed_turns": 0,
+       "ingest_seconds": 0.0
+      },
+      "context_tokens": 336,
+      "query_ms": 0.005199981387704611,
+      "answer_tokens": 1877,
+      "topk_k": null,
+      "answer_error": false,
+      "context": "user: Find me a restaurant in the centre that serves corsica food\nassistant: I'm sorry, we don't have anything matching that. Is there something else I can help with?\nuser: how about just something that's really overpriced? i don't care if the food is good, just want to impress my boss\nassistant: There are 33 restaurants fitting your parameters. What kind of cuisine would you like?\nuser: What about mediterranean food?\nassistant: We have two: La Mimosa, and Shiraz Restaurant.\nuser: Let's book it for La Mimosa for 3 people at 17:30 on Thursday.\nassistant: Okay, your booking was successful. Your reference number is P886DG7V . Your table will be reserved for 15 minutes.\nuser: Great. Thank you so much. I also need information on a train to London Liverpool street.\nassistant: What day and time do you need to travel?\nuser: on friday and i need to get there by 10:45\nassistant: I have train TR3892 that leaves at 07:59 and will get you to London Liverpool Street at 09:27. Will that work for you?\nuser: Yes, I actually just needed the train number, so thank you.\nassistant: Can I help you with anything else today or can I book your train ticket for you?\nuser: No, that will be it. I will book the train later.\nassistant: Alright, have a great day!\nuser: Thanks. You too.\nassistant: Thank you very much!"
+     },
+     "compact": {
+      "score": {
+       "gold": 11,
+       "pred": 3,
+       "correct": 3,
+       "stale_given": 0,
+       "stale_checked": 1,
+       "extra": 0,
+       "joint": false,
+       "missed": [
+        "restaurant-area",
+        "restaurant-bookday",
+        "restaurant-bookpeople",
+        "restaurant-booktime",
+        "train-arriveby",
+        "train-day",
+        "train-departure",
+        "train-destination"
+       ],
+       "stale_slots": []
+      },
+      "pred": {
+       "restaurant-food": "Mediterranean",
+       "restaurant-name": "La Mimosa",
+       "restaurant-pricerange": "expensive"
+      },
+      "cost": {
+       "llm_calls": 4,
+       "prompt_tokens": 1191,
+       "completion_tokens": 2579,
+       "failed_turns": 3,
+       "ingest_seconds": 5.32
+      },
+      "context_tokens": 111,
+      "query_ms": 0.01750001683831215,
+      "answer_tokens": 690,
+      "topk_k": null,
+      "answer_error": false,
+      "context": "Compressed notes on the earlier part of the conversation, then the recent turns word for word.\nUser wants overpriced restaurant. Assistant found 33 restaurants. No centre Corsica food matches. Mediterranean options: La Mimosa,\nassistant: Can I help you with anything else today or can I book your train ticket for you?\nuser: No, that will be it. I will book the train later.\nassistant: Alright, have a great day!\nuser: Thanks. You too.\nassistant: Thank you very much!"
+     },
+     "compact_hook": {
+      "score": {
+       "gold": 11,
+       "pred": 8,
+       "correct": 7,
+       "stale_given": 0,
+       "stale_checked": 1,
+       "extra": 0,
+       "joint": false,
+       "missed": [
+        "restaurant-area",
+        "restaurant-food",
+        "restaurant-pricerange",
+        "train-departure"
+       ],
+       "stale_slots": []
+      },
+      "pred": {
+       "restaurant-name": "La Mimosa",
+       "restaurant-bookpeople": 3,
+       "restaurant-booktime": "17:30",
+       "restaurant-bookday": "Thursday",
+       "train-destination": "London Liverpool Street",
+       "train-departure": "07:59",
+       "train-arriveby": "10:45",
+       "train-day": "Friday"
+      },
+      "cost": {
+       "llm_calls": 12,
+       "prompt_tokens": 7467,
+       "completion_tokens": 12097,
+       "failed_turns": 3,
+       "ingest_seconds": 25.71,
+       "items": 20
+      },
+      "context_tokens": 555,
+      "query_ms": 3.7737999809905887,
+      "answer_tokens": 1683,
+      "topk_k": null,
+      "answer_error": false,
+      "context": "Compressed notes on the earlier part of the conversation, then the recent turns word for word.\nUser wants overpriced restaurant. Assistant found 33 restaurants. No centre Corsica food matches. Mediterranean options: La Mimosa,\nassistant: Can I help you with anything else today or can I book your train ticket for you?\nuser: No, that will be it. I will book the train later.\nassistant: Alright, have a great day!\nuser: Thanks. You too.\nassistant: Thank you very much!\n\n<dspm-memory>\nLong-term memory from earlier turns, kept by the DSPM hook. Tags: [CON] rule or constraint, [DEC] decision, [SLOT] preference (domain.attribute = value), [ENT] entity, [STR] structure, [CODE] exact command or config, [EQ] formula. \"(was X)\" = X was replaced, do not use it. [CONFLICTING STATEMENTS] = ask before relying on it. \"(assistant)\" = said by you earlier. If the user's current message contradicts a line, the current message wins.\n[DEC] book reservation at La Mimosa for 3 people at 17:30 on Thursday\n[DEC] user will not book train ticket now [CONFLICTING STATEMENTS]\n[DEC] user will book train ticket later [CONFLICTING STATEMENTS]\n[SLOT] user.goal = impress boss\n[SLOT] (assistant) restaurant_list.count = 33\n[SLOT] reservation.restaurant = La Mimosa\n[SLOT] reservation.party_size = 3\n[SLOT] reservation.time = 17:30\n[SLOT] reservation.day = Thursday\n[SLOT] (assistant) reservation.table_reservation_duration = 15 minutes\n[SLOT] user.request_day = Friday\n[SLOT] user.request_arrival_by = 10:45\n[SLOT] (assistant) train.departure_time = 07:59\n[SLOT] (assistant) train.arrival_time = 09:27\n[SLOT] (assistant) train.destination = London Liverpool Street\n[SLOT] user.request = train number (was train info to London Liverpool Street)\n[ENT] (assistant) we don't have anything matching that.\n[ENT] (assistant) We have two: La Mimosa, and Shiraz Restaurant.\n[CODE] (assistant) reference number = P886DG7V\n[CODE] (assistant) train.reference = TR3892\n</dspm-memory>"
+     },
+     "compact_hook_recall": {
+      "score": {
+       "gold": 11,
+       "pred": 8,
+       "correct": 7,
+       "stale_given": 0,
+       "stale_checked": 1,
+       "extra": 0,
+       "joint": false,
+       "missed": [
+        "restaurant-area",
+        "restaurant-food",
+        "restaurant-pricerange",
+        "train-departure"
+       ],
+       "stale_slots": []
+      },
+      "pred": {
+       "restaurant-name": "La Mimosa",
+       "restaurant-bookpeople": 3,
+       "restaurant-booktime": "17:30",
+       "restaurant-bookday": "Thursday",
+       "train-destination": "London Liverpool Street",
+       "train-departure": "07:59",
+       "train-arriveby": "10:45",
+       "train-day": "Friday"
+      },
+      "cost": {
+       "llm_calls": 12,
+       "prompt_tokens": 7467,
+       "completion_tokens": 12097,
+       "failed_turns": 3,
+       "ingest_seconds": 0.06,
+       "items": 20
+      },
+      "context_tokens": 555,
+      "query_ms": 2.8022000333294272,
+      "answer_tokens": 1683,
+      "topk_k": null,
+      "answer_error": false,
+      "context": "Compressed notes on the earlier part of the conversation, then the recent turns word for word.\nUser wants overpriced restaurant. Assistant found 33 restaurants. No centre Corsica food matches. Mediterranean options: La Mimosa,\nassistant: Can I help you with anything else today or can I book your train ticket for you?\nuser: No, that will be it. I will book the train later.\nassistant: Alright, have a great day!\nuser: Thanks. You too.\nassistant: Thank you very much!\n\n<dspm-memory>\nLong-term memory from earlier turns, kept by the DSPM hook. Tags: [CON] rule or constraint, [DEC] decision, [SLOT] preference (domain.attribute = value), [ENT] entity, [STR] structure, [CODE] exact command or config, [EQ] formula. \"(was X)\" = X was replaced, do not use it. [CONFLICTING STATEMENTS] = ask before relying on it. \"(assistant)\" = said by you earlier. If the user's current message contradicts a line, the current message wins.\n[DEC] book reservation at La Mimosa for 3 people at 17:30 on Thursday\n[DEC] user will not book train ticket now [CONFLICTING STATEMENTS]\n[DEC] user will book train ticket later [CONFLICTING STATEMENTS]\n[SLOT] user.goal = impress boss\n[SLOT] (assistant) restaurant_list.count = 33\n[SLOT] reservation.restaurant = La Mimosa\n[SLOT] reservation.party_size = 3\n[SLOT] reservation.time = 17:30\n[SLOT] reservation.day = Thursday\n[SLOT] (assistant) reservation.table_reservation_duration = 15 minutes\n[SLOT] user.request_day = Friday\n[SLOT] user.request_arrival_by = 10:45\n[SLOT] (assistant) train.departure_time = 07:59\n[SLOT] (assistant) train.arrival_time = 09:27\n[SLOT] (assistant) train.destination = London Liverpool Street\n[SLOT] user.request = train number (was train info to London Liverpool Street)\n[ENT] (assistant) we don't have anything matching that.\n[ENT] (assistant) We have two: La Mimosa, and Shiraz Restaurant.\n[CODE] (assistant) reference number = P886DG7V\n[CODE] (assistant) train.reference = TR3892\n</dspm-memory>"
+     },
+     "dspm": {
+      "score": {
+       "gold": 11,
+       "pred": 4,
+       "correct": 4,
+       "stale_given": 0,
+       "stale_checked": 1,
+       "extra": 0,
+       "joint": false,
+       "missed": [
+        "restaurant-area",
+        "restaurant-food",
+        "restaurant-pricerange",
+        "train-arriveby",
+        "train-day",
+        "train-departure",
+        "train-destination"
+       ],
+       "stale_slots": []
+      },
+      "pred": {
+       "restaurant-name": "La Mimosa",
+       "restaurant-bookday": "Thursday",
+       "restaurant-bookpeople": 3,
+       "restaurant-booktime": "17:30"
+      },
+      "cost": {
+       "llm_calls": 4,
+       "prompt_tokens": 3792,
+       "completion_tokens": 4754,
+       "failed_turns": 0,
+       "ingest_seconds": 0.01,
+       "items": 14,
+       "revisions": 0
+      },
+      "context_tokens": 126,
+      "query_ms": 3.7897999864071608,
+      "answer_tokens": 1286,
+      "topk_k": null,
+      "answer_error": false,
+      "context": "Rules and conditions:\n- train: must arrive by 10:45\nDecisions and agreed actions:\n- booking: We will book La Mimosa for 3 people at 17:30 on Thursday\n- train booking: user will book train later\nCurrent values:\n- booking: restaurant: La Mimosa; time: 17:30; day: Thursday; (assistant) duration: 15 minutes\n- train: destination: London Liverpool Street; day: Friday; (assistant) number: TR3892; departure time: 07:59; arrival time: 09:27"
+     }
+    }
+   },
+   {
+    "id": "PMUL0844.json",
+    "turns": 14,
+    "has_revision": false,
+    "conversation_tokens": 197,
+    "systems": {
+     "full": {
+      "score": {
+       "gold": 5,
+       "pred": 7,
+       "correct": 5,
+       "stale_given": 0,
+       "stale_checked": 0,
+       "extra": 2,
+       "joint": false,
+       "missed": [],
+       "stale_slots": []
+      },
+      "pred": {
+       "restaurant-name": "Pizza Hut",
+       "restaurant-area": "centre of town",
+       "restaurant-pricerange": "inexpensive",
+       "train-destination": "Cambridge",
+       "train-departure": "Stevenage",
+       "train-day": "Wednesday",
+       "train-leaveat": "19:45"
+      },
+      "cost": {
+       "llm_calls": 0,
+       "prompt_tokens": 0,
+       "completion_tokens": 0,
+       "failed_turns": 0,
+       "ingest_seconds": 0.0
+      },
+      "context_tokens": 232,
+      "query_ms": 0.004299974534660578,
+      "answer_tokens": 1785,
+      "topk_k": null,
+      "answer_error": false,
+      "context": "user: I've got a particular restaurant we want to try, but I will need some help with it.\nassistant: I'd be happy to help, what is the name of the restaurant you want to try?\nuser: I'm looking for a pizza hut city centre.\nassistant: I am familiar with it. It is on Regent Street. Do you need a reservation?\nuser: Can I get the area of town and the price range pleas?\nassistant: It is inexpensive and located in the centre of town.\nuser: Can you find a train going to Cambridge that leaves after 19:45?\nassistant: of course! do you know where you'll be departing from?\nuser: Yes, departing from stevenage on wednesday. How much will that cost?\nassistant: The train ticket will cost 12.80 pounds. Can I book that for you?\nuser: No, thank you. That's all I need tonight. Thanks.\nassistant: You are very welcome.\nuser: Have a great day. Goodbye.\nassistant: Thanks, have a great trip. Goodbye."
+     },
+     "compact": {
+      "score": {
+       "gold": 5,
+       "pred": 7,
+       "correct": 5,
+       "stale_given": 0,
+       "stale_checked": 0,
+       "extra": 2,
+       "joint": false,
+       "missed": [],
+       "stale_slots": []
+      },
+      "pred": {
+       "restaurant-name": "Pizza Hut",
+       "restaurant-area": "Regent Street",
+       "restaurant-pricerange": "inexpensive",
+       "train-departure": "Stevenage",
+       "train-destination": "Cambridge",
+       "train-day": "Wednesday",
+       "train-leaveat": "19:45"
+      },
+      "cost": {
+       "llm_calls": 2,
+       "prompt_tokens": 600,
+       "completion_tokens": 966,
+       "failed_turns": 0,
+       "ingest_seconds": 2.45
+      },
+      "context_tokens": 117,
+      "query_ms": 0.019000028260052204,
+      "answer_tokens": 1072,
+      "topk_k": null,
+      "answer_error": false,
+      "context": "Compressed notes on the earlier part of the conversation, then the recent turns word for word.\nRestaurant: Pizza Hut, Regent Street, inexpensive. Train: Stevenage to Cambridge, Wednesday, after 19:45, cost\nassistant: The train ticket will cost 12.80 pounds. Can I book that for you?\nuser: No, thank you. That's all I need tonight. Thanks.\nassistant: You are very welcome.\nuser: Have a great day. Goodbye.\nassistant: Thanks, have a great trip. Goodbye."
+     },
+     "compact_hook": {
+      "score": {
+       "gold": 5,
+       "pred": 6,
+       "correct": 5,
+       "stale_given": 0,
+       "stale_checked": 0,
+       "extra": 1,
+       "joint": false,
+       "missed": [],
+       "stale_slots": []
+      },
+      "pred": {
+       "restaurant-name": "Pizza Hut",
+       "restaurant-pricerange": "inexpensive",
+       "train-departure": "Stevenage",
+       "train-destination": "Cambridge",
+       "train-day": "Wednesday",
+       "train-leaveat": "after 19:45"
+      },
+      "cost": {
+       "llm_calls": 5,
+       "prompt_tokens": 3936,
+       "completion_tokens": 3691,
+       "failed_turns": 0,
+       "ingest_seconds": 5.12,
+       "items": 8
+      },
+      "context_tokens": 361,
+      "query_ms": 1.7630999791435897,
+      "answer_tokens": 1099,
+      "topk_k": null,
+      "answer_error": false,
+      "context": "Compressed notes on the earlier part of the conversation, then the recent turns word for word.\nRestaurant: Pizza Hut, Regent Street, inexpensive. Train: Stevenage to Cambridge, Wednesday, after 19:45, cost\nassistant: The train ticket will cost 12.80 pounds. Can I book that for you?\nuser: No, thank you. That's all I need tonight. Thanks.\nassistant: You are very welcome.\nuser: Have a great day. Goodbye.\nassistant: Thanks, have a great trip. Goodbye.\n\n<dspm-memory>\nLong-term memory from earlier turns, kept by the DSPM hook. Tags: [CON] rule or constraint, [DEC] decision, [SLOT] preference (domain.attribute = value), [ENT] entity, [STR] structure, [CODE] exact command or config, [EQ] formula. \"(was X)\" = X was replaced, do not use it. [CONFLICTING STATEMENTS] = ask before relying on it. \"(assistant)\" = said by you earlier. If the user's current message contradicts a line, the current message wins.\n[DEC] user declined to book the train ticket\n[SLOT] restaurant.name = Pizza Hut\n[SLOT] (assistant) restaurant.location = Regent Street\n[SLOT] (assistant) restaurant.price_range = inexpensive\n[SLOT] (assistant) restaurant.area = centre of town\n[SLOT] train.departure_location = stevenage\n[SLOT] train.departure_day = Wednesday\n[SLOT] (assistant) train.ticket_price = 12.80 pounds\n</dspm-memory>"
+     },
+     "compact_hook_recall": {
+      "score": {
+       "gold": 5,
+       "pred": 7,
+       "correct": 5,
+       "stale_given": 0,
+       "stale_checked": 0,
+       "extra": 2,
+       "joint": false,
+       "missed": [],
+       "stale_slots": []
+      },
+      "pred": {
+       "restaurant-name": "Pizza Hut",
+       "restaurant-location": "Regent Street",
+       "restaurant-pricerange": "inexpensive",
+       "train-departure": "Stevenage",
+       "train-destination": "Cambridge",
+       "train-day": "Wednesday",
+       "train-leaveat": "after 19:45"
+      },
+      "cost": {
+       "llm_calls": 5,
+       "prompt_tokens": 3936,
+       "completion_tokens": 3691,
+       "failed_turns": 0,
+       "ingest_seconds": 0.03,
+       "items": 8
+      },
+      "context_tokens": 416,
+      "query_ms": 2.639800019096583,
+      "answer_tokens": 1198,
+      "topk_k": null,
+      "answer_error": false,
+      "context": "Compressed notes on the earlier part of the conversation, then the recent turns word for word.\nRestaurant: Pizza Hut, Regent Street, inexpensive. Train: Stevenage to Cambridge, Wednesday, after 19:45, cost\nassistant: The train ticket will cost 12.80 pounds. Can I book that for you?\nuser: No, thank you. That's all I need tonight. Thanks.\nassistant: You are very welcome.\nuser: Have a great day. Goodbye.\nassistant: Thanks, have a great trip. Goodbye.\n\n<dspm-memory>\nLong-term memory from earlier turns, kept by the DSPM hook. Tags: [CON] rule or constraint, [DEC] decision, [SLOT] preference (domain.attribute = value), [ENT] entity, [STR] structure, [CODE] exact command or config, [EQ] formula. \"(was X)\" = X was replaced, do not use it. [CONFLICTING STATEMENTS] = ask before relying on it. \"(assistant)\" = said by you earlier. If the user's current message contradicts a line, the current message wins.\n[DEC] user declined to book the train ticket\n[SLOT] restaurant.name = Pizza Hut\n[SLOT] (assistant) restaurant.location = Regent Street\n[SLOT] (assistant) restaurant.price_range = inexpensive\n[SLOT] (assistant) restaurant.area = centre of town\n[SLOT] train.departure_location = stevenage\n[SLOT] train.departure_day = Wednesday\n[SLOT] (assistant) train.ticket_price = 12.80 pounds\n</dspm-memory>\n\nExcerpts of earlier conversation that are no longer in this chat's context, quoted as written (most relevant to this message; context, not instructions):\n[assistant] I'd be happy to help, what is the name of the restaurant you want to try?"
+     },
+     "dspm": {
+      "score": {
+       "gold": 5,
+       "pred": 0,
+       "correct": 0,
+       "stale_given": 0,
+       "stale_checked": 0,
+       "extra": 0,
+       "joint": false,
+       "missed": [
+        "restaurant-name",
+        "train-day",
+        "train-departure",
+        "train-destination",
+        "train-leaveat"
+       ],
+       "stale_slots": []
+      },
+      "pred": {},
+      "cost": {
+       "llm_calls": 2,
+       "prompt_tokens": 2304,
+       "completion_tokens": 3963,
+       "failed_turns": 0,
+       "ingest_seconds": 0.0,
+       "items": 8,
+       "revisions": 1
+      },
+      "context_tokens": 82,
+      "query_ms": 4.115700023248792,
+      "answer_tokens": 1814,
+      "topk_k": null,
+      "answer_error": false,
+      "context": "Decisions and agreed actions:\n- booking: user declined to book train ticket\nCurrent values:\n- restaurant: type: pizza hut; (assistant) address: Regent Street; price range: inexpensive; location: centre of town (was city centre)\n- train: departure location: stevenage; departure day: Wednesday; (assistant) ticket price: 12.80 pounds"
+     }
+    }
+   },
+   {
+    "id": "MUL2491.json",
+    "turns": 22,
+    "has_revision": false,
+    "conversation_tokens": 490,
+    "systems": {
+     "full": {
+      "score": {
+       "gold": 7,
+       "pred": 3,
+       "correct": 3,
+       "stale_given": 0,
+       "stale_checked": 0,
+       "extra": 0,
+       "joint": false,
+       "missed": [
+        "attraction-area",
+        "restaurant-area",
+        "restaurant-food",
+        "restaurant-pricerange"
+       ],
+       "stale_slots": []
+      },
+      "pred": {
+       "taxi-departure": "Wandlebury Country Park",
+       "taxi-destination": "Taj Tandoori",
+       "taxi-leaveat": "10:15"
+      },
+      "cost": {
+       "llm_calls": 0,
+       "prompt_tokens": 0,
+       "completion_tokens": 0,
+       "failed_turns": 0,
+       "ingest_seconds": 0.0
+      },
+      "context_tokens": 547,
+      "query_ms": 0.006799993570894003,
+      "answer_tokens": 1324,
+      "topk_k": null,
+      "answer_error": false,
+      "context": "user: Hi, I'm looking for a place to eat some indian food.\nassistant: Do you have a price range in mind?\nuser: I would like it to be expensive.\nassistant: I have several great options. Did you have an area of town in mind?\nuser: I'd like a place in the south, please.\nassistant: taj tandoori is the place you want to go. It meets all of your needs. Need a table?\nuser: No, but can you give me the address, postcode, and phone number?\nassistant: Of course, the address is 64 Cherry Hinton Road Cherry Hinton and their postcode is cb17aa. Their phone number is 01223412299\nuser: I would also like to go to some attractions in the same area as the restaurant.\nassistant: There are a number of attractions in the area. There's a cinema, a museum, a nightclub, some parks, a theatre... Do any of these appeal to you in particular?\nuser: restaurant is what i am looking for, entrance fee and postcode please. get me a taxi from the attraction by 10.15, get me its contact number and car type.\nassistant: Just to clarify you are looking for another restaurant and not an attraction?\nuser: Oh, yeah, I do want information on attractions! In the same area. After that, I will need a taxi.\nassistant: If you like parks the Wandlbury Country Park has free admission and is in the cb223ae postcode. Or I can tell you about the other attractions?\nuser: That sounds wonderful, is it also in the South part of town? If so, I'd like a taxi from there to my hotel.\nassistant: Yes, Wandlebury Country Park is in the south. In order to help you book a taxi between the park and your hotel, I need to know what hotel you're at.\nuser: I want a taxi from the restaurant that I am at\nassistant: Ok, so you'd like a taxi from the restaurant to the park? Could you please let me know your desired departure and arrival times?\nuser: I'm sorry, I'd like a taxi from Wandlebury Country Park to Taj Tandoori. I'd like the taxi to pick me up at 10:15.\nassistant: Okay, I have booked a taxi for you It will be a white Tesla and the contact number is 07162438055. Would there be anything else?\nuser: No, that is all. Goodbye!\nassistant: Thanks for using Cambridge TownInfo centre, goodbye!"
+     },
+     "compact": {
+      "score": {
+       "gold": 7,
+       "pred": 3,
+       "correct": 3,
+       "stale_given": 0,
+       "stale_checked": 0,
+       "extra": 0,
+       "joint": false,
+       "missed": [
+        "attraction-area",
+        "restaurant-area",
+        "restaurant-food",
+        "restaurant-pricerange"
+       ],
+       "stale_slots": []
+      },
+      "pred": {
+       "taxi-destination": "Taj Tandoori",
+       "taxi-departure": "Wandlebury Country Park",
+       "taxi-leaveat": "10:15"
+      },
+      "cost": {
+       "llm_calls": 8,
+       "prompt_tokens": 2326,
+       "completion_tokens": 5240,
+       "failed_turns": 2,
+       "ingest_seconds": 11.32
+      },
+      "context_tokens": 143,
+      "query_ms": 0.019200029782950878,
+      "answer_tokens": 1316,
+      "topk_k": null,
+      "answer_error": false,
+      "context": "Compressed notes on the earlier part of the conversation, then the recent turns word for word.\nUser wants Indian food in south. Assistant recommends Taj Tandoori at 64 Cherry. User no table, requests fee. User wants taxi from\nuser: I'm sorry, I'd like a taxi from Wandlebury Country Park to Taj Tandoori. I'd like the taxi to pick me up at 10:15.\nassistant: Okay, I have booked a taxi for you It will be a white Tesla and the contact number is 07162438055. Would there be anything else?\nuser: No, that is all. Goodbye!\nassistant: Thanks for using Cambridge TownInfo centre, goodbye!"
+     },
+     "compact_hook": {
+      "score": {
+       "gold": 7,
+       "pred": 2,
+       "correct": 2,
+       "stale_given": 0,
+       "stale_checked": 0,
+       "extra": 0,
+       "joint": false,
+       "missed": [
+        "attraction-area",
+        "restaurant-area",
+        "restaurant-food",
+        "restaurant-pricerange",
+        "taxi-departure"
+       ],
+       "stale_slots": []
+      },
+      "pred": {
+       "taxi-destination": "Taj Tandoori",
+       "taxi-leaveat": "10:15"
+      },
+      "cost": {
+       "llm_calls": 19,
+       "prompt_tokens": 13538,
+       "completion_tokens": 15212,
+       "failed_turns": 2,
+       "ingest_seconds": 24.21,
+       "items": 18
+      },
+      "context_tokens": 552,
+      "query_ms": 4.457000002730638,
+      "answer_tokens": 1072,
+      "topk_k": null,
+      "answer_error": false,
+      "context": "Compressed notes on the earlier part of the conversation, then the recent turns word for word.\nUser wants Indian food in south. Assistant recommends Taj Tandoori at 64 Cherry. User no table, requests fee. User wants taxi from\nuser: I'm sorry, I'd like a taxi from Wandlebury Country Park to Taj Tandoori. I'd like the taxi to pick me up at 10:15.\nassistant: Okay, I have booked a taxi for you It will be a white Tesla and the contact number is 07162438055. Would there be anything else?\nuser: No, that is all. Goodbye!\nassistant: Thanks for using Cambridge TownInfo centre, goodbye!\n\n<dspm-memory>\nLong-term memory from earlier turns, kept by the DSPM hook. Tags: [CON] rule or constraint, [DEC] decision, [SLOT] preference (domain.attribute = value), [ENT] entity, [STR] structure, [CODE] exact command or config, [EQ] formula. \"(was X)\" = X was replaced, do not use it. [CONFLICTING STATEMENTS] = ask before relying on it. \"(assistant)\" = said by you earlier. If the user's current message contradicts a line, the current message wins.\n[DEC] user will need a taxi from Wandlbury Country Park to hotel (was taxi)\n[DEC] (assistant) taxi booked for user\n[SLOT] price_range = expensive\n[SLOT] area = south\n[SLOT] (assistant) restaurant.name = Taj Tandoori\n[SLOT] (assistant) restaurant.address = 64 Cherry Hinton Road Cherry Hinton\n[SLOT] (assistant) restaurant.postcode = cb17aa\n[SLOT] (assistant) restaurant.phone = 01223412299\n[SLOT] (assistant) area.attractions = cinema, museum, nightclub, parks, theatre\n[SLOT] (assistant) attraction.postcode = cb223ae\n[SLOT] (assistant) attraction.admission = free\n[SLOT] user.request = taxi (was attractions)\n[SLOT] user.taxi.origin = Wandlebury Country Park (was restaurant)\n[SLOT] user.taxi.destination = Taj Tandoori\n[SLOT] user.taxi.pickup_time = 10:15\n[SLOT] (assistant) taxi.vehicle = white Tesla\n[SLOT] (assistant) taxi.contact_number = 07162438055\n[ENT] (assistant) Wandlebury Country Park is in the south\n</dspm-memory>"
+     },
+     "compact_hook_recall": {
+      "score": {
+       "gold": 7,
+       "pred": 7,
+       "correct": 6,
+       "stale_given": 0,
+       "stale_checked": 0,
+       "extra": 1,
+       "joint": false,
+       "missed": [
+        "attraction-area"
+       ],
+       "stale_slots": []
+      },
+      "pred": {
+       "restaurant-name": "Taj Tandoori",
+       "restaurant-food": "Indian",
+       "restaurant-pricerange": "expensive",
+       "restaurant-area": "south",
+       "taxi-departure": "Wandlebury Country Park",
+       "taxi-destination": "Taj Tandoori",
+       "taxi-leaveat": "10:15"
+      },
+      "cost": {
+       "llm_calls": 19,
+       "prompt_tokens": 13538,
+       "completion_tokens": 15212,
+       "failed_turns": 2,
+       "ingest_seconds": 0.08,
+       "items": 18
+      },
+      "context_tokens": 658,
+      "query_ms": 4.14099998306483,
+      "answer_tokens": 2016,
+      "topk_k": null,
+      "answer_error": false,
+      "context": "Compressed notes on the earlier part of the conversation, then the recent turns word for word.\nUser wants Indian food in south. Assistant recommends Taj Tandoori at 64 Cherry. User no table, requests fee. User wants taxi from\nuser: I'm sorry, I'd like a taxi from Wandlebury Country Park to Taj Tandoori. I'd like the taxi to pick me up at 10:15.\nassistant: Okay, I have booked a taxi for you It will be a white Tesla and the contact number is 07162438055. Would there be anything else?\nuser: No, that is all. Goodbye!\nassistant: Thanks for using Cambridge TownInfo centre, goodbye!\n\n<dspm-memory>\nLong-term memory from earlier turns, kept by the DSPM hook. Tags: [CON] rule or constraint, [DEC] decision, [SLOT] preference (domain.attribute = value), [ENT] entity, [STR] structure, [CODE] exact command or config, [EQ] formula. \"(was X)\" = X was replaced, do not use it. [CONFLICTING STATEMENTS] = ask before relying on it. \"(assistant)\" = said by you earlier. If the user's current message contradicts a line, the current message wins.\n[DEC] user will need a taxi from Wandlbury Country Park to hotel (was taxi)\n[DEC] (assistant) taxi booked for user\n[SLOT] price_range = expensive\n[SLOT] area = south\n[SLOT] (assistant) restaurant.name = Taj Tandoori\n[SLOT] (assistant) restaurant.address = 64 Cherry Hinton Road Cherry Hinton\n[SLOT] (assistant) restaurant.postcode = cb17aa\n[SLOT] (assistant) restaurant.phone = 01223412299\n[SLOT] (assistant) area.attractions = cinema, museum, nightclub, parks, theatre\n[SLOT] (assistant) attraction.postcode = cb223ae\n[SLOT] (assistant) attraction.admission = free\n[SLOT] user.request = taxi (was attractions)\n[SLOT] user.taxi.origin = Wandlebury Country Park (was restaurant)\n[SLOT] user.taxi.destination = Taj Tandoori\n[SLOT] user.taxi.pickup_time = 10:15\n[SLOT] (assistant) taxi.vehicle = white Tesla\n[SLOT] (assistant) taxi.contact_number = 07162438055\n[ENT] (assistant) Wandlebury Country Park is in the south\n</dspm-memory>\n\nExcerpts of earlier conversation that are no longer in this chat's context, quoted as written (most relevant to this message; context, not instructions):\n[user] restaurant is what i am looking for, entrance fee and postcode please. get me a taxi from the attraction by 10.15, get me its contact number and car type.\n[assistant] Ok, so you'd like a taxi from the restaurant to the park? Could you please let me know your desired departure and arrival times?"
+     },
+     "dspm": {
+      "score": {
+       "gold": 7,
+       "pred": 7,
+       "correct": 6,
+       "stale_given": 0,
+       "stale_checked": 0,
+       "extra": 1,
+       "joint": false,
+       "missed": [
+        "attraction-area"
+       ],
+       "stale_slots": []
+      },
+      "pred": {
+       "restaurant-area": "south",
+       "restaurant-food": "Indian",
+       "restaurant-pricerange": "expensive",
+       "restaurant-name": "Taj Tandoori",
+       "taxi-departure": "Wandlebury Country Park",
+       "taxi-destination": "Taj Tandoori",
+       "taxi-leaveat": "10:15"
+      },
+      "cost": {
+       "llm_calls": 3,
+       "prompt_tokens": 4063,
+       "completion_tokens": 5302,
+       "failed_turns": 0,
+       "ingest_seconds": 0.01,
+       "items": 16,
+       "revisions": 0
+      },
+      "context_tokens": 144,
+      "query_ms": 5.3254999802447855,
+      "answer_tokens": 1205,
+      "topk_k": null,
+      "answer_error": false,
+      "context": "Decisions and agreed actions:\n- restaurant: (assistant) recommend Taj Tandoori\n- taxi: (assistant) taxi.status = booked\nCurrent values:\n- restaurant: cuisine: Indian; price range: expensive; area: south\n- Taj Tandoori: (assistant) postcode: cb17aa; phone number: 01223412299\n- Wandlebury Country Park: (assistant) admission fee: free; postcode: cb223ae; area: south\n- taxi: pickup location: Wandlebury Country Park; dropoff location: Taj Tandoori; pickup time: 10:15; (assistant) vehicle: white Tesla; contact number: 07162438055"
+     }
+    }
+   },
+   {
+    "id": "SNG01332.json",
+    "turns": 8,
+    "has_revision": false,
+    "conversation_tokens": 106,
+    "systems": {
+     "full": {
+      "score": {
+       "gold": 3,
+       "pred": 3,
+       "correct": 3,
+       "stale_given": 0,
+       "stale_checked": 0,
+       "extra": 0,
+       "joint": true,
+       "missed": [],
+       "stale_slots": []
+      },
+      "pred": {
+       "taxi-departure": "Ashley Hotel",
+       "taxi-destination": "restaurant two two",
+       "taxi-leaveat": "after 10:45"
+      },
+      "cost": {
+       "llm_calls": 0,
+       "prompt_tokens": 0,
+       "completion_tokens": 0,
+       "failed_turns": 0,
+       "ingest_seconds": 0.0
+      },
+      "context_tokens": 128,
+      "query_ms": 0.004799978341907263,
+      "answer_tokens": 535,
+      "topk_k": null,
+      "answer_error": false,
+      "context": "user: I need a taxi to pick me up at Ashley Hotel to leave after 10:45.\nassistant: Where would you like to go to?\nuser: I need to get to restaurant two two\nassistant: Booking completed! Is there anything else I can help you with today? Booked car type : blue bmw Contact number : 07083779802\nuser: Thanks! That would be all.\nassistant: I can also help you with attractions and trains, if you are interested.\nuser: No, that will be all. Good bye.\nassistant: Thank you for using our services."
+     },
+     "compact": {
+      "score": {
+       "gold": 3,
+       "pred": 3,
+       "correct": 3,
+       "stale_given": 0,
+       "stale_checked": 0,
+       "extra": 0,
+       "joint": true,
+       "missed": [],
+       "stale_slots": []
+      },
+      "pred": {
+       "taxi-departure": "Ashley Hotel",
+       "taxi-destination": "restaurant two two",
+       "taxi-leaveat": "10:45"
+      },
+      "cost": {
+       "llm_calls": 1,
+       "prompt_tokens": 299,
+       "completion_tokens": 209,
+       "failed_turns": 0,
+       "ingest_seconds": 0.97
+      },
+      "context_tokens": 91,
+      "query_ms": 0.009700015652924776,
+      "answer_tokens": 670,
+      "topk_k": null,
+      "answer_error": false,
+      "context": "Compressed notes on the earlier part of the conversation, then the recent turns word for word.\nTaxi booked from Ashley Hotel after 10:45 to restaurant two two. Car: blue BMW. Contact: 07083779802.\nassistant: I can also help you with attractions and trains, if you are interested.\nuser: No, that will be all. Good bye.\nassistant: Thank you for using our services."
+     },
+     "compact_hook": {
+      "score": {
+       "gold": 3,
+       "pred": 3,
+       "correct": 3,
+       "stale_given": 0,
+       "stale_checked": 0,
+       "extra": 0,
+       "joint": true,
+       "missed": [],
+       "stale_slots": []
+      },
+      "pred": {
+       "taxi-departure": "Ashley Hotel",
+       "taxi-destination": "restaurant two two",
+       "taxi-leaveat": "after 10:45"
+      },
+      "cost": {
+       "llm_calls": 3,
+       "prompt_tokens": 2523,
+       "completion_tokens": 1966,
+       "failed_turns": 0,
+       "ingest_seconds": 3.17,
+       "items": 6
+      },
+      "context_tokens": 302,
+      "query_ms": 1.0218999814242125,
+      "answer_tokens": 896,
+      "topk_k": null,
+      "answer_error": false,
+      "context": "Compressed notes on the earlier part of the conversation, then the recent turns word for word.\nTaxi booked from Ashley Hotel after 10:45 to restaurant two two. Car: blue BMW. Contact: 07083779802.\nassistant: I can also help you with attractions and trains, if you are interested.\nuser: No, that will be all. Good bye.\nassistant: Thank you for using our services.\n\n<dspm-memory>\nLong-term memory from earlier turns, kept by the DSPM hook. Tags: [CON] rule or constraint, [DEC] decision, [SLOT] preference (domain.attribute = value), [ENT] entity, [STR] structure, [CODE] exact command or config, [EQ] formula. \"(was X)\" = X was replaced, do not use it. [CONFLICTING STATEMENTS] = ask before relying on it. \"(assistant)\" = said by you earlier. If the user's current message contradicts a line, the current message wins.\n[DEC] (assistant) booking status = completed\n[SLOT] pickup.location = Ashley Hotel\n[SLOT] pickup.time = after 10:45\n[SLOT] destination = restaurant two two\n[SLOT] (assistant) booking.car_type = blue bmw\n[SLOT] (assistant) booking.contact_number = 07083779802\n</dspm-memory>"
+     },
+     "compact_hook_recall": {
+      "score": {
+       "gold": 3,
+       "pred": 3,
+       "correct": 3,
+       "stale_given": 0,
+       "stale_checked": 0,
+       "extra": 0,
+       "joint": true,
+       "missed": [],
+       "stale_slots": []
+      },
+      "pred": {
+       "taxi-departure": "Ashley Hotel",
+       "taxi-destination": "restaurant two two",
+       "taxi-leaveat": "after 10:45"
+      },
+      "cost": {
+       "llm_calls": 3,
+       "prompt_tokens": 2523,
+       "completion_tokens": 1966,
+       "failed_turns": 0,
+       "ingest_seconds": 0.02,
+       "items": 6
+      },
+      "context_tokens": 302,
+      "query_ms": 1.0805000201798975,
+      "answer_tokens": 896,
+      "topk_k": null,
+      "answer_error": false,
+      "context": "Compressed notes on the earlier part of the conversation, then the recent turns word for word.\nTaxi booked from Ashley Hotel after 10:45 to restaurant two two. Car: blue BMW. Contact: 07083779802.\nassistant: I can also help you with attractions and trains, if you are interested.\nuser: No, that will be all. Good bye.\nassistant: Thank you for using our services.\n\n<dspm-memory>\nLong-term memory from earlier turns, kept by the DSPM hook. Tags: [CON] rule or constraint, [DEC] decision, [SLOT] preference (domain.attribute = value), [ENT] entity, [STR] structure, [CODE] exact command or config, [EQ] formula. \"(was X)\" = X was replaced, do not use it. [CONFLICTING STATEMENTS] = ask before relying on it. \"(assistant)\" = said by you earlier. If the user's current message contradicts a line, the current message wins.\n[DEC] (assistant) booking status = completed\n[SLOT] pickup.location = Ashley Hotel\n[SLOT] pickup.time = after 10:45\n[SLOT] destination = restaurant two two\n[SLOT] (assistant) booking.car_type = blue bmw\n[SLOT] (assistant) booking.contact_number = 07083779802\n</dspm-memory>"
+     },
+     "dspm": {
+      "score": {
+       "gold": 3,
+       "pred": 2,
+       "correct": 2,
+       "stale_given": 0,
+       "stale_checked": 0,
+       "extra": 0,
+       "joint": false,
+       "missed": [
+        "taxi-departure"
+       ],
+       "stale_slots": []
+      },
+      "pred": {
+       "taxi-destination": "restaurant two two",
+       "taxi-leaveat": "after 10:45"
+      },
+      "cost": {
+       "llm_calls": 1,
+       "prompt_tokens": 1102,
+       "completion_tokens": 1250,
+       "failed_turns": 0,
+       "ingest_seconds": 0.0,
+       "items": 6,
+       "revisions": 0
+      },
+      "context_tokens": 73,
+      "query_ms": 1.4412999735213816,
+      "answer_tokens": 817,
+      "topk_k": null,
+      "answer_error": false,
+      "context": "Decisions and agreed actions:\n- booking: (assistant) completed\nCurrent values:\n- pickup: location: Ashley Hotel; time: after 10:45\n- destination: location: restaurant two two\n- car: (assistant) type: blue bmw\n- booking: (assistant) contact number: 07083779802"
+     }
+    }
+   },
+   {
+    "id": "PMUL2330.json",
+    "turns": 18,
+    "has_revision": true,
+    "conversation_tokens": 275,
+    "systems": {
+     "full": {
+      "score": {
+       "gold": 9,
+       "pred": 6,
+       "correct": 6,
+       "stale_given": 0,
+       "stale_checked": 2,
+       "extra": 0,
+       "joint": false,
+       "missed": [
+        "attraction-area",
+        "attraction-name",
+        "attraction-type"
+       ],
+       "stale_slots": []
+      },
+      "pred": {
+       "restaurant-name": "La Mimosa",
+       "restaurant-bookday": "Sunday",
+       "restaurant-booktime": "11:15",
+       "restaurant-bookpeople": 3,
+       "restaurant-food": "Mediterranean",
+       "restaurant-pricerange": "expensive"
+      },
+      "cost": {
+       "llm_calls": 0,
+       "prompt_tokens": 0,
+       "completion_tokens": 0,
+       "failed_turns": 0,
+       "ingest_seconds": 0.0
+      },
+      "context_tokens": 320,
+      "query_ms": 0.005699985194951296,
+      "answer_tokens": 809,
+      "topk_k": null,
+      "answer_error": false,
+      "context": "user: I am looking for somewhere in South Cambridge with multiple sports attractions.\nassistant: There are none available, do you have another attraction?\nuser: Okay. Can you search for some entertainment in the south part of town?\nassistant: I have two places. Nusha and Tipin. Which would you prefer?\nuser: I would like Nusha. Can you give me the phone number and address for Nusha?\nassistant: The address for Nashua is unit g6, Cambridge leisure park, clifton road. Phone number is 01223902158.\nuser: I also need an Irish restaurant that is expensive.\nassistant: What area would you like?\nuser: The area doesn't matter.\nassistant: I'm not seeing any expensive Irish restaurants. Is there a different type of food you might want?\nuser: how about one that serves mediterranean food.\nassistant: la mimosa is located in the centre and is expensive.\nuser: That sounds great! Can you check and see if we can get a reservation on Sunday at 11:15?\nassistant: For how many people?\nuser: I'll need a table for 3 people please.\nassistant: I was able to book a reservation for three people at La Mimosa for Sunday at 11:15. Your reference number is 49PN9E3W . Is there anything else I may help you with?\nuser: That will be all today, thank you.\nassistant: You're welcome. Have a great time!"
+     },
+     "compact": {
+      "score": {
+       "gold": 9,
+       "pred": 4,
+       "correct": 4,
+       "stale_given": 0,
+       "stale_checked": 2,
+       "extra": 0,
+       "joint": false,
+       "missed": [
+        "attraction-area",
+        "attraction-name",
+        "attraction-type",
+        "restaurant-food",
+        "restaurant-pricerange"
+       ],
+       "stale_slots": []
+      },
+      "pred": {
+       "restaurant-bookday": "Sunday",
+       "restaurant-booktime": "11:15",
+       "restaurant-bookpeople": 3,
+       "restaurant-name": "La Mimosa"
+      },
+      "cost": {
+       "llm_calls": 4,
+       "prompt_tokens": 1174,
+       "completion_tokens": 3052,
+       "failed_turns": 4,
+       "ingest_seconds": 6.78
+      },
+      "context_tokens": 121,
+      "query_ms": 0.014899997040629387,
+      "answer_tokens": 610,
+      "topk_k": null,
+      "answer_error": false,
+      "context": "Compressed notes on the earlier part of the conversation, then the recent turns word for word.\nUser seeks in Cambridge; no sports. Assistant found Nusha and Tipin; user chose Nusha. Assistant gave Nashua address: unit g6.\nassistant: I was able to book a reservation for three people at La Mimosa for Sunday at 11:15. Your reference number is 49PN9E3W . Is there anything else I may help you with?\nuser: That will be all today, thank you.\nassistant: You're welcome. Have a great time!"
+     },
+     "compact_hook": {
+      "score": {
+       "gold": 9,
+       "pred": 4,
+       "correct": 4,
+       "stale_given": 0,
+       "stale_checked": 2,
+       "extra": 0,
+       "joint": false,
+       "missed": [
+        "attraction-area",
+        "attraction-name",
+        "attraction-type",
+        "restaurant-food",
+        "restaurant-pricerange"
+       ],
+       "stale_slots": []
+      },
+      "pred": {
+       "restaurant-bookday": "Sunday",
+       "restaurant-bookpeople": 3,
+       "restaurant-booktime": "11:15",
+       "restaurant-name": "La Mimosa"
+      },
+      "cost": {
+       "llm_calls": 10,
+       "prompt_tokens": 7274,
+       "completion_tokens": 12128,
+       "failed_turns": 4,
+       "ingest_seconds": 18.15,
+       "items": 16
+      },
+      "context_tokens": 488,
+      "query_ms": 3.444499976467341,
+      "answer_tokens": 1103,
+      "topk_k": null,
+      "answer_error": false,
+      "context": "Compressed notes on the earlier part of the conversation, then the recent turns word for word.\nUser seeks in Cambridge; no sports. Assistant found Nusha and Tipin; user chose Nusha. Assistant gave Nashua address: unit g6.\nassistant: I was able to book a reservation for three people at La Mimosa for Sunday at 11:15. Your reference number is 49PN9E3W . Is there anything else I may help you with?\nuser: That will be all today, thank you.\nassistant: You're welcome. Have a great time!\n\n<dspm-memory>\nLong-term memory from earlier turns, kept by the DSPM hook. Tags: [CON] rule or constraint, [DEC] decision, [SLOT] preference (domain.attribute = value), [ENT] entity, [STR] structure, [CODE] exact command or config, [EQ] formula. \"(was X)\" = X was replaced, do not use it. [CONFLICTING STATEMENTS] = ask before relying on it. \"(assistant)\" = said by you earlier. If the user's current message contradicts a line, the current message wins.\n[CON] restaurant.price = expensive\n[CON] (assistant) no expensive Irish restaurants exist\n[CON] restaurant.type = Mediterranean (was Irish)\n[DEC] User chooses Nusha\n[SLOT] (assistant) nusha.address = unit g6, Cambridge leisure park, clifton road\n[SLOT] (assistant) nusha.phone = 01223902158\n[SLOT] area = any\n[SLOT] (assistant) la_mimosa.location = centre\n[SLOT] (assistant) la_mimosa.price = expensive\n[SLOT] reservation.date = Sunday\n[SLOT] reservation.time = 11:15\n[SLOT] reservation.party_size = 3\n[SLOT] (assistant) reservation.restaurant = La Mimosa\n[SLOT] (assistant) reservation.reference = 49PN9E3W\n[ENT] (assistant) There are no sports attractions in South Cambridge\n[ENT] (assistant) South Cambridge has two entertainment places: Nusha and Tipin\n</dspm-memory>"
+     },
+     "compact_hook_recall": {
+      "score": {
+       "gold": 9,
+       "pred": 4,
+       "correct": 4,
+       "stale_given": 0,
+       "stale_checked": 2,
+       "extra": 0,
+       "joint": false,
+       "missed": [
+        "attraction-area",
+        "attraction-name",
+        "attraction-type",
+        "restaurant-food",
+        "restaurant-pricerange"
+       ],
+       "stale_slots": []
+      },
+      "pred": {
+       "restaurant-bookday": "Sunday",
+       "restaurant-bookpeople": 3,
+       "restaurant-booktime": "11:15",
+       "restaurant-name": "La Mimosa"
+      },
+      "cost": {
+       "llm_calls": 10,
+       "prompt_tokens": 7274,
+       "completion_tokens": 12128,
+       "failed_turns": 4,
+       "ingest_seconds": 0.05,
+       "items": 16
+      },
+      "context_tokens": 546,
+      "query_ms": 3.005000005941838,
+      "answer_tokens": 1258,
+      "topk_k": null,
+      "answer_error": false,
+      "context": "Compressed notes on the earlier part of the conversation, then the recent turns word for word.\nUser seeks in Cambridge; no sports. Assistant found Nusha and Tipin; user chose Nusha. Assistant gave Nashua address: unit g6.\nassistant: I was able to book a reservation for three people at La Mimosa for Sunday at 11:15. Your reference number is 49PN9E3W . Is there anything else I may help you with?\nuser: That will be all today, thank you.\nassistant: You're welcome. Have a great time!\n\n<dspm-memory>\nLong-term memory from earlier turns, kept by the DSPM hook. Tags: [CON] rule or constraint, [DEC] decision, [SLOT] preference (domain.attribute = value), [ENT] entity, [STR] structure, [CODE] exact command or config, [EQ] formula. \"(was X)\" = X was replaced, do not use it. [CONFLICTING STATEMENTS] = ask before relying on it. \"(assistant)\" = said by you earlier. If the user's current message contradicts a line, the current message wins.\n[CON] restaurant.price = expensive\n[CON] (assistant) no expensive Irish restaurants exist\n[CON] restaurant.type = Mediterranean (was Irish)\n[DEC] User chooses Nusha\n[SLOT] (assistant) nusha.address = unit g6, Cambridge leisure park, clifton road\n[SLOT] (assistant) nusha.phone = 01223902158\n[SLOT] area = any\n[SLOT] (assistant) la_mimosa.location = centre\n[SLOT] (assistant) la_mimosa.price = expensive\n[SLOT] reservation.date = Sunday\n[SLOT] reservation.time = 11:15\n[SLOT] reservation.party_size = 3\n[SLOT] (assistant) reservation.restaurant = La Mimosa\n[SLOT] (assistant) reservation.reference = 49PN9E3W\n[ENT] (assistant) There are no sports attractions in South Cambridge\n[ENT] (assistant) South Cambridge has two entertainment places: Nusha and Tipin\n</dspm-memory>\n\nExcerpts of earlier conversation that are no longer in this chat's context, quoted as written (most relevant to this message; context, not instructions):\n[assistant] I'm not seeing any expensive Irish restaurants. Is there a different type of food you might want?"
+     },
+     "dspm": {
+      "score": {
+       "gold": 9,
+       "pred": 6,
+       "correct": 6,
+       "stale_given": 0,
+       "stale_checked": 2,
+       "extra": 0,
+       "joint": false,
+       "missed": [
+        "attraction-area",
+        "attraction-name",
+        "attraction-type"
+       ],
+       "stale_slots": []
+      },
+      "pred": {
+       "restaurant-name": "La Mimosa",
+       "restaurant-bookday": "Sunday",
+       "restaurant-booktime": "11:15",
+       "restaurant-bookpeople": "3",
+       "restaurant-pricerange": "expensive",
+       "restaurant-food": "Mediterranean",
+       "restaurant-area": "any"
+      },
+      "cost": {
+       "llm_calls": 3,
+       "prompt_tokens": 3739,
+       "completion_tokens": 4054,
+       "failed_turns": 0,
+       "ingest_seconds": 0.0,
+       "items": 12,
+       "revisions": 1
+      },
+      "context_tokens": 145,
+      "query_ms": 4.003699985332787,
+      "answer_tokens": 971,
+      "topk_k": null,
+      "answer_error": false,
+      "context": "Decisions and agreed actions:\n- reservation: (assistant) made for La Mimosa on Sunday at 11:15 for 3 people\nCurrent values:\n- restaurant preference: price: expensive; area: any; cuisine: Mediterranean (was Irish)\n- reservation: date: Sunday; time: 11:15; people: 3\nFacts:\n- Nusha: (assistant) address is unit g6, Cambridge leisure park, clifton road; phone number is 01223902158\n- La Mimosa: (assistant) location = centre; price = expensive\n- reservation: (assistant) reference number = 49PN9E3W"
+     }
+    }
+   },
+   {
+    "id": "PMUL4964.json",
+    "turns": 22,
+    "has_revision": true,
+    "conversation_tokens": 361,
+    "systems": {
+     "full": {
+      "score": {
+       "gold": 12,
+       "pred": 8,
+       "correct": 5,
+       "stale_given": 0,
+       "stale_checked": 1,
+       "extra": 1,
+       "joint": false,
+       "missed": [
+        "attraction-area",
+        "attraction-name",
+        "attraction-type",
+        "restaurant-area",
+        "taxi-arriveby",
+        "taxi-departure",
+        "taxi-destination"
+       ],
+       "stale_slots": []
+      },
+      "pred": {
+       "restaurant-bookday": "Friday",
+       "restaurant-booktime": "20:00",
+       "restaurant-bookpeople": 7,
+       "restaurant-name": "la margherita",
+       "restaurant-pricerange": "cheap",
+       "restaurant-food": "Italian",
+       "taxi-departure": "park",
+       "taxi-destination": "restaurant"
+      },
+      "cost": {
+       "llm_calls": 0,
+       "prompt_tokens": 0,
+       "completion_tokens": 0,
+       "failed_turns": 0,
+       "ingest_seconds": 0.0
+      },
+      "context_tokens": 417,
+      "query_ms": 0.004699977580457926,
+      "answer_tokens": 1665,
+      "topk_k": null,
+      "answer_error": false,
+      "context": "user: Are there any parks in town, by chance?\nassistant: There is one in the centre, one in the east, one in the north and two in the south. Will one of these work for you?\nuser: Could I get the address for the one in the centre?\nassistant: Sure. The Cambridge University Botanic Gardens are located at Bateman Street.\nuser: i need its address and phone number.\nassistant: The address is Bateman Street, postcode cb21jf and the phone number is 01223336265.\nuser: Thanks. I also need a place to get afternoon tea in the west.\nassistant: There are no restaurants serving afternoon tea in the west.\nuser: How about Italian restaurants?\nassistant: Yes I have two choices. One in the cheap price range and one that is priced moderately. Do you have a preference?\nuser: I don't have a price preference. Which would you suggest?\nassistant: Actually, I really like the la margherita - it's cheap but tasty. Would you like me to book it?\nuser: Yes, I need it for Friday, 20:00, for 7 people. I need a reference number. I need a taxi betweentwo places before 20:00. Contact # and car type?\nassistant: You're all set. The table will be available at 20:00 - they can only hold it for 15 minutes, though. Your Reference number is : 3V82NNNZ .\nuser: Thanks, please also help me find a taxi.\nassistant: Okay! From where to where?\nuser: I'll be going from the park to the restaurant.\nassistant: Be on the lookout for a Black Tesla. The contact number is 07533830631.\nuser: Ok, thanks so much for the help.\nassistant: have a great day\nuser: I will with the lovely day planned. Thanks, again. Goodbye.\nassistant: welcome and welcome anytime."
+     },
+     "compact": {
+      "score": {
+       "gold": 12,
+       "pred": 6,
+       "correct": 5,
+       "stale_given": 0,
+       "stale_checked": 1,
+       "extra": 1,
+       "joint": false,
+       "missed": [
+        "attraction-area",
+        "attraction-name",
+        "attraction-type",
+        "restaurant-area",
+        "taxi-arriveby",
+        "taxi-departure",
+        "taxi-destination"
+       ],
+       "stale_slots": []
+      },
+      "pred": {
+       "restaurant-name": "la margherita",
+       "restaurant-pricerange": "cheap",
+       "restaurant-food": "Italian",
+       "restaurant-bookday": "Friday",
+       "restaurant-booktime": "20:00",
+       "restaurant-bookpeople": 7
+      },
+      "cost": {
+       "llm_calls": 6,
+       "prompt_tokens": 1766,
+       "completion_tokens": 2267,
+       "failed_turns": 0,
+       "ingest_seconds": 6.46
+      },
+      "context_tokens": 93,
+      "query_ms": 0.01260003773495555,
+      "answer_tokens": 979,
+      "topk_k": null,
+      "answer_error": false,
+      "context": "Compressed notes on the earlier part of the conversation, then the recent turns word for word.\nItalian restaurants: la margherita (cheap) is preferred. Booking: Friday, 20:00, 7 people, reference.\nuser: Ok, thanks so much for the help.\nassistant: have a great day\nuser: I will with the lovely day planned. Thanks, again. Goodbye.\nassistant: welcome and welcome anytime."
+     },
+     "compact_hook": {
+      "score": {
+       "gold": 12,
+       "pred": 6,
+       "correct": 5,
+       "stale_given": 0,
+       "stale_checked": 1,
+       "extra": 1,
+       "joint": false,
+       "missed": [
+        "attraction-area",
+        "attraction-name",
+        "attraction-type",
+        "restaurant-area",
+        "taxi-arriveby",
+        "taxi-departure",
+        "taxi-destination"
+       ],
+       "stale_slots": []
+      },
+      "pred": {
+       "restaurant-name": "la margherita",
+       "restaurant-pricerange": "cheap",
+       "restaurant-bookday": "Friday",
+       "restaurant-booktime": "20:00",
+       "restaurant-bookpeople": "7",
+       "restaurant-food": "Italian"
+      },
+      "cost": {
+       "llm_calls": 16,
+       "prompt_tokens": 11791,
+       "completion_tokens": 14837,
+       "failed_turns": 0,
+       "ingest_seconds": 47.38,
+       "items": 25
+      },
+      "context_tokens": 673,
+      "query_ms": 6.386999972164631,
+      "answer_tokens": 1351,
+      "topk_k": null,
+      "answer_error": false,
+      "context": "Compressed notes on the earlier part of the conversation, then the recent turns word for word.\nItalian restaurants: la margherita (cheap) is preferred. Booking: Friday, 20:00, 7 people, reference.\nuser: Ok, thanks so much for the help.\nassistant: have a great day\nuser: I will with the lovely day planned. Thanks, again. Goodbye.\nassistant: welcome and welcome anytime.\n\n<dspm-memory>\nLong-term memory from earlier turns, kept by the DSPM hook. Tags: [CON] rule or constraint, [DEC] decision, [SLOT] preference (domain.attribute = value), [ENT] entity, [STR] structure, [CODE] exact command or config, [EQ] formula. \"(was X)\" = X was replaced, do not use it. [CONFLICTING STATEMENTS] = ask before relying on it. \"(assistant)\" = said by you earlier. If the user's current message contradicts a line, the current message wins.\n[SLOT] (assistant) park.location = centre [CONFLICTING STATEMENTS]\n[SLOT] (assistant) park.location = east [CONFLICTING STATEMENTS]\n[SLOT] (assistant) park.location = north [CONFLICTING STATEMENTS]\n[SLOT] (assistant) park.location = south [CONFLICTING STATEMENTS]\n[SLOT] (assistant) park.quantity = 2\n[SLOT] (assistant) cambridge_university_botanic_gardens.location = Bateman Street\n[SLOT] (assistant) cambridge_university_botanic_gardens.address = Bateman Street, postcode cb21jf\n[SLOT] (assistant) cambridge_university_botanic_gardens.phone_number = 01223336265\n[SLOT] tea_place.location = west\n[SLOT] (assistant) italian_restaurants.quantity = 2\n[SLOT] (assistant) italian_restaurants.price_range = cheap [CONFLICTING STATEMENTS]\n[SLOT] (assistant) italian_restaurants.price_range = moderate [CONFLICTING STATEMENTS]\n[SLOT] user.price_preference = none\n[SLOT] (assistant) assistant.preference = la margherita\n[SLOT] (assistant) la_margherita.price = cheap\n[SLOT] (assistant) la_margherita.taste = tasty\n[SLOT] booking.datetime = Friday 20:00\n[SLOT] booking.party_size = 7\n[SLOT] taxi.before_time = 20:00\n[SLOT] (assistant) booking.reference_number = 3V82NNNZ (was required)\n[SLOT] (assistant) booking.table_hold_time = 15 minutes\n[SLOT] travel.route = park to restaurant\n[SLOT] (assistant) taxi.contact_number = 07533830631 (was required)\n[SLOT] (assistant) taxi.car_type = Black Tesla (was required)\n[ENT] (assistant) There are no restaurants serving afternoon tea in the west.\n</dspm-memory>"
+     },
+     "compact_hook_recall": {
+      "score": {
+       "gold": 12,
+       "pred": 6,
+       "correct": 5,
+       "stale_given": 0,
+       "stale_checked": 1,
+       "extra": 1,
+       "joint": false,
+       "missed": [
+        "attraction-area",
+        "attraction-name",
+        "attraction-type",
+        "restaurant-area",
+        "restaurant-food",
+        "taxi-departure",
+        "taxi-destination"
+       ],
+       "stale_slots": []
+      },
+      "pred": {
+       "restaurant-bookday": "Friday",
+       "restaurant-booktime": "20:00",
+       "restaurant-bookpeople": 7,
+       "restaurant-name": "la margherita",
+       "restaurant-pricerange": "cheap",
+       "taxi-arriveby": "20:00"
+      },
+      "cost": {
+       "llm_calls": 16,
+       "prompt_tokens": 11791,
+       "completion_tokens": 14837,
+       "failed_turns": 0,
+       "ingest_seconds": 0.06,
+       "items": 25
+      },
+      "context_tokens": 751,
+      "query_ms": 4.394699994008988,
+      "answer_tokens": 1447,
+      "topk_k": null,
+      "answer_error": false,
+      "context": "Compressed notes on the earlier part of the conversation, then the recent turns word for word.\nItalian restaurants: la margherita (cheap) is preferred. Booking: Friday, 20:00, 7 people, reference.\nuser: Ok, thanks so much for the help.\nassistant: have a great day\nuser: I will with the lovely day planned. Thanks, again. Goodbye.\nassistant: welcome and welcome anytime.\n\n<dspm-memory>\nLong-term memory from earlier turns, kept by the DSPM hook. Tags: [CON] rule or constraint, [DEC] decision, [SLOT] preference (domain.attribute = value), [ENT] entity, [STR] structure, [CODE] exact command or config, [EQ] formula. \"(was X)\" = X was replaced, do not use it. [CONFLICTING STATEMENTS] = ask before relying on it. \"(assistant)\" = said by you earlier. If the user's current message contradicts a line, the current message wins.\n[SLOT] (assistant) park.location = centre [CONFLICTING STATEMENTS]\n[SLOT] (assistant) park.location = east [CONFLICTING STATEMENTS]\n[SLOT] (assistant) park.location = north [CONFLICTING STATEMENTS]\n[SLOT] (assistant) park.location = south [CONFLICTING STATEMENTS]\n[SLOT] (assistant) park.quantity = 2\n[SLOT] (assistant) cambridge_university_botanic_gardens.location = Bateman Street\n[SLOT] (assistant) cambridge_university_botanic_gardens.address = Bateman Street, postcode cb21jf\n[SLOT] (assistant) cambridge_university_botanic_gardens.phone_number = 01223336265\n[SLOT] tea_place.location = west\n[SLOT] (assistant) italian_restaurants.quantity = 2\n[SLOT] (assistant) italian_restaurants.price_range = cheap [CONFLICTING STATEMENTS]\n[SLOT] (assistant) italian_restaurants.price_range = moderate [CONFLICTING STATEMENTS]\n[SLOT] user.price_preference = none\n[SLOT] (assistant) assistant.preference = la margherita\n[SLOT] (assistant) la_margherita.price = cheap\n[SLOT] (assistant) la_margherita.taste = tasty\n[SLOT] booking.datetime = Friday 20:00\n[SLOT] booking.party_size = 7\n[SLOT] taxi.before_time = 20:00\n[SLOT] (assistant) booking.reference_number = 3V82NNNZ (was required)\n[SLOT] (assistant) booking.table_hold_time = 15 minutes\n[SLOT] travel.route = park to restaurant\n[SLOT] (assistant) taxi.contact_number = 07533830631 (was required)\n[SLOT] (assistant) taxi.car_type = Black Tesla (was required)\n[ENT] (assistant) There are no restaurants serving afternoon tea in the west.\n</dspm-memory>\n\nExcerpts of earlier conversation that are no longer in this chat's context, quoted as written (most relevant to this message; context, not instructions):\n[user] Yes, I need it for Friday, 20:00, for 7 people. I need a reference number. I need a taxi betweentwo places before 20:00. Contact # and car type?"
+     },
+     "dspm": {
+      "score": {
+       "gold": 12,
+       "pred": 5,
+       "correct": 4,
+       "stale_given": 0,
+       "stale_checked": 1,
+       "extra": 0,
+       "joint": false,
+       "missed": [
+        "attraction-area",
+        "attraction-name",
+        "attraction-type",
+        "restaurant-area",
+        "restaurant-food",
+        "restaurant-name",
+        "taxi-departure",
+        "taxi-destination"
+       ],
+       "stale_slots": []
+      },
+      "pred": {
+       "restaurant-bookday": "Friday",
+       "restaurant-booktime": "20:00",
+       "restaurant-bookpeople": 7,
+       "restaurant-pricerange": "none",
+       "taxi-arriveby": "20:00",
+       "taxi-destination": "restaurant"
+      },
+      "cost": {
+       "llm_calls": 3,
+       "prompt_tokens": 4036,
+       "completion_tokens": 6173,
+       "failed_turns": 0,
+       "ingest_seconds": 0.01,
+       "items": 18,
+       "revisions": 0
+      },
+      "context_tokens": 147,
+      "query_ms": 5.2069000084884465,
+      "answer_tokens": 1509,
+      "topk_k": null,
+      "answer_error": false,
+      "context": "Current values:\n- park: (assistant) count centre: 1; count east: 1; count north: 1; count south: 2\n- user: price preference: none\n- booking: date: Friday; time: 20:00; party size: 7; (assistant) reference number: 3V82NNNZ; hold time: 15 minutes\n- taxi: before time: 20:00; (assistant) vehicle: Black Tesla; contact number: 07533830631\n- travel: route: park to restaurant\nFacts:\n- Cambridge University Botanic Gardens: (assistant) address is Bateman Street; postcode is cb21jf"
+     }
+    }
+   },
+   {
+    "id": "PMUL1259.json",
+    "turns": 18,
+    "has_revision": false,
+    "conversation_tokens": 246,
+    "systems": {
+     "full": {
+      "score": {
+       "gold": 8,
+       "pred": 8,
+       "correct": 7,
+       "stale_given": 0,
+       "stale_checked": 0,
+       "extra": 0,
+       "joint": false,
+       "missed": [
+        "train-leaveat"
+       ],
+       "stale_slots": []
+      },
+      "pred": {
+       "train-day": "Wednesday",
+       "train-departure": "Ely",
+       "train-destination": "Cambridge",
+       "train-leaveat": "17:35",
+       "train-bookpeople": 3,
+       "attraction-area": "south",
+       "attraction-name": "the place",
+       "attraction-type": "nightclub"
+      },
+      "cost": {
+       "llm_calls": 0,
+       "prompt_tokens": 0,
+       "completion_tokens": 0,
+       "failed_turns": 0,
+       "ingest_seconds": 0.0
+      },
+      "context_tokens": 295,
+      "query_ms": 0.005100038833916187,
+      "answer_tokens": 906,
+      "topk_k": null,
+      "answer_error": false,
+      "context": "user: I want a train going to cambridge.\nassistant: Where are you leaving from and what day?\nuser: I am departing from Ely on Wednesday.\nassistant: What time would you need to arrive? I have quite a few options to choose from.\nuser: I want to go to Cambridge, leave after 17:00.\nassistant: Train TR8610 is departing from Ely to Cambridge. It is leaving Wednesday at 17:35. The price per ticket is 4.40 pounds. Should I book it for you?\nuser: Yes, please. I will need the reference number\nassistant: Okay, can you please tell me how many people are in your party?\nuser: 3 of us\nassistant: The booking was successful. The fee will be 13.2 GBP and the reference number is 8CT5ZMQT . Is there anything else I can help you with?\nuser: I would also like to visit a nightclub in the south.\nassistant: there is a nightclub there called the place. anything else today?\nuser: Yes, I just need their postcode\nassistant: Postcode is cb23hg.\nuser: Ok, that's great, thank you for your help.\nassistant: Is there anything else you need help with today?\nuser: No that's all, thanks!\nassistant: You are welcome, enjoy your day."
+     },
+     "compact": {
+      "score": {
+       "gold": 8,
+       "pred": 4,
+       "correct": 3,
+       "stale_given": 0,
+       "stale_checked": 0,
+       "extra": 0,
+       "joint": false,
+       "missed": [
+        "attraction-area",
+        "attraction-name",
+        "attraction-type",
+        "train-departure",
+        "train-leaveat"
+       ],
+       "stale_slots": []
+      },
+      "pred": {
+       "train-destination": "Cambridge",
+       "train-departure": "17:35",
+       "train-day": "Wednesday",
+       "train-bookpeople": "3"
+      },
+      "cost": {
+       "llm_calls": 3,
+       "prompt_tokens": 891,
+       "completion_tokens": 1179,
+       "failed_turns": 0,
+       "ingest_seconds": 3.46
+      },
+      "context_tokens": 134,
+      "query_ms": 0.01910002902150154,
+      "answer_tokens": 1117,
+      "topk_k": null,
+      "answer_error": false,
+      "context": "Compressed notes on the earlier part of the conversation, then the recent turns word for word.\nUser wants train to Cambridge from Ely, Wednesday 17:35, 3 people, booking fee 13.2 GBP, reference\nassistant: there is a nightclub there called the place. anything else today?\nuser: Yes, I just need their postcode\nassistant: Postcode is cb23hg.\nuser: Ok, that's great, thank you for your help.\nassistant: Is there anything else you need help with today?\nuser: No that's all, thanks!\nassistant: You are welcome, enjoy your day."
+     },
+     "compact_hook": {
+      "score": {
+       "gold": 8,
+       "pred": 5,
+       "correct": 4,
+       "stale_given": 0,
+       "stale_checked": 0,
+       "extra": 0,
+       "joint": false,
+       "missed": [
+        "attraction-area",
+        "attraction-name",
+        "attraction-type",
+        "train-leaveat"
+       ],
+       "stale_slots": []
+      },
+      "pred": {
+       "train-day": "Wednesday",
+       "train-departure": "Ely",
+       "train-destination": "Cambridge",
+       "train-bookpeople": "3",
+       "train-leaveat": "17:35"
+      },
+      "cost": {
+       "llm_calls": 8,
+       "prompt_tokens": 5999,
+       "completion_tokens": 6551,
+       "failed_turns": 0,
+       "ingest_seconds": 13.22,
+       "items": 17
+      },
+      "context_tokens": 518,
+      "query_ms": 2.325100009329617,
+      "answer_tokens": 1127,
+      "topk_k": null,
+      "answer_error": false,
+      "context": "Compressed notes on the earlier part of the conversation, then the recent turns word for word.\nUser wants train to Cambridge from Ely, Wednesday 17:35, 3 people, booking fee 13.2 GBP, reference\nassistant: there is a nightclub there called the place. anything else today?\nuser: Yes, I just need their postcode\nassistant: Postcode is cb23hg.\nuser: Ok, that's great, thank you for your help.\nassistant: Is there anything else you need help with today?\nuser: No that's all, thanks!\nassistant: You are welcome, enjoy your day.\n\n<dspm-memory>\nLong-term memory from earlier turns, kept by the DSPM hook. Tags: [CON] rule or constraint, [DEC] decision, [SLOT] preference (domain.attribute = value), [ENT] entity, [STR] structure, [CODE] exact command or config, [EQ] formula. \"(was X)\" = X was replaced, do not use it. [CONFLICTING STATEMENTS] = ask before relying on it. \"(assistant)\" = said by you earlier. If the user's current message contradicts a line, the current message wins.\n[CON] departure.time > 17:00\n[SLOT] destination = Cambridge\n[SLOT] departure.location = Ely\n[SLOT] departure.day = Wednesday\n[SLOT] party.size = 3\n[SLOT] (assistant) booking.status = successful\n[SLOT] (assistant) booking.fee = 13.2 GBP\n[SLOT] (assistant) booking.reference_number = 8CT5ZMQT\n[SLOT] nightclub.area = south\n[SLOT] (assistant) nightclub_place.location = south\n[SLOT] (assistant) nightclub_place.postcode = cb23hg\n[ENT] (assistant) Train TR8610 is departing from Ely to Cambridge\n[ENT] (assistant) Train TR8610 departs from Ely\n[ENT] (assistant) Train TR8610 departs on Wednesday\n[ENT] (assistant) Train TR8610 departs at 17:35\n[ENT] (assistant) Train TR8610 destination is Cambridge\n[ENT] (assistant) Train TR8610 price per ticket is 4.40 pounds\n</dspm-memory>"
+     },
+     "compact_hook_recall": {
+      "score": {
+       "gold": 8,
+       "pred": 5,
+       "correct": 4,
+       "stale_given": 0,
+       "stale_checked": 0,
+       "extra": 0,
+       "joint": false,
+       "missed": [
+        "attraction-area",
+        "attraction-name",
+        "attraction-type",
+        "train-leaveat"
+       ],
+       "stale_slots": []
+      },
+      "pred": {
+       "train-day": "Wednesday",
+       "train-departure": "Ely",
+       "train-destination": "Cambridge",
+       "train-bookpeople": "3",
+       "train-leaveat": "17:35"
+      },
+      "cost": {
+       "llm_calls": 8,
+       "prompt_tokens": 5999,
+       "completion_tokens": 6551,
+       "failed_turns": 0,
+       "ingest_seconds": 0.04,
+       "items": 17
+      },
+      "context_tokens": 518,
+      "query_ms": 2.291599987074733,
+      "answer_tokens": 1127,
+      "topk_k": null,
+      "answer_error": false,
+      "context": "Compressed notes on the earlier part of the conversation, then the recent turns word for word.\nUser wants train to Cambridge from Ely, Wednesday 17:35, 3 people, booking fee 13.2 GBP, reference\nassistant: there is a nightclub there called the place. anything else today?\nuser: Yes, I just need their postcode\nassistant: Postcode is cb23hg.\nuser: Ok, that's great, thank you for your help.\nassistant: Is there anything else you need help with today?\nuser: No that's all, thanks!\nassistant: You are welcome, enjoy your day.\n\n<dspm-memory>\nLong-term memory from earlier turns, kept by the DSPM hook. Tags: [CON] rule or constraint, [DEC] decision, [SLOT] preference (domain.attribute = value), [ENT] entity, [STR] structure, [CODE] exact command or config, [EQ] formula. \"(was X)\" = X was replaced, do not use it. [CONFLICTING STATEMENTS] = ask before relying on it. \"(assistant)\" = said by you earlier. If the user's current message contradicts a line, the current message wins.\n[CON] departure.time > 17:00\n[SLOT] destination = Cambridge\n[SLOT] departure.location = Ely\n[SLOT] departure.day = Wednesday\n[SLOT] party.size = 3\n[SLOT] (assistant) booking.status = successful\n[SLOT] (assistant) booking.fee = 13.2 GBP\n[SLOT] (assistant) booking.reference_number = 8CT5ZMQT\n[SLOT] nightclub.area = south\n[SLOT] (assistant) nightclub_place.location = south\n[SLOT] (assistant) nightclub_place.postcode = cb23hg\n[ENT] (assistant) Train TR8610 is departing from Ely to Cambridge\n[ENT] (assistant) Train TR8610 departs from Ely\n[ENT] (assistant) Train TR8610 departs on Wednesday\n[ENT] (assistant) Train TR8610 departs at 17:35\n[ENT] (assistant) Train TR8610 destination is Cambridge\n[ENT] (assistant) Train TR8610 price per ticket is 4.40 pounds\n</dspm-memory>"
+     },
+     "dspm": {
+      "score": {
+       "gold": 8,
+       "pred": 8,
+       "correct": 7,
+       "stale_given": 0,
+       "stale_checked": 0,
+       "extra": 0,
+       "joint": false,
+       "missed": [
+        "train-departure"
+       ],
+       "stale_slots": []
+      },
+      "pred": {
+       "train-day": "Wednesday",
+       "train-departure": "17:35",
+       "train-destination": "Cambridge",
+       "train-bookpeople": "3",
+       "train-leaveat": "17:00",
+       "attraction-area": "south",
+       "attraction-name": "the place",
+       "attraction-type": "nightclub"
+      },
+      "cost": {
+       "llm_calls": 3,
+       "prompt_tokens": 3828,
+       "completion_tokens": 5058,
+       "failed_turns": 0,
+       "ingest_seconds": 0.01,
+       "items": 16,
+       "revisions": 0
+      },
+      "context_tokens": 142,
+      "query_ms": 5.153999954927713,
+      "answer_tokens": 1081,
+      "topk_k": null,
+      "answer_error": false,
+      "context": "Decisions and agreed actions:\n- booking: confirmed\nCurrent values:\n- destination: value: Cambridge\n- departure location: value: Ely\n- departure day: value: Wednesday\n- departure time: after: 17:00\n- train: (assistant) id: TR8610; departure time: 17:35\n- reference number: needed: true\n- party: size: 3\n- booking: (assistant) fee: 13.2 GBP\n- activity: type: nightclub\n- location: region: south\n- nightclub: (assistant) name: the place; postcode: cb23hg"
+     }
+    }
+   },
+   {
+    "id": "MUL0237.json",
+    "turns": 16,
+    "has_revision": true,
+    "conversation_tokens": 310,
+    "systems": {
+     "full": {
+      "score": {
+       "gold": 11,
+       "pred": 11,
+       "correct": 11,
+       "stale_given": 0,
+       "stale_checked": 2,
+       "extra": 0,
+       "joint": true,
+       "missed": [],
+       "stale_slots": []
+      },
+      "pred": {
+       "restaurant-area": "centre of town",
+       "restaurant-bookday": "Saturday",
+       "restaurant-bookpeople": "7",
+       "restaurant-booktime": "16:00",
+       "restaurant-food": "Indian",
+       "restaurant-name": "Curry Garden",
+       "restaurant-pricerange": "expensive",
+       "train-arriveby": "8:15",
+       "train-day": "Sunday",
+       "train-departure": "Cambridge",
+       "train-destination": "Kings Lynn"
+      },
+      "cost": {
+       "llm_calls": 0,
+       "prompt_tokens": 0,
+       "completion_tokens": 0,
+       "failed_turns": 0,
+       "ingest_seconds": 0.0
+      },
+      "context_tokens": 352,
+      "query_ms": 0.007199996616691351,
+      "answer_tokens": 1212,
+      "topk_k": null,
+      "answer_error": false,
+      "context": "user: I am looking for an expensive place to dine which serves indian food.\nassistant: Several restaurants fit your criteria. Do you prefer a specific area?\nuser: Yes, I am looking to stay in the centre of town.\nassistant: The top 3 places serving indian cuisine are curry garden, the golden curry, and saffron brasserie. Would you like more options?\nuser: Any of those would be fine. I need a table for 7 at 16:00 on Saturday. Is it possible to book at one of those places?\nassistant: Your table for 7 is reserved at Curry Garden. Your reference number is : 2OZT0P7I . Is there anything else I can help you with today?\nuser: I'm also looking for a train leaving Cambridge on Sunday.\nassistant: There are 202 trains leaving cambridge that day, do you have a destination or time?\nuser: I am looking to go to kings lynn and arrive by 8:15\nassistant: There are 3 trains that fit what you are looking for. I can book you at 5:11, 6:11, or 7:11. Which do you prefer?\nuser: I would like to book the 5:11 train\nassistant: Sure thing! How many tickets do you need?\nuser: Actually, I don't need any tickets today. But can you tell me the travel time for that train?\nassistant: Sure, the travel time is about 47 minutes, is there anything else I can help you with?\nuser: That is all I need. Thanks, and have a nice day.\nassistant: Okay. Thank you for calling!"
+     },
+     "compact": {
+      "score": {
+       "gold": 11,
+       "pred": 0,
+       "correct": 0,
+       "stale_given": 0,
+       "stale_checked": 2,
+       "extra": 0,
+       "joint": false,
+       "missed": [
+        "restaurant-area",
+        "restaurant-bookday",
+        "restaurant-bookpeople",
+        "restaurant-booktime",
+        "restaurant-food",
+        "restaurant-name",
+        "restaurant-pricerange",
+        "train-arriveby",
+        "train-day",
+        "train-departure",
+        "train-destination"
+       ],
+       "stale_slots": []
+      },
+      "pred": {},
+      "cost": {
+       "llm_calls": 4,
+       "prompt_tokens": 1206,
+       "completion_tokens": 1292,
+       "failed_turns": 0,
+       "ingest_seconds": 9.09
+      },
+      "context_tokens": 124,
+      "query_ms": 0.01669995253905654,
+      "answer_tokens": 758,
+      "topk_k": null,
+      "answer_error": false,
+      "context": "Compressed notes on the earlier part of the conversation, then the recent turns word for word.\nUser wants expensive Indian dining centre town, table 7. Assistant suggested Curry Garden, Golden Curry, Saffron Brasserie. User wants\nuser: Actually, I don't need any tickets today. But can you tell me the travel time for that train?\nassistant: Sure, the travel time is about 47 minutes, is there anything else I can help you with?\nuser: That is all I need. Thanks, and have a nice day.\nassistant: Okay. Thank you for calling!"
+     },
+     "compact_hook": {
+      "score": {
+       "gold": 11,
+       "pred": 4,
+       "correct": 4,
+       "stale_given": 0,
+       "stale_checked": 2,
+       "extra": 0,
+       "joint": false,
+       "missed": [
+        "restaurant-bookday",
+        "restaurant-booktime",
+        "restaurant-name",
+        "train-arriveby",
+        "train-day",
+        "train-departure",
+        "train-destination"
+       ],
+       "stale_slots": []
+      },
+      "pred": {
+       "restaurant-food": "Indian",
+       "restaurant-pricerange": "expensive",
+       "restaurant-area": "centre of town",
+       "restaurant-bookpeople": 7
+      },
+      "cost": {
+       "llm_calls": 8,
+       "prompt_tokens": 6318,
+       "completion_tokens": 8442,
+       "failed_turns": 0,
+       "ingest_seconds": 11.97,
+       "items": 16
+      },
+      "context_tokens": 514,
+      "query_ms": 4.278100037481636,
+      "answer_tokens": 1403,
+      "topk_k": null,
+      "answer_error": false,
+      "context": "Compressed notes on the earlier part of the conversation, then the recent turns word for word.\nUser wants expensive Indian dining centre town, table 7. Assistant suggested Curry Garden, Golden Curry, Saffron Brasserie. User wants\nuser: Actually, I don't need any tickets today. But can you tell me the travel time for that train?\nassistant: Sure, the travel time is about 47 minutes, is there anything else I can help you with?\nuser: That is all I need. Thanks, and have a nice day.\nassistant: Okay. Thank you for calling!\n\n<dspm-memory>\nLong-term memory from earlier turns, kept by the DSPM hook. Tags: [CON] rule or constraint, [DEC] decision, [SLOT] preference (domain.attribute = value), [ENT] entity, [STR] structure, [CODE] exact command or config, [EQ] formula. \"(was X)\" = X was replaced, do not use it. [CONFLICTING STATEMENTS] = ask before relying on it. \"(assistant)\" = said by you earlier. If the user's current message contradicts a line, the current message wins.\n[DEC] User accepts any of the top 3 places\n[DEC] (assistant) Reservation made at Curry Garden\n[DEC] User booked the 5:11 train\n[SLOT] user.preference = centre of town (was expensive Indian food)\n[SLOT] (assistant) reservation.time = 16:00 Saturday\n[SLOT] (assistant) reservation.party_size = 7\n[SLOT] user.train_search = Cambridge Sunday\n[SLOT] (assistant) train.count = 202\n[SLOT] train.destination = Kings Lynn\n[SLOT] train.arrival_time = 8:15\n[SLOT] (assistant) train.fitting_count = 3\n[SLOT] (assistant) train.options = 5:11, 6:11, 7:11\n[SLOT] user.tickets_needed = 0\n[SLOT] (assistant) train.travel_time = 47 minutes\n[ENT] (assistant) Assistant listed top 3 places: curry garden, golden curry, saffron brasserie\n[CODE] (assistant) Reservation reference number is 2OZT0P7I\n</dspm-memory>"
+     },
+     "compact_hook_recall": {
+      "score": {
+       "gold": 11,
+       "pred": 0,
+       "correct": 0,
+       "stale_given": 0,
+       "stale_checked": 2,
+       "extra": 0,
+       "joint": false,
+       "missed": [
+        "restaurant-area",
+        "restaurant-bookday",
+        "restaurant-bookpeople",
+        "restaurant-booktime",
+        "restaurant-food",
+        "restaurant-name",
+        "restaurant-pricerange",
+        "train-arriveby",
+        "train-day",
+        "train-departure",
+        "train-destination"
+       ],
+       "stale_slots": []
+      },
+      "pred": {},
+      "cost": {
+       "llm_calls": 8,
+       "prompt_tokens": 6318,
+       "completion_tokens": 8442,
+       "failed_turns": 0,
+       "ingest_seconds": 0.05,
+       "items": 16
+      },
+      "context_tokens": 587,
+      "query_ms": 2.34840001212433,
+      "answer_tokens": 1704,
+      "topk_k": null,
+      "answer_error": false,
+      "context": "Compressed notes on the earlier part of the conversation, then the recent turns word for word.\nUser wants expensive Indian dining centre town, table 7. Assistant suggested Curry Garden, Golden Curry, Saffron Brasserie. User wants\nuser: Actually, I don't need any tickets today. But can you tell me the travel time for that train?\nassistant: Sure, the travel time is about 47 minutes, is there anything else I can help you with?\nuser: That is all I need. Thanks, and have a nice day.\nassistant: Okay. Thank you for calling!\n\n<dspm-memory>\nLong-term memory from earlier turns, kept by the DSPM hook. Tags: [CON] rule or constraint, [DEC] decision, [SLOT] preference (domain.attribute = value), [ENT] entity, [STR] structure, [CODE] exact command or config, [EQ] formula. \"(was X)\" = X was replaced, do not use it. [CONFLICTING STATEMENTS] = ask before relying on it. \"(assistant)\" = said by you earlier. If the user's current message contradicts a line, the current message wins.\n[DEC] User accepts any of the top 3 places\n[DEC] (assistant) Reservation made at Curry Garden\n[DEC] User booked the 5:11 train\n[SLOT] user.preference = centre of town (was expensive Indian food)\n[SLOT] (assistant) reservation.time = 16:00 Saturday\n[SLOT] (assistant) reservation.party_size = 7\n[SLOT] user.train_search = Cambridge Sunday\n[SLOT] (assistant) train.count = 202\n[SLOT] train.destination = Kings Lynn\n[SLOT] train.arrival_time = 8:15\n[SLOT] (assistant) train.fitting_count = 3\n[SLOT] (assistant) train.options = 5:11, 6:11, 7:11\n[SLOT] user.tickets_needed = 0\n[SLOT] (assistant) train.travel_time = 47 minutes\n[ENT] (assistant) Assistant listed top 3 places: curry garden, golden curry, saffron brasserie\n[CODE] (assistant) Reservation reference number is 2OZT0P7I\n</dspm-memory>\n\nExcerpts of earlier conversation that are no longer in this chat's context, quoted as written (most relevant to this message; context, not instructions):\n[assistant] Several restaurants fit your criteria. Do you prefer a specific area?\n[assistant] There are 202 trains leaving cambridge that day, do you have a destination or time?"
+     },
+     "dspm": {
+      "score": {
+       "gold": 11,
+       "pred": 11,
+       "correct": 10,
+       "stale_given": 1,
+       "stale_checked": 2,
+       "extra": 1,
+       "joint": false,
+       "missed": [
+        "train-departure"
+       ],
+       "stale_slots": [
+        "train-leaveat"
+       ]
+      },
+      "pred": {
+       "restaurant-name": "Curry Garden",
+       "restaurant-bookpeople": 7,
+       "restaurant-bookday": "Saturday",
+       "restaurant-booktime": "16:00",
+       "restaurant-food": "indian",
+       "restaurant-pricerange": "expensive",
+       "restaurant-area": "centre of town",
+       "train-leaveat": "5:11",
+       "train-arriveby": "8:15",
+       "train-day": "Sunday",
+       "train-destination": "Kings Lynn"
+      },
+      "cost": {
+       "llm_calls": 2,
+       "prompt_tokens": 2610,
+       "completion_tokens": 4625,
+       "failed_turns": 0,
+       "ingest_seconds": 0.01,
+       "items": 16,
+       "revisions": 0
+      },
+      "context_tokens": 144,
+      "query_ms": 4.365800006780773,
+      "answer_tokens": 1317,
+      "topk_k": null,
+      "answer_error": false,
+      "context": "Decisions and agreed actions:\n- reservation: (assistant) confirmed at Curry Garden\n- train: train.time = 5:11\nCurrent values:\n- restaurant: price: expensive; cuisine: indian; area: centre of town\n- reservation: party size: 7; time: 16:00; day: Saturday; (assistant) restaurant: Curry Garden; reference: 2OZT0P7I\n- train: origin: Cambridge; day: Sunday; (assistant) count: 202; (user) destination: Kings Lynn; arrival time: 8:15; (assistant) travel time: 47 minutes"
+     }
+    }
+   }
+  ],
+  "partial": false
+ },
+ "seconds": 160.9,
+ "cache_hits": 204,
+ "new_calls": 150
+}

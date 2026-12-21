@@ -1,8 +1,14 @@
-﻿__pycache__/
-*.pyc
-*.pyo
+__pycache__/
+*.py[cod]
 dist/
 build/
 *.egg-info/
+.venv/
+venv/
 .env
 *.tmp
+# memory files written by scripts/live_smoke_test.py --save contain conversation text
+*.memory.json
+
+# benchmark reply cache: local speed-up, rebuilt on demand
+bench/results/cache/

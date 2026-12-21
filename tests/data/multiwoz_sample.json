@@ -1,0 +1,2667 @@
+[
+ {
+  "dialogue_id": "PMUL0320.json",
+  "services": [
+   "restaurant",
+   "taxi",
+   "hotel"
+  ],
+  "turns": [
+   {
+    "speaker": "USER",
+    "utterance": "Hi, I'm looking for a hotel to stay in that includes free wifi. I'm looking to stay in a hotel, not a guesthouse.",
+    "state": {
+     "hotel-internet": [
+      "yes"
+     ],
+     "hotel-type": [
+      "hotel"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "Yes I have many options. What is your preferred price point?"
+   },
+   {
+    "speaker": "USER",
+    "utterance": "I would like one in the moderate price range and with free parking.",
+    "state": {
+     "hotel-internet": [
+      "yes"
+     ],
+     "hotel-parking": [
+      "yes"
+     ],
+     "hotel-pricerange": [
+      "moderate"
+     ],
+     "hotel-type": [
+      "hotel"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "I would recommend the Lovell Lodge. It is indeed a hotel despite it's name and is very cute."
+   },
+   {
+    "speaker": "USER",
+    "utterance": "Okay, please book that for 3 people and 2 nights starting from Friday.",
+    "state": {
+     "hotel-bookday": [
+      "friday"
+     ],
+     "hotel-bookpeople": [
+      "3"
+     ],
+     "hotel-bookstay": [
+      "2"
+     ],
+     "hotel-internet": [
+      "yes"
+     ],
+     "hotel-name": [
+      "lovell lodge"
+     ],
+     "hotel-parking": [
+      "yes"
+     ],
+     "hotel-pricerange": [
+      "moderate"
+     ],
+     "hotel-type": [
+      "hotel"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "Booking was successful. Reference number is : 9HMD04UW . anything else?"
+   },
+   {
+    "speaker": "USER",
+    "utterance": "I would love to find a restaurant in the same price range as the Lovell Lodge.",
+    "state": {
+     "restaurant-pricerange": [
+      "moderate"
+     ],
+     "hotel-bookday": [
+      "friday"
+     ],
+     "hotel-bookpeople": [
+      "3"
+     ],
+     "hotel-bookstay": [
+      "2"
+     ],
+     "hotel-internet": [
+      "yes"
+     ],
+     "hotel-name": [
+      "lovell lodge"
+     ],
+     "hotel-parking": [
+      "yes"
+     ],
+     "hotel-pricerange": [
+      "moderate"
+     ],
+     "hotel-type": [
+      "hotel"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "In what area?"
+   },
+   {
+    "speaker": "USER",
+    "utterance": "I would like the west please.",
+    "state": {
+     "restaurant-area": [
+      "west"
+     ],
+     "restaurant-pricerange": [
+      "moderate"
+     ],
+     "hotel-bookday": [
+      "friday"
+     ],
+     "hotel-bookpeople": [
+      "3"
+     ],
+     "hotel-bookstay": [
+      "2"
+     ],
+     "hotel-internet": [
+      "yes"
+     ],
+     "hotel-name": [
+      "lovell lodge"
+     ],
+     "hotel-parking": [
+      "yes"
+     ],
+     "hotel-pricerange": [
+      "moderate"
+     ],
+     "hotel-type": [
+      "hotel"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "I'd recommend prezzo, its an italian restaurant on 21 - 24 Northampton Road. Would you like a table?"
+   },
+   {
+    "speaker": "USER",
+    "utterance": "I'm sorry. I actually need a restaurant in the centre.",
+    "state": {
+     "restaurant-area": [
+      "centre"
+     ],
+     "restaurant-pricerange": [
+      "moderate"
+     ],
+     "hotel-bookday": [
+      "friday"
+     ],
+     "hotel-bookpeople": [
+      "3"
+     ],
+     "hotel-bookstay": [
+      "2"
+     ],
+     "hotel-internet": [
+      "yes"
+     ],
+     "hotel-name": [
+      "lovell lodge"
+     ],
+     "hotel-parking": [
+      "yes"
+     ],
+     "hotel-pricerange": [
+      "moderate"
+     ],
+     "hotel-type": [
+      "hotel"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "We have more than 20 moderately priced restaurants in the centre of town. Do you have a preference for cuisine?"
+   },
+   {
+    "speaker": "USER",
+    "utterance": "I would like chinese. I would like that for 7pm.",
+    "state": {
+     "restaurant-area": [
+      "centre"
+     ],
+     "restaurant-booktime": [
+      "7pm",
+      "19:00"
+     ],
+     "restaurant-food": [
+      "chinese"
+     ],
+     "restaurant-pricerange": [
+      "moderate"
+     ],
+     "hotel-bookday": [
+      "friday"
+     ],
+     "hotel-bookpeople": [
+      "3"
+     ],
+     "hotel-bookstay": [
+      "2"
+     ],
+     "hotel-internet": [
+      "yes"
+     ],
+     "hotel-name": [
+      "lovell lodge"
+     ],
+     "hotel-parking": [
+      "yes"
+     ],
+     "hotel-pricerange": [
+      "moderate"
+     ],
+     "hotel-type": [
+      "hotel"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "We have three moderate Chinese restaurants in the centre. May I suggest the Lan Hong House?"
+   },
+   {
+    "speaker": "USER",
+    "utterance": "Sounds great, thanks! Actually, can you please just tell me the postcode and address?",
+    "state": {
+     "restaurant-area": [
+      "centre"
+     ],
+     "restaurant-booktime": [
+      "19:00",
+      "7pm"
+     ],
+     "restaurant-food": [
+      "chinese"
+     ],
+     "restaurant-name": [
+      "lan hong house"
+     ],
+     "restaurant-pricerange": [
+      "moderate"
+     ],
+     "hotel-bookday": [
+      "friday"
+     ],
+     "hotel-bookpeople": [
+      "3"
+     ],
+     "hotel-bookstay": [
+      "2"
+     ],
+     "hotel-internet": [
+      "yes"
+     ],
+     "hotel-name": [
+      "lovell lodge"
+     ],
+     "hotel-parking": [
+      "yes"
+     ],
+     "hotel-pricerange": [
+      "moderate"
+     ],
+     "hotel-type": [
+      "hotel"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "cb23pp postcode and the address is 11 Peas Hill City Centre"
+   },
+   {
+    "speaker": "USER",
+    "utterance": "I will also need a taxi to take me between the two place. Leaving from the restaurant at 24:30",
+    "state": {
+     "taxi-departure": [
+      "lan hong house"
+     ],
+     "taxi-destination": [
+      "lovell lodge"
+     ],
+     "taxi-leaveat": [
+      "24:30"
+     ],
+     "restaurant-area": [
+      "centre"
+     ],
+     "restaurant-booktime": [
+      "19:00",
+      "7pm"
+     ],
+     "restaurant-food": [
+      "chinese"
+     ],
+     "restaurant-name": [
+      "lan hong house"
+     ],
+     "restaurant-pricerange": [
+      "moderate"
+     ],
+     "hotel-bookday": [
+      "friday"
+     ],
+     "hotel-bookpeople": [
+      "3"
+     ],
+     "hotel-bookstay": [
+      "2"
+     ],
+     "hotel-internet": [
+      "yes"
+     ],
+     "hotel-name": [
+      "lovell lodge"
+     ],
+     "hotel-parking": [
+      "yes"
+     ],
+     "hotel-pricerange": [
+      "moderate"
+     ],
+     "hotel-type": [
+      "hotel"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "How many people for the taxi?"
+   },
+   {
+    "speaker": "USER",
+    "utterance": "I don't think that matters. Can you just make sure I leave the restaurant to the hotel no later than 24:30.",
+    "state": {
+     "taxi-departure": [
+      "lan hong house"
+     ],
+     "taxi-destination": [
+      "lovell lodge"
+     ],
+     "taxi-leaveat": [
+      "24:30"
+     ],
+     "restaurant-area": [
+      "centre"
+     ],
+     "restaurant-booktime": [
+      "19:00",
+      "7pm"
+     ],
+     "restaurant-food": [
+      "chinese"
+     ],
+     "restaurant-name": [
+      "lan hong house"
+     ],
+     "restaurant-pricerange": [
+      "moderate"
+     ],
+     "hotel-bookday": [
+      "friday"
+     ],
+     "hotel-bookpeople": [
+      "3"
+     ],
+     "hotel-bookstay": [
+      "2"
+     ],
+     "hotel-internet": [
+      "yes"
+     ],
+     "hotel-name": [
+      "lovell lodge"
+     ],
+     "hotel-parking": [
+      "yes"
+     ],
+     "hotel-pricerange": [
+      "moderate"
+     ],
+     "hotel-type": [
+      "hotel"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "Your taxi has been booked. It will be a black Toyota and the contact number is 07757106249."
+   },
+   {
+    "speaker": "USER",
+    "utterance": "Thank you so much for your help.",
+    "state": {
+     "taxi-departure": [
+      "lan hong house"
+     ],
+     "taxi-destination": [
+      "lovell lodge"
+     ],
+     "taxi-leaveat": [
+      "24:30"
+     ],
+     "restaurant-area": [
+      "centre"
+     ],
+     "restaurant-booktime": [
+      "19:00",
+      "7pm"
+     ],
+     "restaurant-food": [
+      "chinese"
+     ],
+     "restaurant-name": [
+      "lan hong house"
+     ],
+     "restaurant-pricerange": [
+      "moderate"
+     ],
+     "hotel-bookday": [
+      "friday"
+     ],
+     "hotel-bookpeople": [
+      "3"
+     ],
+     "hotel-bookstay": [
+      "2"
+     ],
+     "hotel-internet": [
+      "yes"
+     ],
+     "hotel-name": [
+      "lovell lodge"
+     ],
+     "hotel-parking": [
+      "yes"
+     ],
+     "hotel-pricerange": [
+      "moderate"
+     ],
+     "hotel-type": [
+      "hotel"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "Enjoy your stay! Let us know if we can be of any further assistance."
+   }
+  ]
+ },
+ {
+  "dialogue_id": "MUL2155.json",
+  "services": [
+   "train",
+   "hotel"
+  ],
+  "turns": [
+   {
+    "speaker": "USER",
+    "utterance": "I am looking for a place to stay in the north of the city. I would prefer a 4 star hotel please.",
+    "state": {
+     "hotel-area": [
+      "north"
+     ],
+     "hotel-stars": [
+      "4"
+     ],
+     "hotel-type": [
+      "hotel"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "There are several guesthouses available. Do you have a price reference?"
+   },
+   {
+    "speaker": "USER",
+    "utterance": "No price preference needed",
+    "state": {
+     "hotel-area": [
+      "north"
+     ],
+     "hotel-stars": [
+      "4"
+     ],
+     "hotel-type": [
+      "hotel"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "The home from home guesthouse hotel is located in the north, has a 4 star rating, and is moderately priced. Would you like me to book it for you?"
+   },
+   {
+    "speaker": "USER",
+    "utterance": "Does it have free wifi?",
+    "state": {
+     "hotel-area": [
+      "north"
+     ],
+     "hotel-stars": [
+      "4"
+     ],
+     "hotel-type": [
+      "hotel"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "How about the Avalon guesthouse?"
+   },
+   {
+    "speaker": "USER",
+    "utterance": "I think that would be fine.",
+    "state": {
+     "hotel-area": [
+      "north"
+     ],
+     "hotel-name": [
+      "avalon"
+     ],
+     "hotel-stars": [
+      "4"
+     ],
+     "hotel-type": [
+      "guesthouse"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "What day would you like to stay? How many days?"
+   },
+   {
+    "speaker": "USER",
+    "utterance": "I would like it book for Sunday for 5 people and 3 nights. Can I have the booking number please.",
+    "state": {
+     "hotel-area": [
+      "north"
+     ],
+     "hotel-bookday": [
+      "sunday"
+     ],
+     "hotel-bookpeople": [
+      "5"
+     ],
+     "hotel-bookstay": [
+      "3"
+     ],
+     "hotel-name": [
+      "avalon"
+     ],
+     "hotel-stars": [
+      "4"
+     ],
+     "hotel-type": [
+      "guesthouse"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "The hotel is booked and your reference number is 0DJU3C37 . Can I help you with anything else?"
+   },
+   {
+    "speaker": "USER",
+    "utterance": "I also need a train that departs from cambridge.",
+    "state": {
+     "hotel-area": [
+      "north"
+     ],
+     "hotel-bookday": [
+      "sunday"
+     ],
+     "hotel-bookpeople": [
+      "5"
+     ],
+     "hotel-bookstay": [
+      "3"
+     ],
+     "hotel-name": [
+      "avalon"
+     ],
+     "hotel-stars": [
+      "4"
+     ],
+     "hotel-type": [
+      "guesthouse"
+     ],
+     "train-departure": [
+      "cambridge"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "What is your desired destination?"
+   },
+   {
+    "speaker": "USER",
+    "utterance": "I would like to visit Leicester on Wednesday.",
+    "state": {
+     "hotel-area": [
+      "north"
+     ],
+     "hotel-bookday": [
+      "sunday"
+     ],
+     "hotel-bookpeople": [
+      "5"
+     ],
+     "hotel-bookstay": [
+      "3"
+     ],
+     "hotel-name": [
+      "avalon"
+     ],
+     "hotel-stars": [
+      "4"
+     ],
+     "hotel-type": [
+      "guesthouse"
+     ],
+     "train-day": [
+      "wednesday"
+     ],
+     "train-departure": [
+      "cambridge"
+     ],
+     "train-destination": [
+      "leicester"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "There are 19 trains to Leicester on that day. Do you know what time you'd like to leave or arrive by?"
+   },
+   {
+    "speaker": "USER",
+    "utterance": "I need to be in Leicester by 19:15.",
+    "state": {
+     "hotel-area": [
+      "north"
+     ],
+     "hotel-bookday": [
+      "sunday"
+     ],
+     "hotel-bookpeople": [
+      "5"
+     ],
+     "hotel-bookstay": [
+      "3"
+     ],
+     "hotel-name": [
+      "avalon"
+     ],
+     "hotel-stars": [
+      "4"
+     ],
+     "hotel-type": [
+      "guesthouse"
+     ],
+     "train-arriveby": [
+      "19:15"
+     ],
+     "train-day": [
+      "wednesday"
+     ],
+     "train-departure": [
+      "cambridge"
+     ],
+     "train-destination": [
+      "leicester"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "Train TR1745 will get you there by 19:06. Do you want tickets for that?"
+   },
+   {
+    "speaker": "USER",
+    "utterance": "I need the departure time for that train.",
+    "state": {
+     "hotel-area": [
+      "north"
+     ],
+     "hotel-bookday": [
+      "sunday"
+     ],
+     "hotel-bookpeople": [
+      "5"
+     ],
+     "hotel-bookstay": [
+      "3"
+     ],
+     "hotel-name": [
+      "avalon"
+     ],
+     "hotel-stars": [
+      "4"
+     ],
+     "hotel-type": [
+      "guesthouse"
+     ],
+     "train-arriveby": [
+      "19:15"
+     ],
+     "train-day": [
+      "wednesday"
+     ],
+     "train-departure": [
+      "cambridge"
+     ],
+     "train-destination": [
+      "leicester"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "No problem! The departure time for TR1745 is 17:21. Will that work?"
+   },
+   {
+    "speaker": "USER",
+    "utterance": "What is the price for that train?",
+    "state": {
+     "hotel-area": [
+      "north"
+     ],
+     "hotel-bookday": [
+      "sunday"
+     ],
+     "hotel-bookpeople": [
+      "5"
+     ],
+     "hotel-bookstay": [
+      "3"
+     ],
+     "hotel-name": [
+      "avalon"
+     ],
+     "hotel-stars": [
+      "4"
+     ],
+     "hotel-type": [
+      "guesthouse"
+     ],
+     "train-arriveby": [
+      "19:15"
+     ],
+     "train-day": [
+      "wednesday"
+     ],
+     "train-departure": [
+      "cambridge"
+     ],
+     "train-destination": [
+      "leicester"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "It is 37.80 pounds per person."
+   },
+   {
+    "speaker": "USER",
+    "utterance": "Thank you, I think that is all I need for today.",
+    "state": {
+     "hotel-area": [
+      "north"
+     ],
+     "hotel-bookday": [
+      "sunday"
+     ],
+     "hotel-bookpeople": [
+      "5"
+     ],
+     "hotel-bookstay": [
+      "3"
+     ],
+     "hotel-name": [
+      "avalon"
+     ],
+     "hotel-stars": [
+      "4"
+     ],
+     "hotel-type": [
+      "guesthouse"
+     ],
+     "train-arriveby": [
+      "19:15"
+     ],
+     "train-day": [
+      "wednesday"
+     ],
+     "train-departure": [
+      "cambridge"
+     ],
+     "train-destination": [
+      "leicester"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "Great! Hope you enjoy your trip!"
+   }
+  ]
+ },
+ {
+  "dialogue_id": "SNG0423.json",
+  "services": [
+   "train"
+  ],
+  "turns": [
+   {
+    "speaker": "USER",
+    "utterance": "I need a train that will be in Cambridge by 3:00",
+    "state": {
+     "train-arriveby": [
+      "3:00",
+      "03:00"
+     ],
+     "train-destination": [
+      "cambridge"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "What day will you be travelling?"
+   },
+   {
+    "speaker": "USER",
+    "utterance": "I will be travelling on Wednesday.",
+    "state": {
+     "train-arriveby": [
+      "03:00",
+      "3:00"
+     ],
+     "train-day": [
+      "wednesday"
+     ],
+     "train-destination": [
+      "cambridge"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "Alright, where will you be departing?"
+   },
+   {
+    "speaker": "USER",
+    "utterance": "I'm leaving out of London King's Cross.",
+    "state": {
+     "train-arriveby": [
+      "03:00",
+      "3:00"
+     ],
+     "train-day": [
+      "wednesday"
+     ],
+     "train-departure": [
+      "london kings cross"
+     ],
+     "train-destination": [
+      "cambridge"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "What time do you need to be there by? Is it 13:00?"
+   },
+   {
+    "speaker": "USER",
+    "utterance": "No, I need to arrive by 14:00.",
+    "state": {
+     "train-arriveby": [
+      "14:00"
+     ],
+     "train-day": [
+      "wednesday"
+     ],
+     "train-departure": [
+      "london kings cross"
+     ],
+     "train-destination": [
+      "cambridge"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "I have only one train that would be close to those traveling times. It leaves London Kings Cross at 11:17 and arrives in Cambridge at 12:08."
+   },
+   {
+    "speaker": "USER",
+    "utterance": "Can I get a ticket for 1 person and the reference number please.",
+    "state": {
+     "train-arriveby": [
+      "14:00"
+     ],
+     "train-bookpeople": [
+      "1"
+     ],
+     "train-day": [
+      "wednesday"
+     ],
+     "train-departure": [
+      "london kings cross"
+     ],
+     "train-destination": [
+      "cambridge"
+     ],
+     "train-leaveat": [
+      "11:17"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "I was able to book you 1 ticket on train TR2417. Your total cost is 23.6 GBP payable at the station. Your reference number is T9V9S3I3 ."
+   },
+   {
+    "speaker": "USER",
+    "utterance": "Thank you. I think that's all I need.",
+    "state": {
+     "train-arriveby": [
+      "14:00"
+     ],
+     "train-bookpeople": [
+      "1"
+     ],
+     "train-day": [
+      "wednesday"
+     ],
+     "train-departure": [
+      "london kings cross"
+     ],
+     "train-destination": [
+      "cambridge"
+     ],
+     "train-leaveat": [
+      "11:17"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "You're welcome. Have a safe trip. Goodbye."
+   }
+  ]
+ },
+ {
+  "dialogue_id": "SNG0296.json",
+  "services": [
+   "train"
+  ],
+  "turns": [
+   {
+    "speaker": "USER",
+    "utterance": "I need to leave peterborough and arrive by 20:45. Can you book a train for me?",
+    "state": {
+     "train-arriveby": [
+      "20:45"
+     ],
+     "train-departure": [
+      "peterborough"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "What time would you like to depart?"
+   },
+   {
+    "speaker": "USER",
+    "utterance": "I will depart any time so long as the train arrives by 20:45.",
+    "state": {
+     "train-arriveby": [
+      "20:45"
+     ],
+     "train-departure": [
+      "peterborough"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "OK, and what day do you need to travel?"
+   },
+   {
+    "speaker": "USER",
+    "utterance": "Oh, I need to leave this Saturday. Just to clarify I want to leave Peterborough going to Cambridge.",
+    "state": {
+     "train-arriveby": [
+      "20:45"
+     ],
+     "train-day": [
+      "saturday"
+     ],
+     "train-departure": [
+      "peterborough"
+     ],
+     "train-destination": [
+      "cambridge"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "TR7143 will arrive in Cambridge Saturday by 20:38, it will depart peterborough at 19:48. Does this suit your needs?"
+   },
+   {
+    "speaker": "USER",
+    "utterance": "Yes that is perfect. Can you book that and give me a reference number?",
+    "state": {
+     "train-arriveby": [
+      "20:38"
+     ],
+     "train-bookpeople": [
+      "1"
+     ],
+     "train-day": [
+      "saturday"
+     ],
+     "train-departure": [
+      "peterborough"
+     ],
+     "train-destination": [
+      "cambridge"
+     ],
+     "train-leaveat": [
+      "19:48"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "Yes I booked it and your reference number is 6793D7ED . Will there be anything else?"
+   },
+   {
+    "speaker": "USER",
+    "utterance": "No, I think that's going to be all I needed. Thanks. Have a good day.",
+    "state": {
+     "train-arriveby": [
+      "20:38"
+     ],
+     "train-bookpeople": [
+      "1"
+     ],
+     "train-day": [
+      "saturday"
+     ],
+     "train-departure": [
+      "peterborough"
+     ],
+     "train-destination": [
+      "cambridge"
+     ],
+     "train-leaveat": [
+      "19:48"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "Thank you, Enjoy your day, goodbye."
+   }
+  ]
+ },
+ {
+  "dialogue_id": "SNG0840.json",
+  "services": [
+   "hotel"
+  ],
+  "turns": [
+   {
+    "speaker": "USER",
+    "utterance": "I need a five starts hotel close to a mall and main restaurants. The hotel should include free wifi in the room.",
+    "state": {
+     "hotel-internet": [
+      "yes"
+     ],
+     "hotel-stars": [
+      "5"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "I'm sorry, but there are no 5-star hotels anywhere in Cambridge. Would you like to broaden your criteria?"
+   },
+   {
+    "speaker": "USER",
+    "utterance": "How about something with 4 stars and something expensive.",
+    "state": {
+     "hotel-internet": [
+      "yes"
+     ],
+     "hotel-pricerange": [
+      "expensive"
+     ],
+     "hotel-stars": [
+      "4"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "I have 2 options for you - The Huntingdon Marriott on the west side, and the University Arms in the center. Are you interested in one of these?"
+   },
+   {
+    "speaker": "USER",
+    "utterance": "Maybe. Is either one a 4 star hotel? If so, I'd like to book a room for 4 nights.",
+    "state": {
+     "hotel-bookstay": [
+      "4"
+     ],
+     "hotel-internet": [
+      "yes"
+     ],
+     "hotel-pricerange": [
+      "expensive"
+     ],
+     "hotel-stars": [
+      "4"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "Both are 4 stars. How many days would you be staying, and how many people are in your party? I can see if something is available."
+   },
+   {
+    "speaker": "USER",
+    "utterance": "I need a reservation for 4 nights starting Saturday.",
+    "state": {
+     "hotel-bookday": [
+      "saturday"
+     ],
+     "hotel-bookstay": [
+      "4"
+     ],
+     "hotel-internet": [
+      "yes"
+     ],
+     "hotel-pricerange": [
+      "expensive"
+     ],
+     "hotel-stars": [
+      "4"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "How many are in your party?"
+   },
+   {
+    "speaker": "USER",
+    "utterance": "3 people. Can I get the reference number please?",
+    "state": {
+     "hotel-bookday": [
+      "saturday"
+     ],
+     "hotel-bookpeople": [
+      "3"
+     ],
+     "hotel-bookstay": [
+      "4"
+     ],
+     "hotel-internet": [
+      "yes"
+     ],
+     "hotel-pricerange": [
+      "expensive"
+     ],
+     "hotel-stars": [
+      "4"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "I'm sorry, but there is nothing available at that time at either hotel. Would you like to try fewer nights or perhaps a different arrival day?"
+   },
+   {
+    "speaker": "USER",
+    "utterance": "Will you try Sunday arrival?",
+    "state": {
+     "hotel-bookday": [
+      "sunday"
+     ],
+     "hotel-bookpeople": [
+      "3"
+     ],
+     "hotel-bookstay": [
+      "4"
+     ],
+     "hotel-internet": [
+      "yes"
+     ],
+     "hotel-pricerange": [
+      "expensive"
+     ],
+     "hotel-stars": [
+      "4"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "Yes, I tried Sunday but it isn't available. Can you shorten your stay at all?"
+   },
+   {
+    "speaker": "USER",
+    "utterance": "Yes, can you try it for 3 nights, please.",
+    "state": {
+     "hotel-bookday": [
+      "sunday"
+     ],
+     "hotel-bookpeople": [
+      "3"
+     ],
+     "hotel-bookstay": [
+      "3"
+     ],
+     "hotel-internet": [
+      "yes"
+     ],
+     "hotel-pricerange": [
+      "expensive"
+     ],
+     "hotel-stars": [
+      "4"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "Neither hotel appears to have three days available starting on Sunday for three people, can I look something else up for you?"
+   },
+   {
+    "speaker": "USER",
+    "utterance": "I may have been confusing you. Could you try and book a 4 star, expensive hotel for 3 nights, starting on Saturday? 3 people. Wifi please.",
+    "state": {
+     "hotel-bookday": [
+      "saturday"
+     ],
+     "hotel-bookpeople": [
+      "3"
+     ],
+     "hotel-bookstay": [
+      "3"
+     ],
+     "hotel-internet": [
+      "yes"
+     ],
+     "hotel-name": [
+      "huntingdon marriott",
+      "huntingdon marriott hotel"
+     ],
+     "hotel-pricerange": [
+      "expensive"
+     ],
+     "hotel-stars": [
+      "4"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "Sure. I was able to book you for the Huntingdon Marriott Hotel. Reference #IHGCTXH9 . Anything else I can help with?"
+   },
+   {
+    "speaker": "USER",
+    "utterance": "Whew, thanks, sorry for all of the confusion. I think that covers everything. thanks so much for the help.",
+    "state": {
+     "hotel-bookday": [
+      "saturday"
+     ],
+     "hotel-bookpeople": [
+      "3"
+     ],
+     "hotel-bookstay": [
+      "3"
+     ],
+     "hotel-internet": [
+      "yes"
+     ],
+     "hotel-name": [
+      "huntingdon marriott hotel",
+      "huntingdon marriott"
+     ],
+     "hotel-pricerange": [
+      "expensive"
+     ],
+     "hotel-stars": [
+      "4"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "You're quite welcome. If you need anything else just message us again. Thanks for contacting the Cambridge TownInfo Centre and have a great day!"
+   }
+  ]
+ },
+ {
+  "dialogue_id": "PMUL0089.json",
+  "services": [
+   "restaurant",
+   "hotel"
+  ],
+  "turns": [
+   {
+    "speaker": "USER",
+    "utterance": "Can you help me find a cheap place to stay in the east part of town?",
+    "state": {
+     "hotel-area": [
+      "east"
+     ],
+     "hotel-pricerange": [
+      "cheap"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "Sure. There are three guesthouses there. I'd be happy to book one for you if you like."
+   },
+   {
+    "speaker": "USER",
+    "utterance": "Does it have a star rating of 2?",
+    "state": {
+     "hotel-area": [
+      "east"
+     ],
+     "hotel-pricerange": [
+      "cheap"
+     ],
+     "hotel-stars": [
+      "2"
+     ],
+     "hotel-type": [
+      "guesthouse"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "No. They all have 4 stars."
+   },
+   {
+    "speaker": "USER",
+    "utterance": "Then find me one in the expensive price range.",
+    "state": {
+     "hotel-area": [
+      "east"
+     ],
+     "hotel-pricerange": [
+      "expensive"
+     ],
+     "hotel-stars": [
+      "2"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "All of the accommodations in the East are in the cheap price range. Would you like to try a different part of town?"
+   },
+   {
+    "speaker": "USER",
+    "utterance": "find me a nice one and book for 5 people and 3 nights from thursday",
+    "state": {
+     "hotel-area": [
+      "east"
+     ],
+     "hotel-bookday": [
+      "thursday"
+     ],
+     "hotel-bookpeople": [
+      "5"
+     ],
+     "hotel-bookstay": [
+      "3"
+     ],
+     "hotel-pricerange": [
+      "expensive"
+     ],
+     "hotel-stars": [
+      "2"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "Actually, the Express by Holiday Inn Cambridge is a 2 start hotel in the east area. It's in the expensive price range. How does that sound?"
+   },
+   {
+    "speaker": "USER",
+    "utterance": "That sounds perfect. Can you reserve that and provide me with the reference number?",
+    "state": {
+     "hotel-area": [
+      "east"
+     ],
+     "hotel-bookday": [
+      "thursday"
+     ],
+     "hotel-bookpeople": [
+      "5"
+     ],
+     "hotel-bookstay": [
+      "3"
+     ],
+     "hotel-name": [
+      "express by holiday inn cambridge"
+     ],
+     "hotel-pricerange": [
+      "expensive"
+     ],
+     "hotel-stars": [
+      "2"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "Okay, you're all set. The hotel is booked and the reference number is Q3VVCAD8 . Can I help you with anything else today?"
+   },
+   {
+    "speaker": "USER",
+    "utterance": "Thank you. I am also looking for a restaurant that serves Chinese and that is in the same area as the hotel.",
+    "state": {
+     "restaurant-area": [
+      "east"
+     ],
+     "restaurant-food": [
+      "chinese"
+     ],
+     "hotel-area": [
+      "east"
+     ],
+     "hotel-bookday": [
+      "thursday"
+     ],
+     "hotel-bookpeople": [
+      "5"
+     ],
+     "hotel-bookstay": [
+      "3"
+     ],
+     "hotel-name": [
+      "express by holiday inn cambridge"
+     ],
+     "hotel-pricerange": [
+      "expensive"
+     ],
+     "hotel-stars": [
+      "2"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "Yu garden is an expensive restaurant in the same area as the hotel, would you like me to make reservations for you?"
+   },
+   {
+    "speaker": "USER",
+    "utterance": "Yes. Same group of people, at 19:45 on the same day please.",
+    "state": {
+     "restaurant-area": [
+      "east"
+     ],
+     "restaurant-bookday": [
+      "thursday"
+     ],
+     "restaurant-bookpeople": [
+      "5"
+     ],
+     "restaurant-booktime": [
+      "19:45"
+     ],
+     "restaurant-food": [
+      "chinese"
+     ],
+     "restaurant-name": [
+      "yu garden"
+     ],
+     "hotel-area": [
+      "east"
+     ],
+     "hotel-bookday": [
+      "thursday"
+     ],
+     "hotel-bookpeople": [
+      "5"
+     ],
+     "hotel-bookstay": [
+      "3"
+     ],
+     "hotel-name": [
+      "express by holiday inn cambridge"
+     ],
+     "hotel-pricerange": [
+      "expensive"
+     ],
+     "hotel-stars": [
+      "2"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "Booking was successful. The table will be reserved for 15 minutes. Reference number is : L9CIMUNJ . What else can I help you with today?"
+   },
+   {
+    "speaker": "USER",
+    "utterance": "That was all I needed. Thanks. Bye.",
+    "state": {
+     "restaurant-area": [
+      "east"
+     ],
+     "restaurant-bookday": [
+      "thursday"
+     ],
+     "restaurant-bookpeople": [
+      "5"
+     ],
+     "restaurant-booktime": [
+      "19:45"
+     ],
+     "restaurant-food": [
+      "chinese"
+     ],
+     "restaurant-name": [
+      "yu garden"
+     ],
+     "hotel-area": [
+      "east"
+     ],
+     "hotel-bookday": [
+      "thursday"
+     ],
+     "hotel-bookpeople": [
+      "5"
+     ],
+     "hotel-bookstay": [
+      "3"
+     ],
+     "hotel-name": [
+      "express by holiday inn cambridge"
+     ],
+     "hotel-pricerange": [
+      "expensive"
+     ],
+     "hotel-stars": [
+      "2"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "Ok! Have a great day!"
+   }
+  ]
+ },
+ {
+  "dialogue_id": "MUL0484.json",
+  "services": [
+   "attraction",
+   "train"
+  ],
+  "turns": [
+   {
+    "speaker": "USER",
+    "utterance": "I need train reservations from norwich to cambridge",
+    "state": {
+     "train-departure": [
+      "norwich"
+     ],
+     "train-destination": [
+      "cambridge"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "I have 133 trains matching your request. Is there a specific day and time you would like to travel?"
+   },
+   {
+    "speaker": "USER",
+    "utterance": "I'd like to leave on Monday and arrive by 18:00.",
+    "state": {
+     "train-arriveby": [
+      "18:00"
+     ],
+     "train-day": [
+      "monday"
+     ],
+     "train-departure": [
+      "norwich"
+     ],
+     "train-destination": [
+      "cambridge"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "There are 12 trains for the day and time you request. Would you like to book it now?"
+   },
+   {
+    "speaker": "USER",
+    "utterance": "Before booking, I would also like to know the travel time, price, and departure time please.",
+    "state": {
+     "train-arriveby": [
+      "18:00"
+     ],
+     "train-day": [
+      "monday"
+     ],
+     "train-departure": [
+      "norwich"
+     ],
+     "train-destination": [
+      "cambridge"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "There are 12 trains meeting your needs with the first leaving at 05:16 and the last one leaving at 16:16. Do you want to book one of these?"
+   },
+   {
+    "speaker": "USER",
+    "utterance": "No hold off on booking for now. Can you help me find an attraction called cineworld cinema?",
+    "state": {
+     "attraction-name": [
+      "cineworld cinema"
+     ],
+     "train-arriveby": [
+      "18:00"
+     ],
+     "train-day": [
+      "monday"
+     ],
+     "train-departure": [
+      "norwich"
+     ],
+     "train-destination": [
+      "cambridge"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "Yes it is a cinema located in the south part of town what information would you like on it?"
+   },
+   {
+    "speaker": "USER",
+    "utterance": "Yes, that was all I needed. Thank you very much!",
+    "state": {
+     "attraction-name": [
+      "cineworld cinema"
+     ],
+     "train-arriveby": [
+      "18:00"
+     ],
+     "train-day": [
+      "monday"
+     ],
+     "train-departure": [
+      "norwich"
+     ],
+     "train-destination": [
+      "cambridge"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "Thank you for using our system."
+   }
+  ]
+ },
+ {
+  "dialogue_id": "PMUL4462.json",
+  "services": [
+   "restaurant",
+   "taxi",
+   "attraction"
+  ],
+  "turns": [
+   {
+    "speaker": "USER",
+    "utterance": "Hello, I am looking for a restaurant in Cambridge. I believe it is called Golden Wok.",
+    "state": {
+     "restaurant-name": [
+      "golden wok"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "It is located at 191 Histon Road Chesterton"
+   },
+   {
+    "speaker": "USER",
+    "utterance": "Can you book me a table for 11:00 on Friday?",
+    "state": {
+     "restaurant-bookday": [
+      "friday"
+     ],
+     "restaurant-booktime": [
+      "11:00"
+     ],
+     "restaurant-name": [
+      "golden wok"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "Yes I can! Table for 1?"
+   },
+   {
+    "speaker": "USER",
+    "utterance": "Actually, for 4, please.",
+    "state": {
+     "restaurant-bookday": [
+      "friday"
+     ],
+     "restaurant-bookpeople": [
+      "4"
+     ],
+     "restaurant-booktime": [
+      "11:00"
+     ],
+     "restaurant-name": [
+      "golden wok"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "Okay, your booking was successful! The reference number is MUFCMYFF . The table will be reserved for 15 minutes."
+   },
+   {
+    "speaker": "USER",
+    "utterance": "Great, can you also get me information or architecture in the area",
+    "state": {
+     "restaurant-bookday": [
+      "friday"
+     ],
+     "restaurant-bookpeople": [
+      "4"
+     ],
+     "restaurant-booktime": [
+      "11:00"
+     ],
+     "restaurant-name": [
+      "golden wok"
+     ],
+     "attraction-type": [
+      "architecture"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "Sure. There are several churches and an old schools attraction, all in the centre area. Do you have a preference?"
+   },
+   {
+    "speaker": "USER",
+    "utterance": "What do you recommend?",
+    "state": {
+     "restaurant-bookday": [
+      "friday"
+     ],
+     "restaurant-bookpeople": [
+      "4"
+     ],
+     "restaurant-booktime": [
+      "11:00"
+     ],
+     "restaurant-name": [
+      "golden wok"
+     ],
+     "attraction-type": [
+      "architecture"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "old schools is lovely, they are on trinity lane and free admission"
+   },
+   {
+    "speaker": "USER",
+    "utterance": "Can I get the postcode for that? I also need to book a taxi to the Golden Wok.",
+    "state": {
+     "taxi-destination": [
+      "golden wok"
+     ],
+     "restaurant-bookday": [
+      "friday"
+     ],
+     "restaurant-bookpeople": [
+      "4"
+     ],
+     "restaurant-booktime": [
+      "11:00"
+     ],
+     "restaurant-name": [
+      "golden wok"
+     ],
+     "attraction-name": [
+      "old schools"
+     ],
+     "attraction-type": [
+      "architecture"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "The postcode is cb21tt. Are you looking for a taxi from Old Schools to the Golden Wok?"
+   },
+   {
+    "speaker": "USER",
+    "utterance": "Yes I do. I'd like to make sure I arrive at the restaurant by the booked time. Can you check?",
+    "state": {
+     "taxi-arriveby": [
+      "11:00"
+     ],
+     "taxi-departure": [
+      "old schools"
+     ],
+     "taxi-destination": [
+      "golden wok"
+     ],
+     "restaurant-bookday": [
+      "friday"
+     ],
+     "restaurant-bookpeople": [
+      "4"
+     ],
+     "restaurant-booktime": [
+      "11:00"
+     ],
+     "restaurant-name": [
+      "golden wok"
+     ],
+     "attraction-name": [
+      "old schools"
+     ],
+     "attraction-type": [
+      "architecture"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "What time do you want to leave?"
+   },
+   {
+    "speaker": "USER",
+    "utterance": "Actually all you have to do is set the taxi so it arrives by the arrived time. Am I better off booking it myself?",
+    "state": {
+     "taxi-arriveby": [
+      "11:00"
+     ],
+     "taxi-departure": [
+      "old schools"
+     ],
+     "taxi-destination": [
+      "golden wok"
+     ],
+     "restaurant-bookday": [
+      "friday"
+     ],
+     "restaurant-bookpeople": [
+      "4"
+     ],
+     "restaurant-booktime": [
+      "11:00"
+     ],
+     "restaurant-name": [
+      "golden wok"
+     ],
+     "attraction-name": [
+      "old schools"
+     ],
+     "attraction-type": [
+      "architecture"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "I have booked you a taxi for Friday to arrive at Old Schools at 10:45. Is there anything else I may help you with?"
+   },
+   {
+    "speaker": "USER",
+    "utterance": "I need the contact number and car type also.",
+    "state": {
+     "taxi-arriveby": [
+      "10:45"
+     ],
+     "taxi-departure": [
+      "old schools"
+     ],
+     "taxi-destination": [
+      "golden wok"
+     ],
+     "restaurant-bookday": [
+      "friday"
+     ],
+     "restaurant-bookpeople": [
+      "4"
+     ],
+     "restaurant-booktime": [
+      "11:00"
+     ],
+     "restaurant-name": [
+      "golden wok"
+     ],
+     "attraction-name": [
+      "old schools"
+     ],
+     "attraction-type": [
+      "architecture"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "it is a Lexus white in colour and contact number is 07381884388"
+   },
+   {
+    "speaker": "USER",
+    "utterance": "Thanks for the service, good day.",
+    "state": {
+     "taxi-arriveby": [
+      "10:45"
+     ],
+     "taxi-departure": [
+      "old schools"
+     ],
+     "taxi-destination": [
+      "golden wok"
+     ],
+     "restaurant-bookday": [
+      "friday"
+     ],
+     "restaurant-bookpeople": [
+      "4"
+     ],
+     "restaurant-booktime": [
+      "11:00"
+     ],
+     "restaurant-name": [
+      "golden wok"
+     ],
+     "attraction-name": [
+      "old schools"
+     ],
+     "attraction-type": [
+      "architecture"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "You're welcome! Have a great day!"
+   }
+  ]
+ },
+ {
+  "dialogue_id": "PMUL0815.json",
+  "services": [
+   "restaurant",
+   "train"
+  ],
+  "turns": [
+   {
+    "speaker": "USER",
+    "utterance": "I need a place to dine, and I'd like to know what's available so far as cheap Asian Oriental food.",
+    "state": {
+     "restaurant-food": [
+      "asian oriental"
+     ],
+     "restaurant-pricerange": [
+      "cheap"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "You must try dojo noodle bar in the centre of town! Want a reservation?"
+   },
+   {
+    "speaker": "USER",
+    "utterance": "I need to get the address please.",
+    "state": {
+     "restaurant-food": [
+      "asian oriental"
+     ],
+     "restaurant-pricerange": [
+      "cheap"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "Sure thing. The address is 40210 Millers Yard City Centre."
+   },
+   {
+    "speaker": "USER",
+    "utterance": "Great. I also need a train.",
+    "state": {
+     "restaurant-food": [
+      "asian oriental"
+     ],
+     "restaurant-pricerange": [
+      "cheap"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "Sure, I can help you with that. Where are you departing from?"
+   },
+   {
+    "speaker": "USER",
+    "utterance": "I am departing from ely to cambridge and I need to leave after 20:45 on tuesday.",
+    "state": {
+     "restaurant-food": [
+      "asian oriental"
+     ],
+     "restaurant-pricerange": [
+      "cheap"
+     ],
+     "train-day": [
+      "tuesday"
+     ],
+     "train-departure": [
+      "ely"
+     ],
+     "train-destination": [
+      "cambridge"
+     ],
+     "train-leaveat": [
+      "20:45"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "great, the TR1992 leaves at 21:35. would that work for you?"
+   },
+   {
+    "speaker": "USER",
+    "utterance": "Yes, please book 5 seats for me.",
+    "state": {
+     "restaurant-food": [
+      "asian oriental"
+     ],
+     "restaurant-pricerange": [
+      "cheap"
+     ],
+     "train-bookpeople": [
+      "5"
+     ],
+     "train-day": [
+      "tuesday"
+     ],
+     "train-departure": [
+      "ely"
+     ],
+     "train-destination": [
+      "cambridge"
+     ],
+     "train-leaveat": [
+      "20:45"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "I will book the reservation now."
+   },
+   {
+    "speaker": "USER",
+    "utterance": "Okay thanks, I will need the reservation number.",
+    "state": {
+     "restaurant-food": [
+      "asian oriental"
+     ],
+     "restaurant-pricerange": [
+      "cheap"
+     ],
+     "train-bookpeople": [
+      "5"
+     ],
+     "train-day": [
+      "tuesday"
+     ],
+     "train-departure": [
+      "ely"
+     ],
+     "train-destination": [
+      "cambridge"
+     ],
+     "train-leaveat": [
+      "20:45"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "Booking was successful, the total fee is 22 GBP payable at the station. Reference number is : UAGCF8LW . Is there anything else I can help with?"
+   },
+   {
+    "speaker": "USER",
+    "utterance": "Great no. That was it. Thank you.",
+    "state": {
+     "restaurant-food": [
+      "asian oriental"
+     ],
+     "restaurant-pricerange": [
+      "cheap"
+     ],
+     "train-bookpeople": [
+      "5"
+     ],
+     "train-day": [
+      "tuesday"
+     ],
+     "train-departure": [
+      "ely"
+     ],
+     "train-destination": [
+      "cambridge"
+     ],
+     "train-leaveat": [
+      "20:45"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "Happy to assist. Let me know if there is anything else you need."
+   },
+   {
+    "speaker": "USER",
+    "utterance": "No thanks again for all of your help",
+    "state": {
+     "restaurant-food": [
+      "asian oriental"
+     ],
+     "restaurant-pricerange": [
+      "cheap"
+     ],
+     "train-bookpeople": [
+      "5"
+     ],
+     "train-day": [
+      "tuesday"
+     ],
+     "train-departure": [
+      "ely"
+     ],
+     "train-destination": [
+      "cambridge"
+     ],
+     "train-leaveat": [
+      "20:45"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "Okay, thank you and goodbye!"
+   }
+  ]
+ },
+ {
+  "dialogue_id": "PMUL3263.json",
+  "services": [
+   "restaurant",
+   "train"
+  ],
+  "turns": [
+   {
+    "speaker": "USER",
+    "utterance": "I am planning a trip in Cambridge",
+    "state": {}
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "What can I help you with?"
+   },
+   {
+    "speaker": "USER",
+    "utterance": "I need to reserve a table at shiraz, can you help me?",
+    "state": {
+     "restaurant-name": [
+      "shiraz"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "I sure can. Shiraz is an expensive mediterranean place in the centre of town. What day would you like your reservation?"
+   },
+   {
+    "speaker": "USER",
+    "utterance": "I need the reservation for Saturday.",
+    "state": {
+     "restaurant-bookday": [
+      "saturday"
+     ],
+     "restaurant-name": [
+      "shiraz"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "Ok, i am getting the info up now, how many people will this be for and what time?"
+   },
+   {
+    "speaker": "USER",
+    "utterance": "There will be 5 of us and 19:45 would be great.",
+    "state": {
+     "restaurant-bookday": [
+      "saturday"
+     ],
+     "restaurant-bookpeople": [
+      "5"
+     ],
+     "restaurant-booktime": [
+      "19:45"
+     ],
+     "restaurant-name": [
+      "shiraz"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "I have made your reservation. Your reference number is T9VU6COP ."
+   },
+   {
+    "speaker": "USER",
+    "utterance": "I also need to book a train.",
+    "state": {
+     "restaurant-bookday": [
+      "saturday"
+     ],
+     "restaurant-bookpeople": [
+      "5"
+     ],
+     "restaurant-booktime": [
+      "19:45"
+     ],
+     "restaurant-name": [
+      "shiraz"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "Great! Where are you going, and when would you like to arrive?"
+   },
+   {
+    "speaker": "USER",
+    "utterance": "We are departing from Birmingham New Street and going to Cambridge.",
+    "state": {
+     "restaurant-bookday": [
+      "saturday"
+     ],
+     "restaurant-bookpeople": [
+      "5"
+     ],
+     "restaurant-booktime": [
+      "19:45"
+     ],
+     "restaurant-name": [
+      "shiraz"
+     ],
+     "train-departure": [
+      "birmingham new street"
+     ],
+     "train-destination": [
+      "cambridge"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "Great, what day and time would you like to leave?"
+   },
+   {
+    "speaker": "USER",
+    "utterance": "I want to travel on saturday and arrive by 13:15 please",
+    "state": {
+     "restaurant-bookday": [
+      "saturday"
+     ],
+     "restaurant-bookpeople": [
+      "5"
+     ],
+     "restaurant-booktime": [
+      "19:45"
+     ],
+     "restaurant-name": [
+      "shiraz"
+     ],
+     "train-arriveby": [
+      "13:15"
+     ],
+     "train-day": [
+      "saturday"
+     ],
+     "train-departure": [
+      "birmingham new street"
+     ],
+     "train-destination": [
+      "cambridge"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "Okay, I see 7 trains here matching your needs. Would you like me to reserve tickets?"
+   },
+   {
+    "speaker": "USER",
+    "utterance": "Yes choose the arrival time closest to 13:15 and book that train for 5 people. Then give me the reference number",
+    "state": {
+     "restaurant-bookday": [
+      "saturday"
+     ],
+     "restaurant-bookpeople": [
+      "5"
+     ],
+     "restaurant-booktime": [
+      "19:45"
+     ],
+     "restaurant-name": [
+      "shiraz"
+     ],
+     "train-arriveby": [
+      "13:15"
+     ],
+     "train-bookpeople": [
+      "5"
+     ],
+     "train-day": [
+      "saturday"
+     ],
+     "train-departure": [
+      "birmingham new street"
+     ],
+     "train-destination": [
+      "cambridge"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "Okay, you are booked and reference number is QSA8VDXW"
+   },
+   {
+    "speaker": "USER",
+    "utterance": "Thank you so much.",
+    "state": {
+     "restaurant-bookday": [
+      "saturday"
+     ],
+     "restaurant-bookpeople": [
+      "5"
+     ],
+     "restaurant-booktime": [
+      "19:45"
+     ],
+     "restaurant-name": [
+      "shiraz"
+     ],
+     "train-arriveby": [
+      "13:15"
+     ],
+     "train-bookpeople": [
+      "5"
+     ],
+     "train-day": [
+      "saturday"
+     ],
+     "train-departure": [
+      "birmingham new street"
+     ],
+     "train-destination": [
+      "cambridge"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "Is there anything else I can help you with?"
+   },
+   {
+    "speaker": "USER",
+    "utterance": "No, that will be all. Thanks.",
+    "state": {
+     "restaurant-bookday": [
+      "saturday"
+     ],
+     "restaurant-bookpeople": [
+      "5"
+     ],
+     "restaurant-booktime": [
+      "19:45"
+     ],
+     "restaurant-name": [
+      "shiraz"
+     ],
+     "train-arriveby": [
+      "13:15"
+     ],
+     "train-bookpeople": [
+      "5"
+     ],
+     "train-day": [
+      "saturday"
+     ],
+     "train-departure": [
+      "birmingham new street"
+     ],
+     "train-destination": [
+      "cambridge"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "Your welcome enjoy your trip"
+   }
+  ]
+ },
+ {
+  "dialogue_id": "SNG0528.json",
+  "services": [
+   "restaurant"
+  ],
+  "turns": [
+   {
+    "speaker": "USER",
+    "utterance": "Hi, I'm looking for a restaurant with modern european food. It should be in the moderate price range.",
+    "state": {
+     "restaurant-food": [
+      "modern european"
+     ],
+     "restaurant-pricerange": [
+      "moderate"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "What area are you wanting to be in?"
+   },
+   {
+    "speaker": "USER",
+    "utterance": "Doesn't really matter. Is there one in the centre?",
+    "state": {
+     "restaurant-area": [
+      "centre"
+     ],
+     "restaurant-food": [
+      "modern european"
+     ],
+     "restaurant-pricerange": [
+      "moderate"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "Yes, there are 2: De Luca Cucina and Bar & Riverside Brasserie. Would you like further information?"
+   },
+   {
+    "speaker": "USER",
+    "utterance": "Can I book De Luca Cucina and Bar for 6 people at 19:15 on saturday please?",
+    "state": {
+     "restaurant-area": [
+      "centre"
+     ],
+     "restaurant-bookday": [
+      "saturday"
+     ],
+     "restaurant-bookpeople": [
+      "6"
+     ],
+     "restaurant-booktime": [
+      "19:15"
+     ],
+     "restaurant-food": [
+      "modern european"
+     ],
+     "restaurant-name": [
+      "de luca cucina and bar"
+     ],
+     "restaurant-pricerange": [
+      "moderate"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "Your tabled has been reserved for 6 people on Saturday at 19:15. The reference number is 9EB2IM2S ."
+   },
+   {
+    "speaker": "USER",
+    "utterance": "Thank you so much. That is all I need for now. Have a great day.",
+    "state": {
+     "restaurant-area": [
+      "centre"
+     ],
+     "restaurant-bookday": [
+      "saturday"
+     ],
+     "restaurant-bookpeople": [
+      "6"
+     ],
+     "restaurant-booktime": [
+      "19:15"
+     ],
+     "restaurant-food": [
+      "modern european"
+     ],
+     "restaurant-name": [
+      "de luca cucina and bar"
+     ],
+     "restaurant-pricerange": [
+      "moderate"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "Thank you. Goodbye."
+   }
+  ]
+ },
+ {
+  "dialogue_id": "SNG01367.json",
+  "services": [
+   "taxi"
+  ],
+  "turns": [
+   {
+    "speaker": "USER",
+    "utterance": "I need a taxi. I'll be departing from la raza.",
+    "state": {
+     "taxi-departure": [
+      "la raza"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "I can help you with that. When do you need to leave?"
+   },
+   {
+    "speaker": "USER",
+    "utterance": "I'd like to leave after 11:45 please.",
+    "state": {
+     "taxi-departure": [
+      "la raza"
+     ],
+     "taxi-leaveat": [
+      "11:45"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "Where will you be going?"
+   },
+   {
+    "speaker": "USER",
+    "utterance": "I'll be going to restaurant one seven.",
+    "state": {
+     "taxi-departure": [
+      "la raza"
+     ],
+     "taxi-destination": [
+      "restaurant one seven"
+     ],
+     "taxi-leaveat": [
+      "11:45"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "I've booked for you a black Volkswagen, the contact number is 07552762364. Is there anything else I can help you with?"
+   },
+   {
+    "speaker": "USER",
+    "utterance": "No, thats it. Thank you!",
+    "state": {
+     "taxi-departure": [
+      "la raza"
+     ],
+     "taxi-destination": [
+      "restaurant one seven"
+     ],
+     "taxi-leaveat": [
+      "11:45"
+     ]
+    }
+   },
+   {
+    "speaker": "SYSTEM",
+    "utterance": "Thank you for contacting us and have a nice day."
+   }
+  ]
+ }
+]

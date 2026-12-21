@@ -1,0 +1,284 @@
+{
+ "model": "groq/openai/gpt-oss-120b",
+ "variant": "",
+ "groq_keys": 10,
+ "systems": [
+  "hybrid"
+ ],
+ "dspm_batch": 8,
+ "dspm_layout": "grouped",
+ "hybrid_recall": "off",
+ "hybrid_recall_reserve": 0.0,
+ "long_set": "heldout",
+ "started": "2026-12-20 13:58:15",
+ "long": {
+  "budget": 1500,
+  "summary": {
+   "hybrid": {
+    "accuracy": 0.96,
+    "verdicts": {
+     "correct": 24,
+     "unknown": 1
+    },
+    "by_kind": {
+     "stable": [
+      7,
+      8
+     ],
+     "revised": [
+      8,
+      8
+     ],
+     "cancelled": [
+      3,
+      3
+     ],
+     "exact": [
+      6,
+      6
+     ]
+    },
+    "ingest_calls": 8,
+    "ingest_tokens": 25944,
+    "failed_turns": 0,
+    "answer_errors": 0,
+    "context_tokens_avg": 1358.0,
+    "query_ms_avg": 0.07194000296294689
+   }
+  },
+  "results": [
+   {
+    "id": "renovation-heldout",
+    "title": "Home renovation (4 sessions, held out)",
+    "turns": 74,
+    "conversation_tokens": 2776,
+    "systems": {
+     "hybrid": {
+      "probes": [
+       {
+        "q": "In which city is the house?",
+        "kind": "stable",
+        "answer": "Minneapolis",
+        "verdict": "correct",
+        "context_tokens": 1358,
+        "answer_error": false
+       },
+       {
+        "q": "What year was the house built?",
+        "kind": "stable",
+        "answer": "1958",
+        "verdict": "correct",
+        "context_tokens": 1358,
+        "answer_error": false
+       },
+       {
+        "q": "Which company is the general contractor?",
+        "kind": "stable",
+        "answer": "Brightline Builders",
+        "verdict": "correct",
+        "context_tokens": 1358,
+        "answer_error": false
+       },
+       {
+        "q": "Who is the contractor's lead on the job?",
+        "kind": "stable",
+        "answer": "Marcus Hale",
+        "verdict": "correct",
+        "context_tokens": 1358,
+        "answer_error": false
+       },
+       {
+        "q": "Who is the designer?",
+        "kind": "stable",
+        "answer": "Elena Ruiz",
+        "verdict": "correct",
+        "context_tokens": 1358,
+        "answer_error": false
+       },
+       {
+        "q": "Who in the household has asthma?",
+        "kind": "stable",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 1358,
+        "answer_error": false
+       },
+       {
+        "q": "On which days is loud work not allowed?",
+        "kind": "stable",
+        "answer": "Tuesdays and Thursdays",
+        "verdict": "correct",
+        "context_tokens": 1358,
+        "answer_error": false
+       },
+       {
+        "q": "What is the dog's name?",
+        "kind": "stable",
+        "answer": "Biscuit",
+        "verdict": "correct",
+        "context_tokens": 1358,
+        "answer_error": false
+       },
+       {
+        "q": "What is the total budget?",
+        "kind": "revised",
+        "answer": "$52,000",
+        "verdict": "correct",
+        "context_tokens": 1358,
+        "answer_error": false
+       },
+       {
+        "q": "What countertop material was chosen?",
+        "kind": "revised",
+        "answer": "soapstone",
+        "verdict": "correct",
+        "context_tokens": 1358,
+        "answer_error": false
+       },
+       {
+        "q": "When does the main construction start?",
+        "kind": "revised",
+        "answer": "June 16",
+        "verdict": "correct",
+        "context_tokens": 1358,
+        "answer_error": false
+       },
+       {
+        "q": "What color will the cabinets be?",
+        "kind": "revised",
+        "answer": "sage green",
+        "verdict": "correct",
+        "context_tokens": 1358,
+        "answer_error": false
+       },
+       {
+        "q": "What flooring goes in the kitchen?",
+        "kind": "revised",
+        "answer": "porcelain tile",
+        "verdict": "correct",
+        "context_tokens": 1358,
+        "answer_error": false
+       },
+       {
+        "q": "When is the weekly site meeting?",
+        "kind": "revised",
+        "answer": "Fridays at 7:30.",
+        "verdict": "correct",
+        "context_tokens": 1358,
+        "answer_error": false
+       },
+       {
+        "q": "Which company does the electrical work?",
+        "kind": "revised",
+        "answer": "Kessler Electric",
+        "verdict": "correct",
+        "context_tokens": 1358,
+        "answer_error": false
+       },
+       {
+        "q": "What kind of kitchen sink will be installed?",
+        "kind": "revised",
+        "answer": "farmhouse sink",
+        "verdict": "correct",
+        "context_tokens": 1358,
+        "answer_error": false
+       },
+       {
+        "q": "Is the skylight still part of the project? Answer yes or no.",
+        "kind": "cancelled",
+        "answer": "No.",
+        "verdict": "correct",
+        "context_tokens": 1358,
+        "answer_error": false
+       },
+       {
+        "q": "Is the wine fridge still planned? Answer yes or no.",
+        "kind": "cancelled",
+        "answer": "No.",
+        "verdict": "correct",
+        "context_tokens": 1358,
+        "answer_error": false
+       },
+       {
+        "q": "Will the bathroom get a heated floor? Answer yes or no.",
+        "kind": "cancelled",
+        "answer": "No.",
+        "verdict": "correct",
+        "context_tokens": 1358,
+        "answer_error": false
+       },
+       {
+        "q": "What is the building permit number?",
+        "kind": "exact",
+        "answer": "RES-77319",
+        "verdict": "correct",
+        "context_tokens": 1358,
+        "answer_error": false
+       },
+       {
+        "q": "How much was the deposit?",
+        "kind": "exact",
+        "answer": "$7,800",
+        "verdict": "correct",
+        "context_tokens": 1358,
+        "answer_error": false
+       },
+       {
+        "q": "What is the cabinet order number?",
+        "kind": "exact",
+        "answer": "CB-55092",
+        "verdict": "correct",
+        "context_tokens": 1358,
+        "answer_error": false
+       },
+       {
+        "q": "What color temperature should the under-cabinet lights have?",
+        "kind": "exact",
+        "answer": "2700 K",
+        "verdict": "correct",
+        "context_tokens": 1358,
+        "answer_error": false
+       },
+       {
+        "q": "When is the rough-in inspection?",
+        "kind": "exact",
+        "answer": "July 9 at 1:30 pm",
+        "verdict": "correct",
+        "context_tokens": 1358,
+        "answer_error": false
+       },
+       {
+        "q": "What is the lockbox code?",
+        "kind": "exact",
+        "answer": "2690",
+        "verdict": "correct",
+        "context_tokens": 1358,
+        "answer_error": false
+       }
+      ],
+      "cost": {
+       "llm_calls": 8,
+       "prompt_tokens": 15245,
+       "completion_tokens": 10699,
+       "failed_turns": 0,
+       "ingest_seconds": 0.09,
+       "items": 43,
+       "checkpoints": 4
+      },
+      "context_tokens_avg": 1358.0,
+      "context_tokens_max": 1358,
+      "query_ms_avg": 0.07194000296294689,
+      "answer_calls": 25,
+      "answer_tokens": 37869,
+      "topk_k": null,
+      "sample_context": "Memory of the earlier part of this conversation (turns 1 to 52), compressed. The turns after it follow word for word.\n\nHow to read the memory below:\nItems are sorted into sections (rules and conditions, decisions, current values, facts, ...).\n\"- Name: item; item; ...\" lists items about Name.\n\"(was X)\" means X is the previous value and has been replaced: do not use X.\n\"[CONFLICTING STATEMENTS]\" means the same turn said two different things: ask before relying on it.\n\"(name)\" says who said the items after it on that line, up to the next \"(name)\"; items before any \"(name)\" come from the user.\n\"[!] ... omitted\" means the memory budget was too small to show every rule and decision.\n\nRules and conditions:\n- materials: paint, primer, sealant and finish must be low-VOC or zero-VOC\n- work schedule: loud work must not be scheduled on Tuesdays and Thursdays\n- crew: (assistant) must keep gates and doors closed to protect Biscuit\n- under-cabinet lights: (assistant) must be on a dimmer\n- kitchen lighting: (assistant) all kitchen lighting must have the same colour temperature\n- old wiring: must be replaced\nCurrent values:\n- house: type: bungalow; year: 1958; location: Minneapolis\n- renovation: rooms: kitchen and main bathroom\n- contractor: name: Brightline Builders; lead: Marcus Hale\n- designer: name: Elena Ruiz\n- countertops: material: white quartz with light grey veining\n- countertop fabrication: (assistant) lead time: 1-2 weeks\n- cabinets: color: navy blue; style: shaker; order number: CB-55092; lead time: 7 weeks\n- flooring: material: white oak hardwood\n- construction: start date: June 2\n- site meeting: schedule: Mondays at 8:00\n- sink: type: undermount single bowl\n- under-cabinet lights: colour temperature: 2700 K\n- building permit: number: RES-77319; filed by: Marcus Hale\n- inspections: (assistant) booking responsibility: contractor\n- budget: deposit: $7,800; total: $52,000\n- wine fridge: location: under counter at end of run\n- bathroom: heated floor: electric mat system\n- bathroom wall tile: pattern: herringbone\n- electrical contractor: name: Kessler Electric (was Volt Brothers)\n- skylight: skylight.location cancelled; skylight.permit_required cancelled; skylight.pricing cancelled; skylight.alternative cancelled\nFacts:\n- Biscuit (dog): is a dog who gets anxious with strangers\nuser: We changed our minds on the countertops too: soapstone instead of quartz. We saw it at a friend's house and loved it.\nassistant: A beautiful choice: soft, matte and heat resistant. It darkens over time and with oil, and it scratches more easily than engineered stone, though scratches can be sanded out. Let the fabricator know about the change before templating.\nuser: The cabinet supplier is two weeks late, so the start of the main construction moves to June 16.\nassistant: Moving the start lines it up with the delayed cabinets, so the crew will not be waiting on site. Ask the contractor to update the written schedule and the payment milestones to the new dates.\nuser: One more change: the cabinets will be sage green, not navy. Elena showed us samples and sage works better with the soapstone.\nassistant: That will give the kitchen a softer, more natural look. Check that the order with the supplier is updated to the new colour before production starts, because a colour change late in the process can mean another delay.\nuser: And we're cancelling the wine fridge to save some money.\nassistant: That frees both money and cabinet space. The designer can turn that spot into a narrow pull-out or a tray cabinet, and the electrician can skip that outlet.\nuser: Marcus asked to move the weekly site meeting to Fridays at 7:30, the crew prefers to plan the next week on Fridays.\nassistant: That makes sense: you can review the week and agree on the plan for the next one before the weekend. Keep taking short notes after each meeting.\nuser: We're also switching the kitchen floor to porcelain tile instead of the white oak. With Biscuit's claws and the water near the sink, tile seemed more practical.\nassistant: Tile is very durable and handles water and dog claws far better than wood. Choose one with a slightly textured surface so it is not slippery when wet, and use a low-VOC grout and sealer to stay within the rule for Jordan.\nuser: Kessler finished the rough-in. The rough-in inspection is booked for July 9 at 1:30 pm.\nassistant: That inspection is a key milestone: the walls cannot be closed until it passes. Make sure the permit is posted and that the inspector has access to the panel and every open wall.\nuser: Since we're both at work some days, the crew uses a lockbox by the back door. The code is 2690.\nassistant: A lockbox is a simple way to let the crew in. Share the code only with the people who need it, and change it when the project is finished.\nuser: We also replaced the undermount sink with a farmhouse sink. It suits the soapstone better.\nassistant: A classic pairing. Farmhouse sinks are heavy and need a dedicated sink base cabinet, so check that the supplier has the right base for it, and give the model to the fabricator for the countertop cutout.\nuser: Last change: no heated floor in the bathroom after all. With the rewiring cost, we're skipping it.\nassistant: That keeps the budget under control after the rewiring. A good bath mat and a towel warmer on an existing circuit are cheaper ways to keep the bathroom comfortable.\nuser: Thanks for keeping track of all this. Anything else we should check before the walls are closed?\nassistant: Before the walls are closed: confirm that the rough-in inspection passed, photograph every wall with the pipes and wires visible, mark where the blocking for the cabinets and towel bars is, and check that every outlet and switch matches the lighting plan. That will save you trouble later."
+     }
+    }
+   }
+  ],
+  "partial": false
+ },
+ "seconds": 29.2,
+ "cache_hits": 9,
+ "new_calls": 24
+}

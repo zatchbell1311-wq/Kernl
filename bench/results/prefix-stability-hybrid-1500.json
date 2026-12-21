@@ -1,0 +1,30 @@
+[
+ {
+  "id": "ledgerly-dev-project",
+  "turns": 86,
+  "window": 1500,
+  "full_total": 100860,
+  "full_new": 4468,
+  "hybrid_total": 47753,
+  "hybrid_new": 12182,
+  "checkpoints": 8,
+  "extraction_calls": 13,
+  "extraction_tokens": 54778,
+  "final_history_tokens": 1325,
+  "full_history_tokens": 4744
+ },
+ {
+  "id": "lisbon-family-trip",
+  "turns": 70,
+  "window": 1500,
+  "full_total": 56475,
+  "full_new": 3148,
+  "hybrid_total": 33817,
+  "hybrid_new": 6651,
+  "checkpoints": 4,
+  "extraction_calls": 9,
+  "extraction_tokens": 26758,
+  "final_history_tokens": 1405,
+  "full_history_tokens": 3415
+ }
+]

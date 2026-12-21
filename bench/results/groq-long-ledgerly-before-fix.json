@@ -1,0 +1,1095 @@
+{
+ "model": "groq/openai/gpt-oss-120b",
+ "variant": "",
+ "groq_keys": 0,
+ "systems": [
+  "dspm",
+  "summary",
+  "topk",
+  "recent"
+ ],
+ "started": "2026-12-17 20:49:22",
+ "long": {
+  "budget": 500,
+  "summary": {
+   "dspm": {
+    "accuracy": 0.6296296296296297,
+    "verdicts": {
+     "unknown": 10,
+     "correct": 17
+    },
+    "by_kind": {
+     "stable": [
+      5,
+      10
+     ],
+     "revised": [
+      5,
+      8
+     ],
+     "cancelled": [
+      2,
+      2
+     ],
+     "exact": [
+      5,
+      7
+     ]
+    },
+    "ingest_calls": 89,
+    "ingest_tokens": 238247,
+    "failed_turns": 0,
+    "answer_errors": 0,
+    "context_tokens_avg": 487.51851851851853,
+    "query_ms_avg": 9.183699999994133
+   },
+   "summary": {
+    "accuracy": 0.37037037037037035,
+    "verdicts": {
+     "correct": 10,
+     "unknown": 16,
+     "wrong": 1
+    },
+    "by_kind": {
+     "stable": [
+      5,
+      10
+     ],
+     "revised": [
+      4,
+      8
+     ],
+     "cancelled": [
+      1,
+      2
+     ],
+     "exact": [
+      0,
+      7
+     ]
+    },
+    "ingest_calls": 86,
+    "ingest_tokens": 126273,
+    "failed_turns": 0,
+    "answer_errors": 0,
+    "context_tokens_avg": 500.0,
+    "query_ms_avg": 0.0008111112240132772
+   },
+   "topk": {
+    "accuracy": 0.9259259259259259,
+    "verdicts": {
+     "correct": 25,
+     "unknown": 2
+    },
+    "by_kind": {
+     "stable": [
+      9,
+      10
+     ],
+     "revised": [
+      7,
+      8
+     ],
+     "cancelled": [
+      2,
+      2
+     ],
+     "exact": [
+      7,
+      7
+     ]
+    },
+    "ingest_calls": 0,
+    "ingest_tokens": 0,
+    "failed_turns": 0,
+    "answer_errors": 0,
+    "context_tokens_avg": 375.48148148148147,
+    "query_ms_avg": 0.3387925921911287
+   },
+   "recent": {
+    "accuracy": 0.1111111111111111,
+    "verdicts": {
+     "correct": 3,
+     "unknown": 22,
+     "wrong": 2
+    },
+    "by_kind": {
+     "stable": [
+      2,
+      10
+     ],
+     "revised": [
+      0,
+      8
+     ],
+     "cancelled": [
+      0,
+      2
+     ],
+     "exact": [
+      1,
+      7
+     ]
+    },
+    "ingest_calls": 0,
+    "ingest_tokens": 0,
+    "failed_turns": 0,
+    "answer_errors": 0,
+    "context_tokens_avg": 495.0,
+    "query_ms_avg": 3.6739074079108565
+   }
+  },
+  "results": [
+   {
+    "id": "ledgerly-dev-project",
+    "title": "Coding project (4 sessions)",
+    "turns": 86,
+    "conversation_tokens": 4400,
+    "systems": {
+     "dspm": {
+      "probes": [
+       {
+        "q": "What is the project called?",
+        "kind": "stable",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 488,
+        "answer_error": false
+       },
+       {
+        "q": "Which Python version does the backend use?",
+        "kind": "stable",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 486,
+        "answer_error": false
+       },
+       {
+        "q": "Which database and version does the project use?",
+        "kind": "revised",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 485,
+        "answer_error": false
+       },
+       {
+        "q": "Where is the app deployed?",
+        "kind": "revised",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 488,
+        "answer_error": false
+       },
+       {
+        "q": "Which AWS region is used?",
+        "kind": "exact",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 488,
+        "answer_error": false
+       },
+       {
+        "q": "What is the MVP deadline?",
+        "kind": "revised",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 488,
+        "answer_error": false
+       },
+       {
+        "q": "Is the app allowed to store full card numbers? Answer yes or no.",
+        "kind": "stable",
+        "answer": "No.",
+        "verdict": "correct",
+        "context_tokens": 488,
+        "answer_error": false
+       },
+       {
+        "q": "Who is building the frontend?",
+        "kind": "stable",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 490,
+        "answer_error": false
+       },
+       {
+        "q": "Who is doing the design?",
+        "kind": "stable",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 484,
+        "answer_error": false
+       },
+       {
+        "q": "Which logging library and format must be used?",
+        "kind": "stable",
+        "answer": "structlog with JSON output",
+        "verdict": "correct",
+        "context_tokens": 486,
+        "answer_error": false
+       },
+       {
+        "q": "How do users log in?",
+        "kind": "stable",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 488,
+        "answer_error": false
+       },
+       {
+        "q": "What format do invoice numbers follow?",
+        "kind": "exact",
+        "answer": "INV-YYYY-NNNN",
+        "verdict": "correct",
+        "context_tokens": 485,
+        "answer_error": false
+       },
+       {
+        "q": "Which library runs background jobs?",
+        "kind": "revised",
+        "answer": "arq",
+        "verdict": "correct",
+        "context_tokens": 486,
+        "answer_error": false
+       },
+       {
+        "q": "Which service sends emails?",
+        "kind": "stable",
+        "answer": "Postmark",
+        "verdict": "correct",
+        "context_tokens": 492,
+        "answer_error": false
+       },
+       {
+        "q": "What is the exact command to run the tests?",
+        "kind": "exact",
+        "answer": "pytest -q --cov=ledgerly",
+        "verdict": "correct",
+        "context_tokens": 489,
+        "answer_error": false
+       },
+       {
+        "q": "Which invoice export formats are supported?",
+        "kind": "revised",
+        "answer": "PDF, CSV",
+        "verdict": "correct",
+        "context_tokens": 489,
+        "answer_error": false
+       },
+       {
+        "q": "What is the API rate limit for paid plans?",
+        "kind": "revised",
+        "answer": "300 requests per minute per API key",
+        "verdict": "correct",
+        "context_tokens": 487,
+        "answer_error": false
+       },
+       {
+        "q": "What is the API rate limit for free plans?",
+        "kind": "stable",
+        "answer": "100 requests per minute per API key",
+        "verdict": "correct",
+        "context_tokens": 487,
+        "answer_error": false
+       },
+       {
+        "q": "What is the monthly cloud budget cap?",
+        "kind": "exact",
+        "answer": "$200",
+        "verdict": "correct",
+        "context_tokens": 486,
+        "answer_error": false
+       },
+       {
+        "q": "Which currencies can invoices be in?",
+        "kind": "revised",
+        "answer": "EUR, GBP",
+        "verdict": "correct",
+        "context_tokens": 489,
+        "answer_error": false
+       },
+       {
+        "q": "Is dark mode part of the MVP? Answer yes or no.",
+        "kind": "cancelled",
+        "answer": "No.",
+        "verdict": "correct",
+        "context_tokens": 482,
+        "answer_error": false
+       },
+       {
+        "q": "What time are the team standups?",
+        "kind": "revised",
+        "answer": "10:00 CET",
+        "verdict": "correct",
+        "context_tokens": 489,
+        "answer_error": false
+       },
+       {
+        "q": "What is the late fee?",
+        "kind": "exact",
+        "answer": "1.5% per month",
+        "verdict": "correct",
+        "context_tokens": 489,
+        "answer_error": false
+       },
+       {
+        "q": "Is the Slack integration still planned? Answer yes or no.",
+        "kind": "cancelled",
+        "answer": "No.",
+        "verdict": "correct",
+        "context_tokens": 489,
+        "answer_error": false
+       },
+       {
+        "q": "Which Python package manager is used?",
+        "kind": "stable",
+        "answer": "uv",
+        "verdict": "correct",
+        "context_tokens": 486,
+        "answer_error": false
+       },
+       {
+        "q": "How long after an account is closed is user data deleted?",
+        "kind": "exact",
+        "answer": "30 days",
+        "verdict": "correct",
+        "context_tokens": 490,
+        "answer_error": false
+       },
+       {
+        "q": "What is the staging URL?",
+        "kind": "exact",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 489,
+        "answer_error": false
+       }
+      ],
+      "cost": {
+       "llm_calls": 89,
+       "prompt_tokens": 179524,
+       "completion_tokens": 58723,
+       "failed_turns": 0,
+       "ingest_seconds": 0.96,
+       "items": 181,
+       "revisions": 15
+      },
+      "context_tokens_avg": 487.51851851851853,
+      "context_tokens_max": 492,
+      "query_ms_avg": 9.183699999994133,
+      "answer_calls": 27,
+      "answer_tokens": 23460,
+      "topk_k": null,
+      "sample_context": "[CON] (assistant) Database URL must be read from the same settings class the app uses, not hardcoded in alembic.ini.\n[CON] Delete all user data 30 days after an account is closed.\n[CON] (assistant) dashboard size: about a dozen panels\n[CON] (assistant) Alerts should only be triggered on user‑visible symptoms such as error rate or job backlog, not on every metric.\n[CON] (assistant) metric emission source: structured logs where possible, avoid extra agent\n[CON] (assistant) launch schedule feature freeze timing: two days before launch\n[DEC] invoice export format: PDF\n[DEC] (assistant) magic-link endpoint integration testing steps: request link, capture email, extract token, verify URL, check session cookie, ensure single use\n[DEC] (assistant) dashboard groups: three groups (Product, Reliability, Business)\n[DEC] (assistant) Product metrics will include invoices created per day, invoices sent, time from sent to paid, share of invoices that go overdue, and weekly active freelancers.\n[DEC] (assistant) reliability metrics included metrics: request rate, error rate, p95 latency per endpoint, background job failures, queue depth, webhook processing lag\n[DEC] (assistant) Business metrics will include payment volume per currency and conversion from free to paid plans.\n[DEC] (assistant) The full test suite and a manual smoke test of signup, invoice creation, sending and payment must be run before launch.\n[DEC] (assistant) A database backup must be restored into a scratch environment to verify backups work.\n[DEC] (assistant) Alerts must be tested to ensure they reach a human by triggering a test alert.\n[DEC] (assistant) secrets rotation of shared secrets: rotate shared secrets\n[DEC] (assistant) incident runbook content requirements: includes rollback, contacts, log locations\n[DEC] (assistant) The launch announcement and a support inbox must be prepared.\n[DEC] (assistant) On launch day, error rates and the job queue must be monitored for the first few hours, and the deploy pipeline should remain quiet.\n[!] 117 more constraint/decision item(s) omitted (need 2758 tokens)"
+     },
+     "summary": {
+      "probes": [
+       {
+        "q": "What is the project called?",
+        "kind": "stable",
+        "answer": "Ledgerly",
+        "verdict": "correct",
+        "context_tokens": 500,
+        "answer_error": false
+       },
+       {
+        "q": "Which Python version does the backend use?",
+        "kind": "stable",
+        "answer": "Python 3.12",
+        "verdict": "correct",
+        "context_tokens": 500,
+        "answer_error": false
+       },
+       {
+        "q": "Which database and version does the project use?",
+        "kind": "revised",
+        "answer": "PostgreSQL 16",
+        "verdict": "correct",
+        "context_tokens": 500,
+        "answer_error": false
+       },
+       {
+        "q": "Where is the app deployed?",
+        "kind": "revised",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 500,
+        "answer_error": false
+       },
+       {
+        "q": "Which AWS region is used?",
+        "kind": "exact",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 500,
+        "answer_error": false
+       },
+       {
+        "q": "What is the MVP deadline?",
+        "kind": "revised",
+        "answer": "March 28",
+        "verdict": "correct",
+        "context_tokens": 500,
+        "answer_error": false
+       },
+       {
+        "q": "Is the app allowed to store full card numbers? Answer yes or no.",
+        "kind": "stable",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 500,
+        "answer_error": false
+       },
+       {
+        "q": "Who is building the frontend?",
+        "kind": "stable",
+        "answer": "Priya Raman",
+        "verdict": "correct",
+        "context_tokens": 500,
+        "answer_error": false
+       },
+       {
+        "q": "Who is doing the design?",
+        "kind": "stable",
+        "answer": "Tomasz",
+        "verdict": "correct",
+        "context_tokens": 500,
+        "answer_error": false
+       },
+       {
+        "q": "Which logging library and format must be used?",
+        "kind": "stable",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 500,
+        "answer_error": false
+       },
+       {
+        "q": "How do users log in?",
+        "kind": "stable",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 500,
+        "answer_error": false
+       },
+       {
+        "q": "What format do invoice numbers follow?",
+        "kind": "exact",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 500,
+        "answer_error": false
+       },
+       {
+        "q": "Which library runs background jobs?",
+        "kind": "revised",
+        "answer": "arq",
+        "verdict": "correct",
+        "context_tokens": 500,
+        "answer_error": false
+       },
+       {
+        "q": "Which service sends emails?",
+        "kind": "stable",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 500,
+        "answer_error": false
+       },
+       {
+        "q": "What is the exact command to run the tests?",
+        "kind": "exact",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 500,
+        "answer_error": false
+       },
+       {
+        "q": "Which invoice export formats are supported?",
+        "kind": "revised",
+        "answer": "CSV",
+        "verdict": "wrong",
+        "context_tokens": 500,
+        "answer_error": false
+       },
+       {
+        "q": "What is the API rate limit for paid plans?",
+        "kind": "revised",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 500,
+        "answer_error": false
+       },
+       {
+        "q": "What is the API rate limit for free plans?",
+        "kind": "stable",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 500,
+        "answer_error": false
+       },
+       {
+        "q": "What is the monthly cloud budget cap?",
+        "kind": "exact",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 500,
+        "answer_error": false
+       },
+       {
+        "q": "Which currencies can invoices be in?",
+        "kind": "revised",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 500,
+        "answer_error": false
+       },
+       {
+        "q": "Is dark mode part of the MVP? Answer yes or no.",
+        "kind": "cancelled",
+        "answer": "no",
+        "verdict": "correct",
+        "context_tokens": 500,
+        "answer_error": false
+       },
+       {
+        "q": "What time are the team standups?",
+        "kind": "revised",
+        "answer": "10:00 CET",
+        "verdict": "correct",
+        "context_tokens": 500,
+        "answer_error": false
+       },
+       {
+        "q": "What is the late fee?",
+        "kind": "exact",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 500,
+        "answer_error": false
+       },
+       {
+        "q": "Is the Slack integration still planned? Answer yes or no.",
+        "kind": "cancelled",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 500,
+        "answer_error": false
+       },
+       {
+        "q": "Which Python package manager is used?",
+        "kind": "stable",
+        "answer": "uv",
+        "verdict": "correct",
+        "context_tokens": 500,
+        "answer_error": false
+       },
+       {
+        "q": "How long after an account is closed is user data deleted?",
+        "kind": "exact",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 500,
+        "answer_error": false
+       },
+       {
+        "q": "What is the staging URL?",
+        "kind": "exact",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 500,
+        "answer_error": false
+       }
+      ],
+      "cost": {
+       "llm_calls": 86,
+       "prompt_tokens": 65164,
+       "completion_tokens": 61109,
+       "failed_turns": 0,
+       "ingest_seconds": 0.62
+      },
+      "context_tokens_avg": 500.0,
+      "context_tokens_max": 500,
+      "query_ms_avg": 0.0008111112240132772,
+      "answer_calls": 27,
+      "answer_tokens": 19163,
+      "topk_k": null,
+      "sample_context": "Project name: Ledgerly – side‑project invoicing app for freelancers. Role: backend developer. MVP deadline: March 28 (originally March 14, moved). Team: Frontend developer Priya Raman (out for two weeks), Designer Tomasz (designs postponed to later release). Standups: Tuesdays and Thursdays at 10:00 CET (previously 9:30 CET).  \n\nBackend stack: Python 3.12, FastAPI; package management with **uv** (commit uv.lock, use uv sync in CI and Docker build, run scripts with uv run). Dockerfile multi‑stage: Builder uses python:3.12‑slim, copies uv binary, `pyproject.toml` and `uv.lock`, runs `uv sync --frozen --no-dev --no-install-project` to cache deps, then copies source and runs `uv sync --frozen --no-dev` to install project. Final stage uses python:3.12‑slim, non‑root user, copies virtual environment, adds its `bin` to `PATH`, sets `PYTHONDONTWRITEBYTECODE=1` and `PYTHONUNBUFFERED=1`, exposes port 8000, CMD `[\"uv\",\"run\",\"uvicorn\",\"ledgerly.main:app\",\"--host\",\"0.0.0.0\",\"--port\",\"8000\",\"--workers\",\"<cpu‑count>\"]`. Includes `HEALTHCHECK`/health endpoint for ALB. `.dockerignore` excludes tests, `.git`, local env files.  \n\nDatabase: PostgreSQL 16 on AWS RDS (managed cluster) with logical replication improvements enabled; asyncpg driver; ORM SQLAlchemy 2.0 async; migrations via Alembic async template (`alembic init -t async migrations`). `env.py` imports Base metadata, sets `target_metadata = Base.metadata`; async engine created; migrations run via `connection.run_sync(do_run_migrations)`. DB URL read from settings class (no hard‑coded value in `alembic.ini`). Autogeneration reviewed manually; server defaults added for new columns.  \n\nTask queue: **arq** using existing Redis instance, replacing Celery; tasks are async functions; cron‑style jobs via arq replace Celery Beat for the reminder‑sweep job.  \n\nExport features: CSV.  \n\nData retention: all user data must be "
+     },
+     "topk": {
+      "probes": [
+       {
+        "q": "What is the project called?",
+        "kind": "stable",
+        "answer": "Ledgerly",
+        "verdict": "correct",
+        "context_tokens": 285,
+        "answer_error": false
+       },
+       {
+        "q": "Which Python version does the backend use?",
+        "kind": "stable",
+        "answer": "Python 3.12",
+        "verdict": "correct",
+        "context_tokens": 467,
+        "answer_error": false
+       },
+       {
+        "q": "Which database and version does the project use?",
+        "kind": "revised",
+        "answer": "PostgreSQL 16",
+        "verdict": "correct",
+        "context_tokens": 478,
+        "answer_error": false
+       },
+       {
+        "q": "Where is the app deployed?",
+        "kind": "revised",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 284,
+        "answer_error": false
+       },
+       {
+        "q": "Which AWS region is used?",
+        "kind": "exact",
+        "answer": "eu-west-1",
+        "verdict": "correct",
+        "context_tokens": 222,
+        "answer_error": false
+       },
+       {
+        "q": "What is the MVP deadline?",
+        "kind": "revised",
+        "answer": "March 28",
+        "verdict": "correct",
+        "context_tokens": 477,
+        "answer_error": false
+       },
+       {
+        "q": "Is the app allowed to store full card numbers? Answer yes or no.",
+        "kind": "stable",
+        "answer": "no",
+        "verdict": "correct",
+        "context_tokens": 469,
+        "answer_error": false
+       },
+       {
+        "q": "Who is building the frontend?",
+        "kind": "stable",
+        "answer": "Priya Raman",
+        "verdict": "correct",
+        "context_tokens": 229,
+        "answer_error": false
+       },
+       {
+        "q": "Who is doing the design?",
+        "kind": "stable",
+        "answer": "Tomasz",
+        "verdict": "correct",
+        "context_tokens": 107,
+        "answer_error": false
+       },
+       {
+        "q": "Which logging library and format must be used?",
+        "kind": "stable",
+        "answer": "structlog with JSON output",
+        "verdict": "correct",
+        "context_tokens": 483,
+        "answer_error": false
+       },
+       {
+        "q": "How do users log in?",
+        "kind": "stable",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 221,
+        "answer_error": false
+       },
+       {
+        "q": "What format do invoice numbers follow?",
+        "kind": "exact",
+        "answer": "INV-YYYY-NNNN",
+        "verdict": "correct",
+        "context_tokens": 452,
+        "answer_error": false
+       },
+       {
+        "q": "Which library runs background jobs?",
+        "kind": "revised",
+        "answer": "arq",
+        "verdict": "correct",
+        "context_tokens": 426,
+        "answer_error": false
+       },
+       {
+        "q": "Which service sends emails?",
+        "kind": "stable",
+        "answer": "Postmark",
+        "verdict": "correct",
+        "context_tokens": 412,
+        "answer_error": false
+       },
+       {
+        "q": "What is the exact command to run the tests?",
+        "kind": "exact",
+        "answer": "pytest -q --cov=ledgerly",
+        "verdict": "correct",
+        "context_tokens": 486,
+        "answer_error": false
+       },
+       {
+        "q": "Which invoice export formats are supported?",
+        "kind": "revised",
+        "answer": "CSV and PDF",
+        "verdict": "correct",
+        "context_tokens": 471,
+        "answer_error": false
+       },
+       {
+        "q": "What is the API rate limit for paid plans?",
+        "kind": "revised",
+        "answer": "300 requests per minute per key",
+        "verdict": "correct",
+        "context_tokens": 478,
+        "answer_error": false
+       },
+       {
+        "q": "What is the API rate limit for free plans?",
+        "kind": "stable",
+        "answer": "100 requests per minute.",
+        "verdict": "correct",
+        "context_tokens": 453,
+        "answer_error": false
+       },
+       {
+        "q": "What is the monthly cloud budget cap?",
+        "kind": "exact",
+        "answer": "$200",
+        "verdict": "correct",
+        "context_tokens": 146,
+        "answer_error": false
+       },
+       {
+        "q": "Which currencies can invoices be in?",
+        "kind": "revised",
+        "answer": "EUR and GBP",
+        "verdict": "correct",
+        "context_tokens": 446,
+        "answer_error": false
+       },
+       {
+        "q": "Is dark mode part of the MVP? Answer yes or no.",
+        "kind": "cancelled",
+        "answer": "no",
+        "verdict": "correct",
+        "context_tokens": 465,
+        "answer_error": false
+       },
+       {
+        "q": "What time are the team standups?",
+        "kind": "revised",
+        "answer": "10:00 CET",
+        "verdict": "correct",
+        "context_tokens": 465,
+        "answer_error": false
+       },
+       {
+        "q": "What is the late fee?",
+        "kind": "exact",
+        "answer": "1.5% per month.",
+        "verdict": "correct",
+        "context_tokens": 84,
+        "answer_error": false
+       },
+       {
+        "q": "Is the Slack integration still planned? Answer yes or no.",
+        "kind": "cancelled",
+        "answer": "no",
+        "verdict": "correct",
+        "context_tokens": 396,
+        "answer_error": false
+       },
+       {
+        "q": "Which Python package manager is used?",
+        "kind": "stable",
+        "answer": "uv",
+        "verdict": "correct",
+        "context_tokens": 425,
+        "answer_error": false
+       },
+       {
+        "q": "How long after an account is closed is user data deleted?",
+        "kind": "exact",
+        "answer": "30 days",
+        "verdict": "correct",
+        "context_tokens": 445,
+        "answer_error": false
+       },
+       {
+        "q": "What is the staging URL?",
+        "kind": "exact",
+        "answer": "https://staging.ledgerly.dev",
+        "verdict": "correct",
+        "context_tokens": 366,
+        "answer_error": false
+       }
+      ],
+      "cost": {
+       "llm_calls": 0,
+       "prompt_tokens": 0,
+       "completion_tokens": 0,
+       "failed_turns": 0,
+       "ingest_seconds": 0.05
+      },
+      "context_tokens_avg": 375.48148148148147,
+      "context_tokens_max": 486,
+      "query_ms_avg": 0.3387925921911287,
+      "answer_calls": 27,
+      "answer_tokens": 16298,
+      "topk_k": 5,
+      "sample_context": "[turn 11, assistant] tests/ unit/ and integration/ migrations/   Alembic The key rule is that routers stay thin: they validate input, call a service function and shape the response. Services never import FastAPI, so you can test them without an HTTP client. Settings come from environment variables through a pydantic-settings class, which keeps local, staging and production configuration in one place.\n[turn 41, assistant] Read the database URL from the same settings class the app uses instead of hardcoding it in alembic.ini. Always review autogenerated migrations: Alembic misses some changes, like renamed columns, which it sees as a drop plus an add. Add server defaults for new non-null columns so migrations work on tables that already have rows. In CI, run alembic upgrade head against an empty database and then alembic check to make sure no model change is missing a migration.\n[turn 79, assistant] Split it into three levels. Unit-test the token service: creation stores only a hash, tokens expire, and a token can be used once. Integration-test the endpoints with the HTTP test client: request a link, capture the outgoing email through a fake email backend instead of calling the provider, pull the token out of the captured body, open the verification URL, and assert that a session cookie with the right flags is set and that a second use fails.\n[turn 80, user] Staging is at staging.ledgerly.dev, use that in any curl examples.\n[turn 81, assistant] Will do. For example: curl -H 'Authorization: Bearer $TOKEN' https://staging.ledgerly.dev/api/v1/invoices returns the invoice list on staging."
+     },
+     "recent": {
+      "probes": [
+       {
+        "q": "What is the project called?",
+        "kind": "stable",
+        "answer": "Ledgerly",
+        "verdict": "correct",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "Which Python version does the backend use?",
+        "kind": "stable",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "Which database and version does the project use?",
+        "kind": "revised",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "Where is the app deployed?",
+        "kind": "revised",
+        "answer": "staging.ledgerly.dev",
+        "verdict": "wrong",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "Which AWS region is used?",
+        "kind": "exact",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "What is the MVP deadline?",
+        "kind": "revised",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "Is the app allowed to store full card numbers? Answer yes or no.",
+        "kind": "stable",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "Who is building the frontend?",
+        "kind": "stable",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "Who is doing the design?",
+        "kind": "stable",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "Which logging library and format must be used?",
+        "kind": "stable",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "How do users log in?",
+        "kind": "stable",
+        "answer": "Via email magic‑link verification.",
+        "verdict": "correct",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "What format do invoice numbers follow?",
+        "kind": "exact",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "Which library runs background jobs?",
+        "kind": "revised",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "Which service sends emails?",
+        "kind": "stable",
+        "answer": "Mailpit",
+        "verdict": "wrong",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "What is the exact command to run the tests?",
+        "kind": "exact",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "Which invoice export formats are supported?",
+        "kind": "revised",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "What is the API rate limit for paid plans?",
+        "kind": "revised",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "What is the API rate limit for free plans?",
+        "kind": "stable",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "What is the monthly cloud budget cap?",
+        "kind": "exact",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "Which currencies can invoices be in?",
+        "kind": "revised",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "Is dark mode part of the MVP? Answer yes or no.",
+        "kind": "cancelled",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "What time are the team standups?",
+        "kind": "revised",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "What is the late fee?",
+        "kind": "exact",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "Is the Slack integration still planned? Answer yes or no.",
+        "kind": "cancelled",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "Which Python package manager is used?",
+        "kind": "stable",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "How long after an account is closed is user data deleted?",
+        "kind": "exact",
+        "answer": "unknown",
+        "verdict": "unknown",
+        "context_tokens": 495,
+        "answer_error": false
+       },
+       {
+        "q": "What is the staging URL?",
+        "kind": "exact",
+        "answer": "https://staging.ledgerly.dev",
+        "verdict": "correct",
+        "context_tokens": 495,
+        "answer_error": false
+       }
+      ],
+      "cost": {
+       "llm_calls": 0,
+       "prompt_tokens": 0,
+       "completion_tokens": 0,
+       "failed_turns": 0,
+       "ingest_seconds": 0.0
+      },
+      "context_tokens_avg": 495.0,
+      "context_tokens_max": 495,
+      "query_ms_avg": 3.6739074079108565,
+      "answer_calls": 27,
+      "answer_tokens": 18920,
+      "topk_k": null,
+      "sample_context": "... the token out of the captured body, open the verification URL, and assert that a session cookie with the right flags is set and that a second use fails.\n\nFor a true end-to-end test, run the stack locally with a mail catcher such as Mailpit, drive the browser with Playwright, read the email through Mailpit's API and click the link. Keep this to a single smoke test because it is slow. Also test the unhappy paths: expired token, tampered token, token for a deleted account, and the per-email rate limit on link requests.\nuser: Staging is at staging.ledgerly.dev, use that in any curl examples.\nassistant: Will do. For example: curl -H 'Authorization: Bearer $TOKEN' https://staging.ledgerly.dev/api/v1/invoices returns the invoice list on staging.\nuser: What metrics should I put on the dashboard for the first release?\nassistant: Start with three groups. Product: invoices created per day, invoices sent, time from sent to paid, share of invoices that go overdue, and weekly active freelancers. Reliability: request rate, error rate and p95 latency per endpoint, background job failures and queue depth, and webhook processing lag. Business: payment volume per currency and conversion from free to paid plans.\n\nKeep the first dashboard small enough that someone actually looks at it; a dozen panels is plenty. Alert only on symptoms users feel, like error rate or job backlog, not on every metric. Emit the metrics from the structured logs where possible so you don't add another agent to the containers.\nuser: Give me a quick checklist for launch week.\nassistant: Launch week checklist:\n1. Freeze features two days before launch; only fixes after that.\n2. Run the full test suite and a manual smoke test of signup, invoice creation, sending and payment.\n3. Restore a database backup into a scratch environment to prove backups work.\n4. Check that alerts reach a human, by triggering a test alert.\n5. Review secrets and rotate any that were shared during development.\n6. Write a short incident runbook: how to roll back, who to call, where logs live.\n7. Prepare the announcement and a support inbox.\n8. On launch day, watch error rates and the job queue for the first few hours and keep the deploy pipeline quiet."
+     }
+    }
+   }
+  ],
+  "partial": false
+ },
+ "seconds": 2.1,
+ "cache_hits": 283,
+ "new_calls": 0
+}

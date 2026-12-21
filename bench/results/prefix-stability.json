@@ -1,0 +1,50 @@
+[
+ {
+  "id": "ledgerly-dev-project",
+  "turns": 86,
+  "user_turns": 1,
+  "full_total": 100860,
+  "full_new": 4468,
+  "dspm": {
+   "type": {
+    "total": 24608,
+    "new": 21212,
+    "memory_reuse": 0.17869510462312904
+   },
+   "stable": {
+    "total": 24608,
+    "new": 16732,
+    "memory_reuse": 0.41343908750309477
+   }
+  },
+  "line_churn": 0.37513404532707645,
+  "extraction_calls": 89,
+  "extraction_prompt": 179524,
+  "extraction_completion": 58723,
+  "extraction_cacheable": 56515
+ },
+ {
+  "id": "lisbon-family-trip",
+  "turns": 70,
+  "user_turns": 1,
+  "full_total": 56475,
+  "full_new": 3148,
+  "dspm": {
+   "type": {
+    "total": 18176,
+    "new": 14641,
+    "memory_reuse": 0.2552291233391322
+   },
+   "stable": {
+    "total": 18176,
+    "new": 13124,
+    "memory_reuse": 0.35036285703507764
+   }
+  },
+  "line_churn": 0.26706143741248106,
+  "extraction_calls": 72,
+  "extraction_prompt": 130779,
+  "extraction_completion": 42777,
+  "extraction_cacheable": 45720
+ }
+]

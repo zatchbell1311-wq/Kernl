@@ -1,0 +1,2851 @@
+{
+ "format": "dspm-memory",
+ "schema_version": 2,
+ "dspm_version": "0.8.0",
+ "saved_at": "2026-12-18T04:54:59Z",
+ "next_turn": 96,
+ "budget": 2000,
+ "patches": [
+  {
+   "patch_id": "p1_0",
+   "turn_index": 1,
+   "patch_type": "entity",
+   "payload": "Julia is the daughter of Mr. Nowak (Edward).",
+   "dependencies": [],
+   "entity": "Julia",
+   "attribute": "relationship to Mr. Nowak",
+   "value": "daughter",
+   "polarity": "neutral",
+   "speaker": "Caregiver",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p1_1",
+   "turn_index": 1,
+   "patch_type": "constraint",
+   "payload": "Mr. Nowak (Edward) never hears the phone.",
+   "dependencies": [],
+   "entity": "Mr. Nowak",
+   "attribute": "phone hearing ability",
+   "value": "never hears the phone",
+   "polarity": "neutral",
+   "speaker": "Caregiver",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p5_0",
+   "turn_index": 5,
+   "patch_type": "constraint",
+   "payload": "Mr. Nowak (Edward) has swelling in his ankles that is currently recurring.",
+   "dependencies": [],
+   "entity": "Mr. Nowak",
+   "attribute": "ankle swelling status",
+   "value": "recurring",
+   "polarity": "must",
+   "speaker": "Caregiver",
+   "status": "superseded",
+   "superseded_by": "p20_0",
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p5_1",
+   "turn_index": 5,
+   "patch_type": "constraint",
+   "payload": "On Tuesday, Mr. Nowak's socks left deep marks on his ankles and he had trouble getting his shoes on.",
+   "dependencies": [],
+   "entity": "Mr. Nowak",
+   "attribute": "Tuesday ankle symptoms",
+   "value": "deep sock marks and difficulty with shoes",
+   "polarity": "must",
+   "speaker": "Caregiver",
+   "status": "superseded",
+   "superseded_by": "p20_1",
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p5_2",
+   "turn_index": 5,
+   "patch_type": "constraint",
+   "payload": "Mr. Nowak (Edward) has been getting out of breath on the stairs to the bathroom.",
+   "dependencies": [],
+   "entity": "Mr. Nowak",
+   "attribute": "breathing difficulty",
+   "value": "out of breath on stairs to bathroom",
+   "polarity": "must",
+   "speaker": "Caregiver",
+   "status": "superseded",
+   "superseded_by": "p24_0",
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p7_0",
+   "turn_index": 7,
+   "patch_type": "slot",
+   "payload": "mr_nowak.weight_on_monday = 83.4 kg",
+   "dependencies": [],
+   "entity": "Mr. Nowak",
+   "attribute": "weight on Monday",
+   "value": "83.4 kg",
+   "polarity": "neutral",
+   "speaker": "Caregiver",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p7_1",
+   "turn_index": 7,
+   "patch_type": "slot",
+   "payload": "mr_nowak.weight_this_morning = 85.1 kg",
+   "dependencies": [],
+   "entity": "Mr. Nowak",
+   "attribute": "weight this morning",
+   "value": "85.1 kg",
+   "polarity": "neutral",
+   "speaker": "Caregiver",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p7_2",
+   "turn_index": 7,
+   "patch_type": "constraint",
+   "payload": "Mr. Nowak's weight measurements are recorded on a sheet on the fridge.",
+   "dependencies": [],
+   "entity": "Mr. Nowak",
+   "attribute": "weight recording location",
+   "value": "sheet on the fridge",
+   "polarity": "neutral",
+   "speaker": "Caregiver",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p8_0",
+   "turn_index": 8,
+   "patch_type": "decision",
+   "payload": "The agent will flag Mr. Nowak's weight gain of 1.7 kg in four days for the nurse today.",
+   "dependencies": [
+    "p7_0",
+    "p7_1"
+   ],
+   "entity": "Mr. Nowak's weight gain",
+   "attribute": "nurse notification",
+   "value": "flagged for nurse today",
+   "polarity": "must",
+   "speaker": "Agent",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p9_0",
+   "turn_index": 9,
+   "patch_type": "constraint",
+   "payload": "Mr. Nowak (Edward) did not sleep well on Wednesday and Thursday.",
+   "dependencies": [],
+   "entity": "Mr. Nowak",
+   "attribute": "sleep quality",
+   "value": "poor on Wednesday and Thursday",
+   "polarity": "must",
+   "speaker": "Caregiver",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p9_1",
+   "turn_index": 9,
+   "patch_type": "constraint",
+   "payload": "Mr. Nowak (Edward) is currently using two pillows to sleep.",
+   "dependencies": [],
+   "entity": "Mr. Nowak",
+   "attribute": "sleeping position aids",
+   "value": "two pillows",
+   "polarity": "must",
+   "speaker": "Caregiver",
+   "status": "superseded",
+   "superseded_by": "p26_1",
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p9_2",
+   "turn_index": 9,
+   "patch_type": "constraint",
+   "payload": "Mr. Nowak (Edward) was found in the armchair at 3 a.m. yesterday.",
+   "dependencies": [],
+   "entity": "Mr. Nowak",
+   "attribute": "location at 3 a.m. yesterday",
+   "value": "armchair",
+   "polarity": "must",
+   "speaker": "Caregiver",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p9_3",
+   "turn_index": 9,
+   "patch_type": "constraint",
+   "payload": "Mr. Nowak (Edward) skipped his evening pills on Wednesday.",
+   "dependencies": [],
+   "entity": "Mr. Nowak",
+   "attribute": "medication adherence",
+   "value": "skipped evening pills on Wednesday",
+   "polarity": "must",
+   "speaker": "Caregiver",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p11_0",
+   "turn_index": 11,
+   "patch_type": "constraint",
+   "payload": "Mr. Nowak (Edward) has not had any falls since the one that occurred two weeks ago.",
+   "dependencies": [],
+   "entity": "Mr. Nowak",
+   "attribute": "fall history",
+   "value": "no falls since two weeks ago",
+   "polarity": "must",
+   "speaker": "Caregiver",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p11_1",
+   "turn_index": 11,
+   "patch_type": "constraint",
+   "payload": "Mr. Nowak (Edward) experiences dizziness when he stands up fast.",
+   "dependencies": [],
+   "entity": "Mr. Nowak",
+   "attribute": "dizziness",
+   "value": "dizzy when standing up fast",
+   "polarity": "neutral",
+   "speaker": "Caregiver",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p11_2",
+   "turn_index": 11,
+   "patch_type": "constraint",
+   "payload": "Mr. Nowak (Edward) does not have chest pain.",
+   "dependencies": [],
+   "entity": "Mr. Nowak",
+   "attribute": "chest pain",
+   "value": "no chest pain",
+   "polarity": "must_not",
+   "speaker": "Caregiver",
+   "status": "superseded",
+   "superseded_by": "p26_2",
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p11_3",
+   "turn_index": 11,
+   "patch_type": "constraint",
+   "payload": "Mr. Nowak (Edward) is eating well and his appetite is okay.",
+   "dependencies": [],
+   "entity": "Mr. Nowak",
+   "attribute": "appetite",
+   "value": "eating well",
+   "polarity": "neutral",
+   "speaker": "Caregiver",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p11_4",
+   "turn_index": 11,
+   "patch_type": "constraint",
+   "payload": "Mr. Nowak (Edward) is consuming too much salty food when the caregiver is not looking.",
+   "dependencies": [],
+   "entity": "Mr. Nowak",
+   "attribute": "dietary salt intake",
+   "value": "too much salty stuff",
+   "polarity": "neutral",
+   "speaker": "Caregiver",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p11_5",
+   "turn_index": 11,
+   "patch_type": "constraint",
+   "payload": "The caregiver found pickles hidden behind the bread box.",
+   "dependencies": [],
+   "entity": "Mr. Nowak",
+   "attribute": "hidden food location",
+   "value": "pickles behind bread box",
+   "polarity": "neutral",
+   "speaker": "Caregiver",
+   "status": "superseded",
+   "superseded_by": "p87_1",
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p20_0",
+   "turn_index": 20,
+   "patch_type": "constraint",
+   "payload": "Mr. Nowak (Edward) states that his ankle swelling is minor and dismisses its significance.",
+   "dependencies": [],
+   "entity": "Mr. Nowak",
+   "attribute": "ankle swelling status",
+   "value": "minor/dismissed",
+   "polarity": "neutral",
+   "speaker": "Patient",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [
+    "p5_0"
+   ],
+   "conflict_with": [],
+   "meta": {
+    "was": "recurring",
+    "was_turn": 5
+   }
+  },
+  {
+   "patch_id": "p20_1",
+   "turn_index": 20,
+   "patch_type": "constraint",
+   "payload": "Mr. Nowak (Edward) attributes the tightness of his shoes to buying them in a hurry, not to ankle swelling.",
+   "dependencies": [],
+   "entity": "Mr. Nowak",
+   "attribute": "shoe tightness cause",
+   "value": "bought in a hurry",
+   "polarity": "neutral",
+   "speaker": "Patient",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [
+    "p5_1"
+   ],
+   "conflict_with": [],
+   "meta": {
+    "was": "deep sock marks and difficulty with shoes",
+    "was_turn": 5
+   }
+  },
+  {
+   "patch_id": "p22_0",
+   "turn_index": 22,
+   "patch_type": "constraint",
+   "payload": "Mr. Nowak (Edward) reports that pressing his finger on his shin leaves a small dent, not a big one.",
+   "dependencies": [],
+   "entity": "Mr. Nowak",
+   "attribute": "shin edema (pitting)",
+   "value": "small dent",
+   "polarity": "neutral",
+   "speaker": "Patient",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p24_0",
+   "turn_index": 24,
+   "patch_type": "constraint",
+   "payload": "Mr. Nowak (Edward) stops once in the middle of the stairs to the bathroom to admire the wallpaper.",
+   "dependencies": [],
+   "entity": "Mr. Nowak",
+   "attribute": "breathing difficulty",
+   "value": "stops once in the middle",
+   "polarity": "neutral",
+   "speaker": "Patient",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [
+    "p5_2"
+   ],
+   "conflict_with": [],
+   "meta": {
+    "was": "out of breath on stairs to bathroom",
+    "was_turn": 5
+   }
+  },
+  {
+   "patch_id": "p26_0",
+   "turn_index": 26,
+   "patch_type": "constraint",
+   "payload": "Mr. Nowak (Edward) does not feel comfortable lying flat at night.",
+   "dependencies": [],
+   "entity": "Mr. Nowak",
+   "attribute": "nighttime lying comfort",
+   "value": "not comfortable",
+   "polarity": "must_not",
+   "speaker": "Patient",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p26_1",
+   "turn_index": 26,
+   "patch_type": "constraint",
+   "payload": "Mr. Nowak (Edward) adds another pillow under his head to improve comfort at night.",
+   "dependencies": [],
+   "entity": "Mr. Nowak",
+   "attribute": "sleeping position aids",
+   "value": "additional pillow under head",
+   "polarity": "neutral",
+   "speaker": "Patient",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [
+    "p9_1"
+   ],
+   "conflict_with": [],
+   "meta": {
+    "was": "two pillows",
+    "was_turn": 9
+   }
+  },
+  {
+   "patch_id": "p26_2",
+   "turn_index": 26,
+   "patch_type": "constraint",
+   "payload": "Mr. Nowak (Edward) wakes up at night with a sensation of tightness in his chest, described as if somebody is sitting on it.",
+   "dependencies": [],
+   "entity": "Mr. Nowak",
+   "attribute": "nocturnal chest sensation",
+   "value": "tightness like somebody sitting on chest",
+   "polarity": "neutral",
+   "speaker": "Patient",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [
+    "p11_2"
+   ],
+   "conflict_with": [],
+   "meta": {
+    "was": "no chest pain",
+    "was_turn": 11
+   }
+  },
+  {
+   "patch_id": "p26_3",
+   "turn_index": 26,
+   "patch_type": "constraint",
+   "payload": "Mr. Nowak (Edward) moves to the armchair when the chest tightness occurs, and the sensation passes.",
+   "dependencies": [],
+   "entity": "Mr. Nowak",
+   "attribute": "relief position for chest tightness",
+   "value": "armchair",
+   "polarity": "neutral",
+   "speaker": "Patient",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p27_0",
+   "turn_index": 27,
+   "patch_type": "decision",
+   "payload": "The agent will ask the nurse to call Mr. Nowak today to discuss his nocturnal chest tightness and potential fluid buildup.",
+   "dependencies": [
+    "p26_2",
+    "p26_3"
+   ],
+   "entity": "Mr. Nowak's nocturnal chest tightness",
+   "attribute": "nurse notification",
+   "value": "call today",
+   "polarity": "must",
+   "speaker": "Agent",
+   "status": "superseded",
+   "superseded_by": "p30_1",
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p27_1",
+   "turn_index": 27,
+   "patch_type": "constraint",
+   "payload": "The agent states that Mr. Nowak's nocturnal chest tightness could indicate fluid building up again.",
+   "dependencies": [
+    "p26_2"
+   ],
+   "entity": "Mr. Nowak's nocturnal chest tightness",
+   "attribute": "potential cause",
+   "value": "fluid buildup",
+   "polarity": "neutral",
+   "speaker": "Agent",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p27_2",
+   "turn_index": 27,
+   "patch_type": "decision",
+   "payload": "The agent states that medication can be adjusted to help with Mr. Nowak's potential fluid buildup.",
+   "dependencies": [],
+   "entity": "Mr. Nowak's medication",
+   "attribute": "adjustment plan",
+   "value": "adjust to help with fluid buildup",
+   "polarity": "neutral",
+   "speaker": "Agent",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p28_0",
+   "turn_index": 28,
+   "patch_type": "constraint",
+   "payload": "Mr. Nowak (Edward) refuses to go back to the hospital.",
+   "dependencies": [],
+   "entity": "Mr. Nowak",
+   "attribute": "hospital admission willingness",
+   "value": "refusal",
+   "polarity": "must_not",
+   "speaker": "Patient",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p28_1",
+   "turn_index": 28,
+   "patch_type": "constraint",
+   "payload": "Mr. Nowak (Edward) describes the food at the hospital as a crime.",
+   "dependencies": [],
+   "entity": "Mr. Nowak",
+   "attribute": "hospital food quality",
+   "value": "poor (described as a crime)",
+   "polarity": "neutral",
+   "speaker": "Patient",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p30_0",
+   "turn_index": 30,
+   "patch_type": "decision",
+   "payload": "Mr. Nowak (Edward) agrees to let the nurse call him.",
+   "dependencies": [
+    "p27_0"
+   ],
+   "entity": "Mr. Nowak",
+   "attribute": "nurse notification consent",
+   "value": "agreed",
+   "polarity": "must",
+   "speaker": "Patient",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p30_1",
+   "turn_index": 30,
+   "patch_type": "decision",
+   "payload": "The agent will proceed with the plan to have the nurse call Mr. Nowak today.",
+   "dependencies": [
+    "p27_0"
+   ],
+   "entity": "Mr. Nowak's nocturnal chest tightness",
+   "attribute": "nurse notification",
+   "value": "confirmed",
+   "polarity": "must",
+   "speaker": "Patient",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [
+    "p27_0"
+   ],
+   "conflict_with": [],
+   "meta": {
+    "was": "call today",
+    "was_turn": 27
+   }
+  },
+  {
+   "patch_id": "p30_2",
+   "turn_index": 30,
+   "patch_type": "constraint",
+   "payload": "Mr. Nowak (Edward) states that the nurse can call him.",
+   "dependencies": [],
+   "entity": "Mr. Nowak",
+   "attribute": "communication preference",
+   "value": "nurse call allowed",
+   "polarity": "neutral",
+   "speaker": "Patient",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p32_0",
+   "turn_index": 32,
+   "patch_type": "constraint",
+   "payload": "Mr. Nowak (Edward) forgot to take his evening pills on Wednesday because he fell asleep in front of the television while watching a documentary about whales.",
+   "dependencies": [
+    "p9_3"
+   ],
+   "entity": "Mr. Nowak",
+   "attribute": "reason for missed medication on Wednesday",
+   "value": "fell asleep watching whale documentary",
+   "polarity": "neutral",
+   "speaker": "Patient",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p32_1",
+   "turn_index": 32,
+   "patch_type": "constraint",
+   "payload": "Mr. Nowak (Edward) fell asleep in front of the television while watching a documentary about whales.",
+   "dependencies": [],
+   "entity": "Mr. Nowak",
+   "attribute": "activity before falling asleep on Wednesday",
+   "value": "watching whale documentary",
+   "polarity": "neutral",
+   "speaker": "Patient",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p34_0",
+   "turn_index": 34,
+   "patch_type": "constraint",
+   "payload": "Mr. Nowak (Edward) identifies the missed evening pills as the little white ones and the yellow one (the water one).",
+   "dependencies": [
+    "p32_0"
+   ],
+   "entity": "Mr. Nowak",
+   "attribute": "missed medication identification",
+   "value": "little white pills and yellow water pill",
+   "polarity": "neutral",
+   "speaker": "Patient",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p34_1",
+   "turn_index": 34,
+   "patch_type": "constraint",
+   "payload": "Mr. Nowak (Edward) refers to the yellow pill as 'the water one'.",
+   "dependencies": [],
+   "entity": "Mr. Nowak",
+   "attribute": "yellow pill description",
+   "value": "the water one",
+   "polarity": "neutral",
+   "speaker": "Patient",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p35_0",
+   "turn_index": 35,
+   "patch_type": "constraint",
+   "payload": "The agent confirms that the yellow pill is the diuretic (water pill) and states that it especially matters with the swelling.",
+   "dependencies": [
+    "p34_1"
+   ],
+   "entity": "yellow pill",
+   "attribute": "medication type and relevance",
+   "value": "diuretic (water pill); important for swelling",
+   "polarity": "neutral",
+   "speaker": "Agent",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p36_0",
+   "turn_index": 36,
+   "patch_type": "constraint",
+   "payload": "Mr. Nowak (Edward) reports that taking the diuretic (water pill) in the evening causes him to wake up three times at night to use the bathroom.",
+   "dependencies": [
+    "p35_0"
+   ],
+   "entity": "Mr. Nowak",
+   "attribute": "nocturia frequency with evening diuretic",
+   "value": "3 times/night",
+   "polarity": "must",
+   "speaker": "Patient",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p36_1",
+   "turn_index": 36,
+   "patch_type": "constraint",
+   "payload": "Mr. Nowak (Edward) describes the experience of getting up at night to use the bathroom as humiliating.",
+   "dependencies": [],
+   "entity": "Mr. Nowak",
+   "attribute": "emotional response to nocturia",
+   "value": "humiliating",
+   "polarity": "must",
+   "speaker": "Patient",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p37_0",
+   "turn_index": 37,
+   "patch_type": "decision",
+   "payload": "The agent states that the diuretic (water pill) is best taken in the morning.",
+   "dependencies": [],
+   "entity": "diuretic (water pill)",
+   "attribute": "recommended time of administration",
+   "value": "morning",
+   "polarity": "neutral",
+   "speaker": "Agent",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p38_0",
+   "turn_index": 38,
+   "patch_type": "constraint",
+   "payload": "Mr. Nowak (Edward) states that the hospital told him to take the diuretic in the evening, or that he simply got used to it.",
+   "dependencies": [],
+   "entity": "Mr. Nowak",
+   "attribute": "source of evening diuretic instruction",
+   "value": "hospital or habit",
+   "polarity": "neutral",
+   "speaker": "Patient",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p39_0",
+   "turn_index": 39,
+   "patch_type": "decision",
+   "payload": "The agent will ask the nurse to confirm with the doctor the possibility of moving the diuretic administration to the morning.",
+   "dependencies": [
+    "p37_0"
+   ],
+   "entity": "diuretic (water pill)",
+   "attribute": "administration time change confirmation",
+   "value": "ask nurse to confirm with doctor",
+   "polarity": "must",
+   "speaker": "Agent",
+   "status": "superseded",
+   "superseded_by": "p83_1",
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p39_1",
+   "turn_index": 39,
+   "patch_type": "constraint",
+   "payload": "The agent states that moving the diuretic to the morning might help Mr. Nowak's nights and his fall risk.",
+   "dependencies": [],
+   "entity": "diuretic (water pill)",
+   "attribute": "potential benefits of morning administration",
+   "value": "improved nights and reduced fall risk",
+   "polarity": "neutral",
+   "speaker": "Agent",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p40_0",
+   "turn_index": 40,
+   "patch_type": "decision",
+   "payload": "Mr. Nowak (Edward) agrees to the plan to move the diuretic administration to the morning.",
+   "dependencies": [
+    "p39_0"
+   ],
+   "entity": "Mr. Nowak",
+   "attribute": "consent to diuretic timing change",
+   "value": "agreed",
+   "polarity": "must",
+   "speaker": "Patient",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p40_1",
+   "turn_index": 40,
+   "patch_type": "decision",
+   "payload": "Mr. Nowak (Edward) instructs Julia to write down the decision to move the diuretic to the morning.",
+   "dependencies": [
+    "p1_0"
+   ],
+   "entity": "Julia",
+   "attribute": "task assignment",
+   "value": "write down diuretic timing change",
+   "polarity": "must",
+   "speaker": "Patient",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p40_2",
+   "turn_index": 40,
+   "patch_type": "decision",
+   "payload": "The decision to move the diuretic to the morning must be documented.",
+   "dependencies": [
+    "p39_0"
+   ],
+   "entity": "diuretic (water pill)",
+   "attribute": "documentation requirement",
+   "value": "must be written down",
+   "polarity": "must",
+   "speaker": "Patient",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p40_3",
+   "turn_index": 40,
+   "patch_type": "decision",
+   "payload": "Mr. Nowak (Edward) expresses strong desire for the diuretic timing change.",
+   "dependencies": [],
+   "entity": "Mr. Nowak",
+   "attribute": "preference for diuretic timing change",
+   "value": "very much desired",
+   "polarity": "neutral",
+   "speaker": "Patient",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p43_0",
+   "turn_index": 43,
+   "patch_type": "constraint",
+   "payload": "Mr. Nowak (Edward) had one and a half physiotherapy sessions last week.",
+   "dependencies": [],
+   "entity": "Mr. Nowak",
+   "attribute": "physiotherapy session count last week",
+   "value": "1.5 sessions",
+   "polarity": "neutral",
+   "speaker": "Patient",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p43_1",
+   "turn_index": 43,
+   "patch_type": "constraint",
+   "payload": "Mr. Nowak (Edward) reports that the physiotherapy session on Monday was good.",
+   "dependencies": [],
+   "entity": "Mr. Nowak",
+   "attribute": "physiotherapy session quality on Monday",
+   "value": "good",
+   "polarity": "neutral",
+   "speaker": "Patient",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p43_2",
+   "turn_index": 43,
+   "patch_type": "entity",
+   "payload": "Kuba is the young physiotherapist who treats Mr. Nowak.",
+   "dependencies": [],
+   "entity": "Kuba",
+   "attribute": "role",
+   "value": "young physiotherapist",
+   "polarity": "neutral",
+   "speaker": "Patient",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p43_3",
+   "turn_index": 43,
+   "patch_type": "constraint",
+   "payload": "During the Monday physiotherapy session, Kuba made Mr. Nowak walk up and down using a cane.",
+   "dependencies": [],
+   "entity": "Mr. Nowak",
+   "attribute": "Monday physiotherapy activity",
+   "value": "walking up and down with a cane",
+   "polarity": "neutral",
+   "speaker": "Patient",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p43_4",
+   "turn_index": 43,
+   "patch_type": "slot",
+   "payload": "mr_nowak.preference_for_cane = not fond",
+   "dependencies": [],
+   "entity": "Mr. Nowak",
+   "attribute": "preference for cane",
+   "value": "not fond",
+   "polarity": "neutral",
+   "speaker": "Patient",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p43_5",
+   "turn_index": 43,
+   "patch_type": "constraint",
+   "payload": "Mr. Nowak (Edward) feels that using a cane makes him look like a professor.",
+   "dependencies": [],
+   "entity": "Mr. Nowak",
+   "attribute": "perception of cane appearance",
+   "value": "looks like a professor",
+   "polarity": "neutral",
+   "speaker": "Patient",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p45_0",
+   "turn_index": 45,
+   "patch_type": "constraint",
+   "payload": "Mr. Nowak (Edward) was too tired to complete the physiotherapy session on Thursday.",
+   "dependencies": [],
+   "entity": "Mr. Nowak",
+   "attribute": "reason for incomplete physiotherapy on Thursday",
+   "value": "too tired",
+   "polarity": "neutral",
+   "speaker": "Patient",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p45_1",
+   "turn_index": 45,
+   "patch_type": "constraint",
+   "payload": "Mr. Nowak (Edward) stopped the physiotherapy session on Thursday after twenty minutes.",
+   "dependencies": [],
+   "entity": "Mr. Nowak",
+   "attribute": "duration of Thursday physiotherapy session",
+   "value": "20 minutes",
+   "polarity": "neutral",
+   "speaker": "Patient",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p45_2",
+   "turn_index": 45,
+   "patch_type": "decision",
+   "payload": "Kuba allowed Mr. Nowak (Edward) to leave the physiotherapy session early on Thursday.",
+   "dependencies": [],
+   "entity": "Kuba",
+   "attribute": "decision on Thursday session duration",
+   "value": "let him go",
+   "polarity": "neutral",
+   "speaker": "Patient",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p45_3",
+   "turn_index": 45,
+   "patch_type": "decision",
+   "payload": "Kuba stated that they will do more physiotherapy next week.",
+   "dependencies": [],
+   "entity": "Kuba",
+   "attribute": "plan for next week's physiotherapy",
+   "value": "do more next week",
+   "polarity": "neutral",
+   "speaker": "Patient",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p47_0",
+   "turn_index": 47,
+   "patch_type": "constraint",
+   "payload": "Mr. Nowak (Edward) reports that his balance has improved slightly, specifically noting he does not wobble as much in the kitchen.",
+   "dependencies": [],
+   "entity": "Mr. Nowak",
+   "attribute": "balance improvement in kitchen",
+   "value": "slight improvement, less wobbling",
+   "polarity": "neutral",
+   "speaker": "Patient",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p47_1",
+   "turn_index": 47,
+   "patch_type": "constraint",
+   "payload": "Mr. Nowak (Edward) states that the bathroom floor is slippery.",
+   "dependencies": [],
+   "entity": "bathroom floor",
+   "attribute": "surface condition",
+   "value": "slippery",
+   "polarity": "neutral",
+   "speaker": "Patient",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p47_2",
+   "turn_index": 47,
+   "patch_type": "constraint",
+   "payload": "Mr. Nowak (Edward) almost slid on the bathroom floor on Sunday.",
+   "dependencies": [],
+   "entity": "Mr. Nowak",
+   "attribute": "near-fall incident on Sunday",
+   "value": "almost slid on Sunday",
+   "polarity": "neutral",
+   "speaker": "Patient",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p49_0",
+   "turn_index": 49,
+   "patch_type": "constraint",
+   "payload": "Mr. Nowak (Edward) grabbed the towel rail to prevent falling on the slippery bathroom floor on Sunday.",
+   "dependencies": [
+    "p47_2"
+   ],
+   "entity": "Mr. Nowak",
+   "attribute": "action taken during Sunday near-fall",
+   "value": "grabbed towel rail",
+   "polarity": "neutral",
+   "speaker": "Patient",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p49_1",
+   "turn_index": 49,
+   "patch_type": "constraint",
+   "payload": "Mr. Nowak (Edward) did not fall on the bathroom floor on Sunday.",
+   "dependencies": [
+    "p47_2"
+   ],
+   "entity": "Mr. Nowak",
+   "attribute": "fall status on Sunday",
+   "value": "did not fall",
+   "polarity": "neutral",
+   "speaker": "Patient",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p51_0",
+   "turn_index": 51,
+   "patch_type": "entity",
+   "payload": "Julia's husband has a drill.",
+   "dependencies": [],
+   "entity": "Julia's husband",
+   "attribute": "tools",
+   "value": "drill",
+   "polarity": "neutral",
+   "speaker": "Patient",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p51_1",
+   "turn_index": 51,
+   "patch_type": "decision",
+   "payload": "Julia's husband said he would install the grab bars and non-slip mat in the bathroom.",
+   "dependencies": [],
+   "entity": "Julia's husband",
+   "attribute": "commitment to bathroom safety installation",
+   "value": "install grab bars and non-slip mat",
+   "polarity": "neutral",
+   "speaker": "Patient",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p51_2",
+   "turn_index": 51,
+   "patch_type": "constraint",
+   "payload": "Julia's husband has been saying he would install the bathroom safety equipment for three weeks.",
+   "dependencies": [],
+   "entity": "Julia's husband",
+   "attribute": "duration of pending bathroom safety installation",
+   "value": "three weeks",
+   "polarity": "neutral",
+   "speaker": "Patient",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p52_0",
+   "turn_index": 52,
+   "patch_type": "decision",
+   "payload": "The agent will inform Julia that the bathroom safety installation is urgent.",
+   "dependencies": [],
+   "entity": "bathroom safety installation",
+   "attribute": "urgency communication",
+   "value": "urgent",
+   "polarity": "must",
+   "speaker": "Agent",
+   "status": "superseded",
+   "superseded_by": "p53_0",
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p52_1",
+   "turn_index": 52,
+   "patch_type": "decision",
+   "payload": "If the bathroom safety installation is not completed by Monday, the program will send someone to install it.",
+   "dependencies": [],
+   "entity": "bathroom safety installation",
+   "attribute": "contingency plan",
+   "value": "program sends installer if not done by Monday",
+   "polarity": "must",
+   "speaker": "Agent",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p52_2",
+   "turn_index": 52,
+   "patch_type": "entity",
+   "payload": "The program has a small home-safety service available for installations.",
+   "dependencies": [],
+   "entity": "program",
+   "attribute": "home-safety service",
+   "value": "small home-safety service",
+   "polarity": "neutral",
+   "speaker": "Agent",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p53_0",
+   "turn_index": 53,
+   "patch_type": "constraint",
+   "payload": "The agent must not tell Julia's husband directly that the bathroom safety installation is urgent because he would be offended.",
+   "dependencies": [],
+   "entity": "bathroom safety installation",
+   "attribute": "communication protocol with Julia's husband",
+   "value": "do not tell him directly",
+   "polarity": "must_not",
+   "speaker": "Patient",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [
+    "p52_0"
+   ],
+   "conflict_with": [
+    "p53_1"
+   ],
+   "meta": {
+    "was": "urgent",
+    "was_turn": 52
+   }
+  },
+  {
+   "patch_id": "p53_1",
+   "turn_index": 53,
+   "patch_type": "decision",
+   "payload": "The agent should instruct Julia to tell her husband that Mr. Nowak (Edward) said the bathroom safety installation is urgent.",
+   "dependencies": [],
+   "entity": "bathroom safety installation",
+   "attribute": "communication protocol with Julia's husband",
+   "value": "Julia to relay Mr. Nowak's urgency statement",
+   "polarity": "must",
+   "speaker": "Patient",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [
+    "p53_0"
+   ],
+   "meta": {}
+  },
+  {
+   "patch_id": "p55_0",
+   "turn_index": 55,
+   "patch_type": "constraint",
+   "payload": "Mr. Nowak (Edward) measures his blood sugar every morning.",
+   "dependencies": [],
+   "entity": "Mr. Nowak",
+   "attribute": "blood sugar measurement frequency",
+   "value": "every morning",
+   "polarity": "must",
+   "speaker": "Patient",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p55_1",
+   "turn_index": 55,
+   "patch_type": "slot",
+   "payload": "julia.role_in_blood_sugar_monitoring = ensures measurement",
+   "dependencies": [],
+   "entity": "Julia",
+   "attribute": "role in blood sugar monitoring",
+   "value": "ensures measurement",
+   "polarity": "neutral",
+   "speaker": "Patient",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p55_2",
+   "turn_index": 55,
+   "patch_type": "slot",
+   "payload": "mr_nowak.blood_sugar_level_on_monday = 7.9",
+   "dependencies": [],
+   "entity": "Mr. Nowak",
+   "attribute": "blood sugar level on Monday",
+   "value": "7.9",
+   "polarity": "neutral",
+   "speaker": "Patient",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p55_3",
+   "turn_index": 55,
+   "patch_type": "slot",
+   "payload": "mr_nowak.blood_sugar_level_on_wednesday = 8.6",
+   "dependencies": [],
+   "entity": "Mr. Nowak",
+   "attribute": "blood sugar level on Wednesday",
+   "value": "8.6",
+   "polarity": "neutral",
+   "speaker": "Patient",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p56_0",
+   "turn_index": 56,
+   "patch_type": "slot",
+   "payload": "mr_nowak.blood_sugar_level_on_thursday = 10.2",
+   "dependencies": [],
+   "entity": "Mr. Nowak",
+   "attribute": "blood sugar level on Thursday",
+   "value": "10.2",
+   "polarity": "neutral",
+   "speaker": "Caregiver",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p56_1",
+   "turn_index": 56,
+   "patch_type": "slot",
+   "payload": "mr_nowak.blood_sugar_level_on_friday = 9.1",
+   "dependencies": [],
+   "entity": "Mr. Nowak",
+   "attribute": "blood sugar level on Friday",
+   "value": "9.1",
+   "polarity": "neutral",
+   "speaker": "Caregiver",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p56_2",
+   "turn_index": 56,
+   "patch_type": "constraint",
+   "payload": "Mr. Nowak's blood sugar level of 10.2 on Thursday was recorded after a visit from Uncle Staszek who brought cake.",
+   "dependencies": [],
+   "entity": "Mr. Nowak",
+   "attribute": "context for Thursday blood sugar spike",
+   "value": "visit with Uncle Staszek and cake",
+   "polarity": "neutral",
+   "speaker": "Caregiver",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p60_0",
+   "turn_index": 60,
+   "patch_type": "constraint",
+   "payload": "Mr. Nowak (Edward) reports that his left eye vision is foggy, like looking through a dirty window.",
+   "dependencies": [],
+   "entity": "Mr. Nowak",
+   "attribute": "left eye vision status",
+   "value": "foggy",
+   "polarity": "neutral",
+   "speaker": "Patient",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p60_1",
+   "turn_index": 60,
+   "patch_type": "constraint",
+   "payload": "Mr. Nowak (Edward) states that the foggy vision in his left eye is due to a cataract, as diagnosed by medical professionals.",
+   "dependencies": [],
+   "entity": "Mr. Nowak",
+   "attribute": "cause of left eye vision issue",
+   "value": "cataract",
+   "polarity": "neutral",
+   "speaker": "Patient",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p62_0",
+   "turn_index": 62,
+   "patch_type": "entity",
+   "payload": "Julia has the calendar.",
+   "dependencies": [],
+   "entity": "Julia",
+   "attribute": "possession of calendar",
+   "value": "calendar",
+   "polarity": "neutral",
+   "speaker": "Patient",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p62_1",
+   "turn_index": 62,
+   "patch_type": "constraint",
+   "payload": "Mr. Nowak (Edward) states that he has the memory of an elephant, but only for things from 1985.",
+   "dependencies": [],
+   "entity": "Mr. Nowak",
+   "attribute": "memory capability",
+   "value": "elephant memory for things from 1985",
+   "polarity": "neutral",
+   "speaker": "Patient",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p63_0",
+   "turn_index": 63,
+   "patch_type": "slot",
+   "payload": "echocardiogram.scheduled_time = next Wednesday at 10:30",
+   "dependencies": [],
+   "entity": "echocardiogram",
+   "attribute": "scheduled time",
+   "value": "next Wednesday at 10:30",
+   "polarity": "neutral",
+   "speaker": "Agent",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p63_1",
+   "turn_index": 63,
+   "patch_type": "constraint",
+   "payload": "The echocardiogram is a painless procedure that takes about forty minutes, during which the patient lies down while a probe is moved over their chest.",
+   "dependencies": [],
+   "entity": "echocardiogram",
+   "attribute": "procedure details",
+   "value": "painless, ~40 minutes, lying down with probe on chest",
+   "polarity": "neutral",
+   "speaker": "Agent",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p64_0",
+   "turn_index": 64,
+   "patch_type": "constraint",
+   "payload": "Mr. Nowak (Edward) recalls that during his last echocardiogram, the gel used was cold and was not warmed up.",
+   "dependencies": [],
+   "entity": "echocardiogram",
+   "attribute": "gel temperature experience",
+   "value": "cold, not warmed",
+   "polarity": "neutral",
+   "speaker": "Patient",
+   "status": "superseded",
+   "superseded_by": "p65_0",
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p65_0",
+   "turn_index": 65,
+   "patch_type": "decision",
+   "payload": "The agent will mention to the medical team that the gel used during Mr. Nowak's last echocardiogram was cold and not warmed up.",
+   "dependencies": [
+    "p64_0"
+   ],
+   "entity": "echocardiogram",
+   "attribute": "gel temperature experience",
+   "value": "agent to mention cold gel to medical team",
+   "polarity": "must",
+   "speaker": "Agent",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [
+    "p64_0"
+   ],
+   "conflict_with": [],
+   "meta": {
+    "was": "cold, not warmed",
+    "was_turn": 64
+   }
+  },
+  {
+   "patch_id": "p65_1",
+   "turn_index": 65,
+   "patch_type": "slot",
+   "payload": "cardiology_consultation.scheduled_time = Friday",
+   "dependencies": [
+    "p63_0"
+   ],
+   "entity": "cardiology consultation",
+   "attribute": "scheduled time",
+   "value": "Friday",
+   "polarity": "neutral",
+   "speaker": "Agent",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p65_2",
+   "turn_index": 65,
+   "patch_type": "entity",
+   "payload": "Dr. Wiśniewska is the cardiologist who will conduct the consultation.",
+   "dependencies": [],
+   "entity": "Dr. Wiśniewska",
+   "attribute": "role",
+   "value": "cardiologist",
+   "polarity": "neutral",
+   "speaker": "Agent",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p65_3",
+   "turn_index": 65,
+   "patch_type": "decision",
+   "payload": "Dr. Wiśniewska will review the echocardiogram results and probably adjust Mr. Nowak's medication during the consultation.",
+   "dependencies": [
+    "p63_0"
+   ],
+   "entity": "cardiology consultation",
+   "attribute": "expected actions",
+   "value": "review echo and adjust medication",
+   "polarity": "neutral",
+   "speaker": "Agent",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p66_0",
+   "turn_index": 66,
+   "patch_type": "constraint",
+   "payload": "Mr. Nowak (Edward) likes Dr. Wiśniewska because she does not talk to him like a child.",
+   "dependencies": [
+    "p65_2"
+   ],
+   "entity": "Mr. Nowak",
+   "attribute": "preference for Dr. Wiśniewska's communication style",
+   "value": "likes her; she does not talk to him like a child",
+   "polarity": "neutral",
+   "speaker": "Patient",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p66_1",
+   "turn_index": 66,
+   "patch_type": "constraint",
+   "payload": "Dr. Wiśniewska does not talk to Mr. Nowak (Edward) like a child.",
+   "dependencies": [
+    "p65_2"
+   ],
+   "entity": "Dr. Wiśniewska",
+   "attribute": "communication style with Mr. Nowak",
+   "value": "does not talk to him like a child",
+   "polarity": "neutral",
+   "speaker": "Patient",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p67_0",
+   "turn_index": 67,
+   "patch_type": "slot",
+   "payload": "cataract_surgery.scheduled_date = 24th of next month",
+   "dependencies": [],
+   "entity": "cataract surgery",
+   "attribute": "scheduled date",
+   "value": "24th of next month",
+   "polarity": "neutral",
+   "speaker": "Agent",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p67_1",
+   "turn_index": 67,
+   "patch_type": "slot",
+   "payload": "cataract_surgery.surgical_sequence = left eye first",
+   "dependencies": [],
+   "entity": "cataract surgery",
+   "attribute": "surgical sequence",
+   "value": "left eye first",
+   "polarity": "neutral",
+   "speaker": "Agent",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p67_2",
+   "turn_index": 67,
+   "patch_type": "constraint",
+   "payload": "Mr. Nowak (Edward) requires a pre-operative check-up with the eye clinic before the cataract surgery.",
+   "dependencies": [],
+   "entity": "cataract surgery",
+   "attribute": "pre-operative requirement",
+   "value": "pre-operative check-up with eye clinic",
+   "polarity": "must",
+   "speaker": "Agent",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p67_3",
+   "turn_index": 67,
+   "patch_type": "constraint",
+   "payload": "The eye clinic requires a note from the cardiologist confirming that Mr. Nowak's (Edward) heart is stable enough for the cataract surgery procedure.",
+   "dependencies": [],
+   "entity": "cataract surgery",
+   "attribute": "cardiologist clearance requirement",
+   "value": "note from cardiologist confirming heart stability",
+   "polarity": "must",
+   "speaker": "Agent",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p69_0",
+   "turn_index": 69,
+   "patch_type": "decision",
+   "payload": "If Mr. Nowak's heart is not stable, the cataract surgery may be postponed until his fluid is under control.",
+   "dependencies": [
+    "p67_3"
+   ],
+   "entity": "cataract surgery",
+   "attribute": "postponement condition",
+   "value": "postponed until fluid is under control",
+   "polarity": "neutral",
+   "speaker": "Agent",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p69_1",
+   "turn_index": 69,
+   "patch_type": "constraint",
+   "payload": "Properly taking the diuretic (water pill) is necessary to keep fluid under control, which is required to ensure the cataract surgery is performed on time.",
+   "dependencies": [
+    "p37_0"
+   ],
+   "entity": "diuretic (water pill)",
+   "attribute": "relevance to cataract surgery timing",
+   "value": "required for timely surgery",
+   "polarity": "must",
+   "speaker": "Agent",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p71_0",
+   "turn_index": 71,
+   "patch_type": "constraint",
+   "payload": "Mr. Nowak (Edward) requires someone to be with him on the day of the cataract surgery because it is a day procedure.",
+   "dependencies": [],
+   "entity": "cataract surgery",
+   "attribute": "companion requirement",
+   "value": "someone with him",
+   "polarity": "must",
+   "speaker": "Agent",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p72_0",
+   "turn_index": 72,
+   "patch_type": "decision",
+   "payload": "Julia has confirmed with her boss that she can take the day off to accompany Mr. Nowak (Edward) to his cataract surgery.",
+   "dependencies": [
+    "p71_0"
+   ],
+   "entity": "Julia",
+   "attribute": "availability for cataract surgery day",
+   "value": "confirmed",
+   "polarity": "must",
+   "speaker": "Caregiver",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p72_1",
+   "turn_index": 72,
+   "patch_type": "constraint",
+   "payload": "Julia works on the morning of the echocardiogram and cannot leave work to transport Mr. Nowak (Edward).",
+   "dependencies": [],
+   "entity": "Julia",
+   "attribute": "availability for echocardiogram transport",
+   "value": "unavailable due to work",
+   "polarity": "must_not",
+   "speaker": "Caregiver",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p72_2",
+   "turn_index": 72,
+   "patch_type": "decision",
+   "payload": "Julia requests assistance with transport for Mr. Nowak (Edward) to the echocardiogram.",
+   "dependencies": [],
+   "entity": "echocardiogram",
+   "attribute": "transport arrangement",
+   "value": "assistance requested",
+   "polarity": "neutral",
+   "speaker": "Caregiver",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p73_0",
+   "turn_index": 73,
+   "patch_type": "entity",
+   "payload": "The program has a transport service available for medical visits.",
+   "dependencies": [],
+   "entity": "program",
+   "attribute": "transport service",
+   "value": "available for medical visits",
+   "polarity": "neutral",
+   "speaker": "Agent",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p73_1",
+   "turn_index": 73,
+   "patch_type": "slot",
+   "payload": "mr_nowak.comfort_with_driver_transport = pending confirmation",
+   "dependencies": [
+    "p72_2"
+   ],
+   "entity": "Mr. Nowak",
+   "attribute": "comfort with driver transport",
+   "value": "pending confirmation",
+   "polarity": "neutral",
+   "speaker": "Agent",
+   "status": "superseded",
+   "superseded_by": "p74_0",
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p73_2",
+   "turn_index": 73,
+   "patch_type": "slot",
+   "payload": "mr_nowak.need_for_walking_assistance = pending confirmation",
+   "dependencies": [
+    "p72_2"
+   ],
+   "entity": "Mr. Nowak",
+   "attribute": "need for walking assistance",
+   "value": "pending confirmation",
+   "polarity": "neutral",
+   "speaker": "Agent",
+   "status": "superseded",
+   "superseded_by": "p75_1",
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p74_0",
+   "turn_index": 74,
+   "patch_type": "slot",
+   "payload": "mr_nowak.comfort_with_driver_transport = yes",
+   "dependencies": [],
+   "entity": "Mr. Nowak",
+   "attribute": "comfort with driver transport",
+   "value": "yes",
+   "polarity": "must",
+   "speaker": "Patient",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [
+    "p73_1"
+   ],
+   "conflict_with": [],
+   "meta": {
+    "was": "pending confirmation",
+    "was_turn": 73
+   }
+  },
+  {
+   "patch_id": "p74_1",
+   "turn_index": 74,
+   "patch_type": "constraint",
+   "payload": "Mr. Nowak (Edward) must not be assigned the driver who talks about politics during the ride.",
+   "dependencies": [],
+   "entity": "Mr. Nowak",
+   "attribute": "driver preference",
+   "value": "not the one who talks about politics",
+   "polarity": "must_not",
+   "speaker": "Patient",
+   "status": "superseded",
+   "superseded_by": "p75_0",
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p75_0",
+   "turn_index": 75,
+   "patch_type": "decision",
+   "payload": "The agent will request a quiet driver for Mr. Nowak's transport.",
+   "dependencies": [
+    "p74_1"
+   ],
+   "entity": "Mr. Nowak",
+   "attribute": "driver preference",
+   "value": "quiet driver",
+   "polarity": "must",
+   "speaker": "Agent",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [
+    "p74_1"
+   ],
+   "conflict_with": [],
+   "meta": {
+    "was": "not the one who talks about politics",
+    "was_turn": 74
+   }
+  },
+  {
+   "patch_id": "p75_1",
+   "turn_index": 75,
+   "patch_type": "decision",
+   "payload": "The agent will note that Mr. Nowak needs an arm to the entrance for walking assistance.",
+   "dependencies": [],
+   "entity": "Mr. Nowak",
+   "attribute": "need for walking assistance",
+   "value": "needs arm to the entrance",
+   "polarity": "must",
+   "speaker": "Agent",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [
+    "p73_2"
+   ],
+   "conflict_with": [],
+   "meta": {
+    "was": "pending confirmation",
+    "was_turn": 73
+   }
+  },
+  {
+   "patch_id": "p78_0",
+   "turn_index": 78,
+   "patch_type": "constraint",
+   "payload": "Mr. Nowak (Edward) states that he does not like being a burden.",
+   "dependencies": [],
+   "entity": "Mr. Nowak",
+   "attribute": "attitude towards being a burden",
+   "value": "dislikes being a burden",
+   "polarity": "neutral",
+   "speaker": "Patient",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p78_1",
+   "turn_index": 78,
+   "patch_type": "constraint",
+   "payload": "Mr. Nowak (Edward) finds it hard to accept that he now sits and watches his daughter fix everything instead of fixing it himself.",
+   "dependencies": [],
+   "entity": "Mr. Nowak",
+   "attribute": "emotional reaction to loss of independence",
+   "value": "hard to accept",
+   "polarity": "neutral",
+   "speaker": "Patient",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p80_0",
+   "turn_index": 80,
+   "patch_type": "constraint",
+   "payload": "Mr. Nowak's (Edward) grandson visits him on Sundays.",
+   "dependencies": [],
+   "entity": "Mr. Nowak",
+   "attribute": "grandson visit schedule",
+   "value": "Sundays",
+   "polarity": "neutral",
+   "speaker": "Patient",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p80_1",
+   "turn_index": 80,
+   "patch_type": "constraint",
+   "payload": "Mr. Nowak's (Edward) grandson is teaching him chess on a tablet.",
+   "dependencies": [],
+   "entity": "Mr. Nowak",
+   "attribute": "activity with grandson",
+   "value": "chess on tablet",
+   "polarity": "neutral",
+   "speaker": "Patient",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p80_2",
+   "turn_index": 80,
+   "patch_type": "constraint",
+   "payload": "Mr. Nowak (Edward) states that the time spent with his grandson is the best part of the week.",
+   "dependencies": [],
+   "entity": "Mr. Nowak",
+   "attribute": "preferred weekly activity",
+   "value": "time with grandson",
+   "polarity": "neutral",
+   "speaker": "Patient",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p82_0",
+   "turn_index": 82,
+   "patch_type": "slot",
+   "payload": "mr_nowak.preferred_social_activity = cards",
+   "dependencies": [],
+   "entity": "Mr. Nowak",
+   "attribute": "preferred social activity",
+   "value": "cards",
+   "polarity": "must",
+   "speaker": "Patient",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p82_1",
+   "turn_index": 82,
+   "patch_type": "constraint",
+   "payload": "Mr. Nowak (Edward) finds playing chess with his grandson humiliating.",
+   "dependencies": [],
+   "entity": "Mr. Nowak",
+   "attribute": "attitude towards chess with grandson",
+   "value": "humiliating",
+   "polarity": "must",
+   "speaker": "Patient",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p83_0",
+   "turn_index": 83,
+   "patch_type": "decision",
+   "payload": "The agent confirms that the nurse will call Mr. Nowak today regarding his weight gain, swelling, and night breathlessness.",
+   "dependencies": [],
+   "entity": "Mr. Nowak's health issues",
+   "attribute": "nurse call agenda",
+   "value": "weight gain, swelling, night breathlessness",
+   "polarity": "must",
+   "speaker": "Agent",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p83_1",
+   "turn_index": 83,
+   "patch_type": "decision",
+   "payload": "The agent confirms that the nurse will ask the doctor about moving the water pill administration to the morning.",
+   "dependencies": [
+    "p39_0"
+   ],
+   "entity": "diuretic (water pill)",
+   "attribute": "administration time change confirmation",
+   "value": "ask doctor about morning administration",
+   "polarity": "must",
+   "speaker": "Agent",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [
+    "p39_0"
+   ],
+   "conflict_with": [],
+   "meta": {
+    "was": "ask nurse to confirm with doctor",
+    "was_turn": 39
+   }
+  },
+  {
+   "patch_id": "p83_2",
+   "turn_index": 83,
+   "patch_type": "decision",
+   "payload": "The agent confirms that the bathroom grab bars will be installed this week.",
+   "dependencies": [
+    "p51_1"
+   ],
+   "entity": "bathroom safety equipment",
+   "attribute": "installation timeline",
+   "value": "this week",
+   "polarity": "must",
+   "speaker": "Agent",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p83_3",
+   "turn_index": 83,
+   "patch_type": "decision",
+   "payload": "The agent confirms that the echocardiogram is scheduled for next Wednesday with a quiet driver.",
+   "dependencies": [
+    "p63_0",
+    "p75_0"
+   ],
+   "entity": "echocardiogram",
+   "attribute": "scheduled time and transport",
+   "value": "next Wednesday with quiet driver",
+   "polarity": "must",
+   "speaker": "Agent",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p83_4",
+   "turn_index": 83,
+   "patch_type": "decision",
+   "payload": "The agent confirms that the cardiology visit is scheduled for Friday.",
+   "dependencies": [
+    "p65_1"
+   ],
+   "entity": "cardiology consultation",
+   "attribute": "scheduled time",
+   "value": "Friday",
+   "polarity": "must",
+   "speaker": "Agent",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p83_5",
+   "turn_index": 83,
+   "patch_type": "decision",
+   "payload": "The agent confirms that physiotherapy will continue and Mr. Nowak will try to do the full session.",
+   "dependencies": [
+    "p45_3"
+   ],
+   "entity": "Mr. Nowak",
+   "attribute": "physiotherapy plan",
+   "value": "continue and attempt full session",
+   "polarity": "must",
+   "speaker": "Agent",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p83_6",
+   "turn_index": 83,
+   "patch_type": "decision",
+   "payload": "The agent will look into arranging a card-playing volunteer for Mr. Nowak.",
+   "dependencies": [
+    "p82_0"
+   ],
+   "entity": "Mr. Nowak",
+   "attribute": "volunteer arrangement",
+   "value": "card-playing volunteer",
+   "polarity": "must",
+   "speaker": "Agent",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p86_0",
+   "turn_index": 86,
+   "patch_type": "decision",
+   "payload": "Mr. Nowak (Edward) wants to negotiate to have two pickles per week.",
+   "dependencies": [
+    "p11_5"
+   ],
+   "entity": "Mr. Nowak",
+   "attribute": "pickle consumption limit",
+   "value": "two per week",
+   "polarity": "must",
+   "speaker": "Patient",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p87_0",
+   "turn_index": 87,
+   "patch_type": "decision",
+   "payload": "The agent will discuss the pickle consumption limit with the nurse, suggesting a small portion once in a while.",
+   "dependencies": [
+    "p86_0"
+   ],
+   "entity": "Mr. Nowak's pickle consumption",
+   "attribute": "negotiation plan",
+   "value": "discuss with nurse",
+   "polarity": "must",
+   "speaker": "Agent",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p87_1",
+   "turn_index": 87,
+   "patch_type": "constraint",
+   "payload": "Mr. Nowak (Edward) must not hide food behind the bread box.",
+   "dependencies": [],
+   "entity": "Mr. Nowak",
+   "attribute": "hidden food location",
+   "value": "not behind the bread box",
+   "polarity": "must_not",
+   "speaker": "Agent",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [
+    "p11_5"
+   ],
+   "conflict_with": [],
+   "meta": {
+    "was": "pickles behind bread box",
+    "was_turn": 11
+   }
+  },
+  {
+   "patch_id": "p87_2",
+   "turn_index": 87,
+   "patch_type": "constraint",
+   "payload": "If Mr. Nowak's weight goes up more than 1 kg overnight, he must call the number on the card right away.",
+   "dependencies": [],
+   "entity": "Mr. Nowak",
+   "attribute": "emergency contact trigger (weight)",
+   "value": "weight gain > 1 kg overnight",
+   "polarity": "must",
+   "speaker": "Agent",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p87_3",
+   "turn_index": 87,
+   "patch_type": "constraint",
+   "payload": "If Mr. Nowak's breathlessness gets worse, he must call the number on the card right away.",
+   "dependencies": [],
+   "entity": "Mr. Nowak",
+   "attribute": "emergency contact trigger (breathlessness)",
+   "value": "worsening breathlessness",
+   "polarity": "must",
+   "speaker": "Agent",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  },
+  {
+   "patch_id": "p87_4",
+   "turn_index": 87,
+   "patch_type": "constraint",
+   "payload": "If Mr. Nowak cannot breathe, he must call emergency services.",
+   "dependencies": [],
+   "entity": "Mr. Nowak",
+   "attribute": "emergency contact trigger (inability to breathe)",
+   "value": "cannot breathe",
+   "polarity": "must",
+   "speaker": "Agent",
+   "status": "active",
+   "superseded_by": null,
+   "supersedes": [],
+   "conflict_with": [],
+   "meta": {}
+  }
+ ],
+ "turn_history": [
+  {
+   "turn_index": 0,
+   "role": "Agent",
+   "text": "Hello, this is Marta from the Home Care Support Program, calling for Mr. Nowak. Am I speaking with Edward?"
+  },
+  {
+   "turn_index": 1,
+   "role": "Caregiver",
+   "text": "Hi Marta, no, it's Julia, his daughter. Dad's in the other room. I picked up because he never hears the phone."
+  },
+  {
+   "turn_index": 2,
+   "role": "Agent",
+   "text": "Hi Julia, good to hear from you. I'm calling for our Friday check-in. How's he been doing this week?"
+  },
+  {
+   "turn_index": 3,
+   "role": "Caregiver",
+   "text": "Honestly? Mixed. Before I hand him over, I want to tell you a few things, because he'll downplay all of it."
+  },
+  {
+   "turn_index": 4,
+   "role": "Agent",
+   "text": "Please, go ahead. That's really helpful."
+  },
+  {
+   "turn_index": 5,
+   "role": "Caregiver",
+   "text": "So, the swelling in his ankles is back. Not terrible, but on Tuesday his socks left deep marks and he had trouble getting his shoes on. And he's been getting out of breath on the stairs to the bathroom. He says it's \"just age.\""
+  },
+  {
+   "turn_index": 6,
+   "role": "Agent",
+   "text": "Okay. Has he been weighing himself every morning like we discussed?"
+  },
+  {
+   "turn_index": 7,
+   "role": "Caregiver",
+   "text": "Most days. Monday he was 83.4 kilos, and this morning he was 85.1. I wrote it down on the sheet on the fridge."
+  },
+  {
+   "turn_index": 8,
+   "role": "Agent",
+   "text": "That's a gain of 1.7 kilos in four days. I'm going to flag that for the nurse today. Anything else?"
+  },
+  {
+   "turn_index": 9,
+   "role": "Caregiver",
+   "text": "He didn't sleep well Wednesday and Thursday. He's using two pillows now, and I found him in the armchair at 3 a.m. yesterday. And he skipped his evening pills on Wednesday. He said he forgot, but I think he was just tired of them."
+  },
+  {
+   "turn_index": 10,
+   "role": "Agent",
+   "text": "That's important, thank you for telling me. Did he have any dizziness, chest pain, or another fall?"
+  },
+  {
+   "turn_index": 11,
+   "role": "Caregiver",
+   "text": "No falls since the one two weeks ago. A bit dizzy when he stands up fast, but no chest pain. His appetite is okay. He's actually eating well, a bit too much salty stuff when I'm not looking. I found pickles hidden behind the bread box."
+  },
+  {
+   "turn_index": 12,
+   "role": "Agent",
+   "text": "(laughs) The classic. Okay, Julia, I'll talk to him now, and then maybe I can ask you a couple of logistics questions at the end."
+  },
+  {
+   "turn_index": 13,
+   "role": "Caregiver",
+   "text": "Sure. Hang on. Dad! It's the lady from the program! Come, sit down, take the phone. No, the other way up. There."
+  },
+  {
+   "turn_index": 14,
+   "role": "Patient",
+   "text": "Hello? Hello, who is it?"
+  },
+  {
+   "turn_index": 15,
+   "role": "Agent",
+   "text": "Hello, Mr. Nowak, it's Marta from the Home Care Support Program. How are you today?"
+  },
+  {
+   "turn_index": 16,
+   "role": "Patient",
+   "text": "Ah, Marta! The nice one. I'm fine, fine. Can't complain. Well, I can, but nobody listens."
+  },
+  {
+   "turn_index": 17,
+   "role": "Agent",
+   "text": "(laughs) I'm listening. Tell me how you're really feeling."
+  },
+  {
+   "turn_index": 18,
+   "role": "Patient",
+   "text": "Really? Like an old car. Starts slow in the morning, rattles a bit, but it gets me there."
+  },
+  {
+   "turn_index": 19,
+   "role": "Agent",
+   "text": "Julia mentioned your ankles are swollen again and you've been short of breath on the stairs. Is that how it feels to you?"
+  },
+  {
+   "turn_index": 20,
+   "role": "Patient",
+   "text": "Julia exaggerates. A little swelling, so what. The shoes are tight because I bought them in a hurry, not because of the swelling."
+  },
+  {
+   "turn_index": 21,
+   "role": "Agent",
+   "text": "Hmm. Julia said the socks left marks on Tuesday. When you press your finger on your shin, does it leave a dent?"
+  },
+  {
+   "turn_index": 22,
+   "role": "Patient",
+   "text": "...Let me check. (pause) Well. A small one. Not big."
+  },
+  {
+   "turn_index": 23,
+   "role": "Agent",
+   "text": "Okay, thank you for checking, that helps me. And the breathing? When you climb the stairs, do you have to stop?"
+  },
+  {
+   "turn_index": 24,
+   "role": "Patient",
+   "text": "I stop once, in the middle. To admire the wallpaper."
+  },
+  {
+   "turn_index": 25,
+   "role": "Agent",
+   "text": "(laughs) A very patient wallpaper admirer. How about at night, are you comfortable lying flat?"
+  },
+  {
+   "turn_index": 26,
+   "role": "Patient",
+   "text": "Not really. I put another pillow under my head. It's better. I fall asleep, then wake up and my chest feels tight, like somebody is sitting on it. Then I go to the armchair and it passes."
+  },
+  {
+   "turn_index": 27,
+   "role": "Agent",
+   "text": "That's something I'd like the nurse to hear about, Mr. Nowak. It isn't \"just age.\" It could mean fluid is building up again, and we can adjust your medication to help. Would it be okay if I asked her to call you today?"
+  },
+  {
+   "turn_index": 28,
+   "role": "Patient",
+   "text": "Do I have to go to hospital? Because I'm not going back there. The food was a crime."
+  },
+  {
+   "turn_index": 29,
+   "role": "Agent",
+   "text": "I can't promise anything yet, it depends on what the nurse and the doctor decide. But often it's just a dose change, and you stay home. That's exactly why it's good we caught it now and not next week."
+  },
+  {
+   "turn_index": 30,
+   "role": "Patient",
+   "text": "Fine. Fine. She can call."
+  },
+  {
+   "turn_index": 31,
+   "role": "Agent",
+   "text": "Thank you. Now, Julia said you missed your evening pills on Wednesday. What happened there?"
+  },
+  {
+   "turn_index": 32,
+   "role": "Patient",
+   "text": "I forgot. I fell asleep in front of the television. There was a documentary about whales."
+  },
+  {
+   "turn_index": 33,
+   "role": "Agent",
+   "text": "Whales are a strong competitor. Do you remember which pills those were?"
+  },
+  {
+   "turn_index": 34,
+   "role": "Patient",
+   "text": "The little white ones and the... the yellow one. The water one."
+  },
+  {
+   "turn_index": 35,
+   "role": "Agent",
+   "text": "The diuretic, yes, the water pill. That one especially matters with the swelling. Is it the taking-them-every-day part that bothers you, or something else, like side effects?"
+  },
+  {
+   "turn_index": 36,
+   "role": "Patient",
+   "text": "(pause) The water one. I'm in the bathroom all the time. If I take it in the evening, I'm up three times at night. It's humiliating, at my age, shuffling around in the dark."
+  },
+  {
+   "turn_index": 37,
+   "role": "Agent",
+   "text": "Thank you for telling me, that's a real issue, and it's fixable. Usually that pill is best taken in the morning. Who told you to take it in the evening?"
+  },
+  {
+   "turn_index": 38,
+   "role": "Patient",
+   "text": "The hospital. Or maybe I just got used to it."
+  },
+  {
+   "turn_index": 39,
+   "role": "Agent",
+   "text": "Let's ask the nurse to confirm with your doctor, and I'm fairly sure we can move it to the morning. That might help your nights, and your fall risk too. Would you like that?"
+  },
+  {
+   "turn_index": 40,
+   "role": "Patient",
+   "text": "I'd like that very much. Write it down. Julia, write it down!"
+  },
+  {
+   "turn_index": 41,
+   "role": "Caregiver",
+   "text": "(from further away) I'm writing, Dad!"
+  },
+  {
+   "turn_index": 42,
+   "role": "Agent",
+   "text": "Good. Let's talk about last week more broadly. How did the physiotherapy go? You had two sessions, I think."
+  },
+  {
+   "turn_index": 43,
+   "role": "Patient",
+   "text": "One and a half. Monday was good. The young man, Kuba, he made me walk up and down with a cane. I'm not fond of the cane. It makes me look like a professor."
+  },
+  {
+   "turn_index": 44,
+   "role": "Agent",
+   "text": "You'd make a distinguished professor. And the half?"
+  },
+  {
+   "turn_index": 45,
+   "role": "Patient",
+   "text": "Thursday I was too tired. I stopped after twenty minutes and he let me go. He said we'll do more next week."
+  },
+  {
+   "turn_index": 46,
+   "role": "Agent",
+   "text": "That's reasonable. Did your balance feel better after Monday?"
+  },
+  {
+   "turn_index": 47,
+   "role": "Patient",
+   "text": "A little. I don't wobble so much in the kitchen. But the bathroom floor is slippery. I almost slid on Sunday."
+  },
+  {
+   "turn_index": 48,
+   "role": "Agent",
+   "text": "Almost? You didn't fall?"
+  },
+  {
+   "turn_index": 49,
+   "role": "Patient",
+   "text": "I grabbed the towel rail."
+  },
+  {
+   "turn_index": 50,
+   "role": "Agent",
+   "text": "Okay. That tells me the bathroom needs attention. Have the grab bars and the non-slip mat been installed yet?"
+  },
+  {
+   "turn_index": 51,
+   "role": "Patient",
+   "text": "Julia's husband said he'd do it. He has a drill. He's been saying it for three weeks."
+  },
+  {
+   "turn_index": 52,
+   "role": "Agent",
+   "text": "(laughs) I'll let Julia know it's urgent, and if it doesn't happen by Monday, our program can send someone. We have a small home-safety service."
+  },
+  {
+   "turn_index": 53,
+   "role": "Patient",
+   "text": "Don't tell him that. He'll be offended. Tell Julia to tell him I said it's urgent."
+  },
+  {
+   "turn_index": 54,
+   "role": "Agent",
+   "text": "Diplomatic. I'll do that. Now, blood sugar. Are you still measuring in the mornings?"
+  },
+  {
+   "turn_index": 55,
+   "role": "Patient",
+   "text": "Every morning. Julia sees to it. It was 7.9 on Monday, 8.6 on Wednesday... what was today? Julia?"
+  },
+  {
+   "turn_index": 56,
+   "role": "Caregiver",
+   "text": "(from further away) 9.1, Dad. And Thursday was 10.2 after the visit with Uncle Staszek, the one with the cake."
+  },
+  {
+   "turn_index": 57,
+   "role": "Patient",
+   "text": "It was a small cake."
+  },
+  {
+   "turn_index": 58,
+   "role": "Caregiver",
+   "text": "It was a third of a cake, Dad."
+  },
+  {
+   "turn_index": 59,
+   "role": "Agent",
+   "text": "(laughs) Okay, that explains Thursday. I'll note those readings. Mr. Nowak, are you feeling any extra thirst, blurry vision, anything unusual?"
+  },
+  {
+   "turn_index": 60,
+   "role": "Patient",
+   "text": "The vision, actually. Left eye. Everything is a bit foggy, like looking through a dirty window. But that's the cataract, they told me."
+  },
+  {
+   "turn_index": 61,
+   "role": "Agent",
+   "text": "Right, and that connects to the future appointments. Let's go through what's coming up. Do you have your calendar?"
+  },
+  {
+   "turn_index": 62,
+   "role": "Patient",
+   "text": "Julia has the calendar. I have the memory of an elephant, but only for things from 1985."
+  },
+  {
+   "turn_index": 63,
+   "role": "Agent",
+   "text": "Then let me read it to you and Julia can correct me. First, the echocardiogram, the heart ultrasound, is scheduled for next Wednesday at 10:30. It's the one that checks how well your heart is pumping. It's painless, you just lie there while they move a probe over your chest. It takes about forty minutes."
+  },
+  {
+   "turn_index": 64,
+   "role": "Patient",
+   "text": "Cold gel. I remember. Last time they didn't warm it up."
+  },
+  {
+   "turn_index": 65,
+   "role": "Agent",
+   "text": "I'll mention that to them. Next, the cardiology consultation with Dr. Wiśniewska, two days after that, on Friday. She'll review the echo and probably adjust your medication."
+  },
+  {
+   "turn_index": 66,
+   "role": "Patient",
+   "text": "I like her. She doesn't talk to me like I'm a child."
+  },
+  {
+   "turn_index": 67,
+   "role": "Agent",
+   "text": "Good. Then the cataract surgery. The date is still the 24th of next month, left eye first. Before that, you need a pre-operative check-up with the eye clinic, and they'll want a note from your cardiologist that your heart is stable enough for the procedure."
+  },
+  {
+   "turn_index": 68,
+   "role": "Patient",
+   "text": "And if the heart isn't \"stable\"?"
+  },
+  {
+   "turn_index": 69,
+   "role": "Agent",
+   "text": "Then they might postpone it a bit, until your fluid is under control. That's another reason to take the water pill properly. It's not just about the swelling. It's also about getting your eye done on time."
+  },
+  {
+   "turn_index": 70,
+   "role": "Patient",
+   "text": "Hm. That's a better argument than \"because I said so.\""
+  },
+  {
+   "turn_index": 71,
+   "role": "Agent",
+   "text": "(laughs) I'll use it more often. One more thing: since it's a day procedure, you'll need someone with you. Julia, can she take that day off?"
+  },
+  {
+   "turn_index": 72,
+   "role": "Caregiver",
+   "text": "I already asked my boss, it's fine. But I could use help with transport for the echo. I work that morning and can't leave."
+  },
+  {
+   "turn_index": 73,
+   "role": "Agent",
+   "text": "That we can organize. We have a transport service for medical visits. Mr. Nowak, would you be comfortable going with a driver, and would you need someone to walk you in?"
+  },
+  {
+   "turn_index": 74,
+   "role": "Patient",
+   "text": "A driver is fine. But please not the one who talks about politics the whole way. Last time I wanted to jump out at the traffic lights."
+  },
+  {
+   "turn_index": 75,
+   "role": "Agent",
+   "text": "(laughs) I'll request a quiet one. I'll write \"prefers quiet driver, needs arm to the entrance.\""
+  },
+  {
+   "turn_index": 76,
+   "role": "Patient",
+   "text": "Excellent. You should be a minister."
+  },
+  {
+   "turn_index": 77,
+   "role": "Agent",
+   "text": "Last topic before I let you go. Mr. Nowak, how have you been in yourself, your mood? You've had a lot of changes lately, the fall, being home more, less independence."
+  },
+  {
+   "turn_index": 78,
+   "role": "Patient",
+   "text": "(pause) It's... hard sometimes. I used to fix everything. Now I sit and watch my daughter fix everything. I don't like being a burden."
+  },
+  {
+   "turn_index": 79,
+   "role": "Agent",
+   "text": "You're not a burden, though I understand why it feels that way. Thank you for saying it. Is there anything that makes the days feel better?"
+  },
+  {
+   "turn_index": 80,
+   "role": "Patient",
+   "text": "My grandson comes on Sundays. He's teaching me chess on the tablet. He beats me and laughs. It's the best part of the week."
+  },
+  {
+   "turn_index": 81,
+   "role": "Agent",
+   "text": "That sounds wonderful. And would you like me to ask whether the program's volunteer could visit once a week, just to chat or play cards? Some people find it nice, others don't. No pressure."
+  },
+  {
+   "turn_index": 82,
+   "role": "Patient",
+   "text": "Cards, yes. Not chess. I have enough humiliation from the child."
+  },
+  {
+   "turn_index": 83,
+   "role": "Agent",
+   "text": "Cards it is. Okay, let me summarize so we're all on the same page. Today, the nurse calls you about the weight gain, the swelling, and the night breathlessness, and asks the doctor about moving the water pill to the morning. This week, the bathroom grab bars get installed. Next Wednesday, the echo with a quiet driver. Friday, the cardiology visit. Physiotherapy continues, and you'll try to do the full session. And I'll look into a card-playing volunteer. Did I miss anything?"
+  },
+  {
+   "turn_index": 84,
+   "role": "Patient",
+   "text": "The pickles."
+  },
+  {
+   "turn_index": 85,
+   "role": "Agent",
+   "text": "(laughs) Ah. The pickles. What about them?"
+  },
+  {
+   "turn_index": 86,
+   "role": "Patient",
+   "text": "Julia found them. I'd like to negotiate. Two a week."
+  },
+  {
+   "turn_index": 87,
+   "role": "Agent",
+   "text": "Let's discuss that with the nurse, maybe a small portion once in a while, but not behind the bread box. And if your weight goes up more than a kilo overnight, or the breathlessness gets worse, call the number on the card right away, or emergency services if you can't breathe. Okay?"
+  },
+  {
+   "turn_index": 88,
+   "role": "Patient",
+   "text": "Okay, okay. You're like my late wife."
+  },
+  {
+   "turn_index": 89,
+   "role": "Agent",
+   "text": "I'll take that as a compliment. Could you put Julia back on for a minute?"
+  },
+  {
+   "turn_index": 90,
+   "role": "Patient",
+   "text": "Julia! She wants you. Take the phone. I'm going to find my glasses."
+  },
+  {
+   "turn_index": 91,
+   "role": "Caregiver",
+   "text": "I'm here. That went better than usual. He actually admitted the night thing."
+  },
+  {
+   "turn_index": 92,
+   "role": "Agent",
+   "text": "He did, and he told me the water pill wakes him up, which explains a lot. Could you send me the weight sheet photo later today, and I'll have the nurse call within the hour?"
+  },
+  {
+   "turn_index": 93,
+   "role": "Caregiver",
+   "text": "Sure. And thanks, Marta. Really."
+  },
+  {
+   "turn_index": 94,
+   "role": "Agent",
+   "text": "Of course. Take care, Julia. Talk next Friday, or sooner if anything changes."
+  },
+  {
+   "turn_index": 95,
+   "role": "Caregiver",
+   "text": "Will do. Bye!"
+  }
+ ],
+ "failed_turns": [],
+ "counters": {
+  "conversation_tokens": 2651,
+  "llm_calls": 96,
+  "llm_errors": 0,
+  "prompt_tokens": 190254,
+  "completion_tokens": 14240,
+  "budget_expansions": 0
+ }
+}

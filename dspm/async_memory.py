@@ -1,277 +1,242 @@
-# dspm/async_memory.py - AsyncDSPMMemory (v0.6.4)
-#
-# Concurrent batch extraction with auto sync/async client support.
-#
-# v0.6.4 fix: detects whether llm_client.chat.completions.create is a
-# coroutine (AsyncOpenAI) or a regular function (sync OpenAI). Sync clients
-# are auto-wrapped with asyncio.to_thread so the call still runs concurrently
-# across turns without raising
-#   "TypeError: object ChatCompletion can't be used in 'await' expression"
-#
-# 2-pass design:
-#   Pass 1: extract patches from every turn concurrently (semaphore-bounded)
-#   Pass 2: merge patches sequentially into memory (order-sensitive within slot_key)
-#
-# API mirrors DSPMMemory so callers can swap mem <-> amem with minimal change.
+"""AsyncDSPMMemory: DSPMMemory plus asyncio extraction (single turns and concurrent batches)."""
+from __future__ import annotations
 
 import asyncio
-import logging
-import math
-from typing import List, Optional
+from typing import Any, Dict, Iterable, List, Optional, Tuple, Union
 
-from .patch     import SemanticPatch, count_tokens
-from .engine    import DSPMEngine, CRITICAL_TYPES, BudgetTooSmallError
-from .extractor import extract_patches, merge_into_memory, ExtractionError
-from .client    import FatalBackendError
-
-logger = logging.getLogger(__name__)
+from .errors import BackendError, BatchExtractionError, ExtractionError
+from .extractor import DEFAULT_MAX_TOKENS, aextract_turn, aextract_turns
+from .memory import (DEFAULT_BATCH_CHARS, DEFAULT_BATCH_TURNS, DSPMMemory, TurnLike, _normalize_turns,
+                     plan_batches)
+from .patch import SemanticPatch
+from .transcript import parse_transcript
 
 
-def _is_async_client(client) -> bool:
-    """Return True if client.chat.completions.create is a coroutine function."""
-    try:
-        import inspect
-        create = client.chat.completions.create
-        return inspect.iscoroutinefunction(create)
-    except Exception:
-        return False
+class AsyncDSPMMemory(DSPMMemory):
+    """Async variant of :class:`DSPMMemory`.
 
+    * ``await mem.add_turn_async(role, text)`` - one turn, with the up-to-date memory.
+    * ``await mem.async_add_turns_batch(turns)`` - many turns extracted concurrently
+      (bounded by ``max_concurrency``) and merged in turn order.  Turn indices
+      continue from earlier batches.  Each turn sees the memory as it was when the
+      batch started plus the raw text of the turns just before it; with
+      ``max_concurrency=1`` turns are processed one after another, each seeing
+      everything extracted before it (most accurate revision tracking).
+    * Async SDK clients (``AsyncOpenAI``, ``AsyncGroq``) are awaited natively;
+      sync clients run in worker threads.
 
-class _AsyncShim:
-    """Wraps any OpenAI-compatible client so .chat(**kw) is always SYNC.
-
-    extract_patches is a sync function — it calls llm_client.chat(**kw) and
-    expects a ChatCompletion object back, not a coroutine. So _AsyncShim.chat
-    must be a regular sync method.
-
-    If the underlying client is sync (openai.OpenAI), call create() directly.
-    If the underlying client is async (openai.AsyncOpenAI), we're running
-    inside asyncio.to_thread (no running event loop in this thread), so we
-    create a new loop via asyncio.run() and block on the async create().
+    All synchronous methods of :class:`DSPMMemory` remain available.
     """
-    def __init__(self, client, model: str):
-        self._client  = client
-        self._model   = model
-        self._async   = _is_async_client(client)
-        self.n_calls  = 0
-        self.n_errors = 0
 
-    def chat(self, **kwargs):
-        kwargs["model"] = self._model
-        self.n_calls += 1
-        try:
-            if self._async:
-                # We're in a worker thread (via asyncio.to_thread) with no
-                # running event loop. asyncio.run() creates one, runs the
-                # coroutine, and closes it. Blocks until done.
-                resp = asyncio.run(self._client.chat.completions.create(**kwargs))
-            else:
-                resp = self._client.chat.completions.create(**kwargs)
-        except Exception as e:
-            self.n_errors += 1
-            status = getattr(e, "status_code", None)
-            if status in (400, 401, 403, 404):
-                raise FatalBackendError(f"HTTP {status}: {str(e)[:200]}") from e
-            raise
-
-        content = (resp.choices[0].message.content or "").strip()
-        if not content:
-            new_max = int(kwargs.get("max_tokens", 256)) * 2
-            kwargs["max_tokens"] = new_max
-            self.n_calls += 1
-            try:
-                if self._async:
-                    resp = asyncio.run(self._client.chat.completions.create(**kwargs))
-                else:
-                    resp = self._client.chat.completions.create(**kwargs)
-            except Exception as e:
-                self.n_errors += 1
-                status = getattr(e, "status_code", None)
-                if status in (400, 401, 403, 404):
-                    raise FatalBackendError(f"HTTP {status}: {str(e)[:200]}") from e
-                raise
-            content = (resp.choices[0].message.content or "").strip()
-            if not content:
-                raise RuntimeError("LLM returned empty content after max_tokens retry")
-        return resp
-
-
-class AsyncDSPMMemory:
-    """Async batch-extraction wrapper around DSPMEngine.
-
-    Constructor:
-        budget           - token budget for compressed context
-        llm_client       - OpenAI-compatible client (sync OR async). Auto-detected.
-        model            - model name to pass to create()
-        max_concurrency  - semaphore bound for concurrent extraction (default 10)
-        on_budget_too_small - "raise" (default) | "expand"
-        ctx_window, response_reserve, max_extraction_tokens - same as DSPMMemory
-    """
-    def __init__(self, budget: int = 400, llm_client=None, model: str = "gpt-4o-mini",
-                 max_concurrency: int = 10,
-                 on_budget_too_small: str = "raise",
+    def __init__(self, budget: Union[int, str] = 400, llm_client: Any = None, model: Optional[str] = None,
+                 max_concurrency: int = 4, on_budget_too_small: str = "raise",
                  ctx_window: int = 128_000, response_reserve: int = 4_000,
-                 max_extraction_tokens: int = 4000):
-        if llm_client is None:
-            raise RuntimeError("AsyncDSPMMemory needs an llm_client")
-        if on_budget_too_small not in ("raise", "expand"):
-            raise ValueError(
-                f"on_budget_too_small must be 'raise' or 'expand', got {on_budget_too_small!r}"
-            )
-        self.budget        = budget
-        self._llm_client   = llm_client
-        self._model        = model
-        self._max_conc     = max(1, int(max_concurrency))
-        self._on_budget_too_small = on_budget_too_small
-        self._ctx_window   = ctx_window
-        self._response_reserve = response_reserve
-        self._max_extraction_tokens = max_extraction_tokens
+                 max_extraction_tokens: int = DEFAULT_MAX_TOKENS, **kwargs: Any):
+        super().__init__(budget, llm_client, model, max_extraction_tokens, ctx_window, response_reserve,
+                         on_budget_too_small, **kwargs)
+        self._max_conc = max(1, int(max_concurrency))
 
-        self._memory       = []
-        self._deleted_patches = []
-        self._turn_index   = 0
-        self._conversation_tokens = 0
-        self._patch_tokens = 0
-        self._llm_calls    = 0
-        self._llm_errors   = 0
-        self._error_log    = []
-        self._last_selected = []
-        self._context_tokens = 0
-        self._budget_expansions = 0
-        self._engine       = DSPMEngine(budget=budget)
+    async def _aget_client(self) -> Any:
+        if self._client is None and self._raw_client is None:
+            return await asyncio.to_thread(self._get_client)   # make_client may do network I/O
+        return self._get_client()
 
-    # ── public API ────────────────────────────────────────────────
-    async def async_add_turns_batch(self, turns) -> List[SemanticPatch]:
-        """Pass 1: extract patches from every turn concurrently.
-        Pass 2: merge sequentially into memory.
-        Returns the list of all patches added this call.
+    async def add_turn_async(self, role: str, text: str) -> List[SemanticPatch]:
+        """Async version of :meth:`DSPMMemory.add_turn`."""
+        role = (role or "user").strip() or "user"
+        if text is None or not str(text).strip():
+            with self._lock:
+                self._error_log.append({"type": "empty_turn_skipped", "turn_index": self._next_turn})
+            return []
+        text = str(text)
+        client = await self._aget_client()
+        turn_index, snapshot, recent = self._begin_turn(role, text)
+        log: list = []
+        try:
+            res = await aextract_turn(text, turn_index, client,
+                                      **self._extract_kwargs(role, snapshot, recent, log))
+        except (ExtractionError, BackendError) as exc:
+            with self._lock:
+                self._error_log.extend(log)
+                self._record_failure(turn_index, role, text, exc)
+            if self._on_extraction_error == "raise":
+                raise
+            return []
+        with self._lock:
+            return self._commit(res, log)
+
+    async def async_add_turns_batch(self, turns: Iterable[TurnLike], on_error: str = "raise") -> List[SemanticPatch]:
+        """Extract many turns concurrently and merge them in turn order.
+
+        Returns the patches stored.  If some turns fail, the successful ones are
+        merged first; then :class:`BatchExtractionError` is raised (``on_error="raise"``,
+        default) or the failures are only recorded (``on_error="skip"``).  Failed
+        turns are listed in :attr:`failed_turns` and can be retried with
+        :meth:`retry_failed_turns_async`.
         """
-        sem = asyncio.Semaphore(self._max_conc)
+        if on_error not in ("raise", "skip"):
+            raise ValueError("on_error must be 'raise' or 'skip'")
+        items = [(r, t) for r, t in _normalize_turns(turns)]
+        items = [((r or "user").strip() or "user", t) for r, t in items if t and t.strip()]
+        if not items:
+            return []
+        client = await self._aget_client()
 
-        async def extract_one(idx, role_text):
-            role, text = role_text
-            shim = _AsyncShim(self._llm_client, self._model)
+        if self._max_conc == 1:
+            added: List[SemanticPatch] = []
+            failed: List[dict] = []
+            for role, text in items:
+                try:
+                    added.extend(await self._add_turn_recorded(client, role, text))
+                except (ExtractionError, BackendError) as exc:
+                    failed.append(self._failure_dict(exc, role, text))
+            return self._finish_batch(added, failed, len(items), on_error)
+
+        with self._lock:
+            start = self._next_turn
+            self._next_turn += len(items)
+            prior = self._recent_before(start)
+            snapshot = list(self._memory)
+            for i, (role, text) in enumerate(items):
+                self._record_turn(start + i, role, text)
+        sem = asyncio.Semaphore(self._max_conc)
+        own = [(start + i, role, text) for i, (role, text) in enumerate(items)]
+
+        async def one(i: int) -> Tuple[int, Any, list]:
+            idx, role, text = own[i]
+            recent = (prior + own[:i])[-self._recent_turns:] if self._recent_turns else []
+            log: list = []
             async with sem:
                 try:
-                    patches = await asyncio.to_thread(
-                        extract_patches,
-                        turn_text=text,
-                        turn_index=idx,
-                        llm_client=shim,
-                        recent_context="",
-                        dialogue_name="dspm_async",
-                        max_tokens=self._max_extraction_tokens,
-                    )
-                except ExtractionError as e:
-                    logger.warning("async extract turn %d failed: %s", idx, e)
-                    self._error_log.append({"turn": idx, "error": str(e)})
-                    return idx, []
-                except FatalBackendError as e:
-                    logger.error("async extract turn %d FATAL: %s", idx, e)
-                    self._error_log.append({"turn": idx, "fatal": str(e)})
-                    return idx, []
-                except Exception as e:
-                    logger.warning("async extract turn %d: %s: %s",
-                                   idx, type(e).__name__, str(e)[:120])
-                    self._error_log.append({"turn": idx,
-                                            "error": f"{type(e).__name__}: {e}"})
-                    return idx, []
-            self._llm_calls += shim.n_calls
-            self._llm_errors += shim.n_errors
-            return idx, patches
+                    res = await aextract_turn(text, idx, client,
+                                              **self._extract_kwargs(role, snapshot, recent, log))
+                except (ExtractionError, BackendError) as exc:
+                    return i, exc, log
+            return i, res, log
 
-        print(f"  Extracting {len(turns)} turns concurrently "
-              f"(max_concurrency={self._max_conc})...", flush=True)
-        results = await asyncio.gather(
-            *[extract_one(i, t) for i, t in enumerate(turns)]
-        )
+        results = await asyncio.gather(*(one(i) for i in range(len(own))), return_exceptions=True)
+        added = []
+        failed = []
+        unexpected: Optional[BaseException] = None
+        with self._lock:
+            ordered = []
+            for pos, r in enumerate(results):
+                if isinstance(r, BaseException):        # a bug or cancellation, not a provider error
+                    unexpected = unexpected or r
+                    idx, role, text = own[pos]
+                    self._record_failure(idx, role, text, r)
+                    failed.append({"turn_index": idx, "role": role, "text": text,
+                                   "error_type": type(r).__name__, "error": str(r)[:500]})
+                    continue
+                ordered.append(r)
+            for i, outcome, log in sorted(ordered, key=lambda r: r[0]):
+                idx, role, text = own[i]
+                if isinstance(outcome, BaseException):
+                    self._error_log.extend(log)
+                    rec = self._record_failure(idx, role, text, outcome)
+                    failed.append({"turn_index": idx, "role": role, "text": text,
+                                   "error_type": rec["error_type"], "error": rec["error"]})
+                    continue
+                added.extend(self._commit(outcome, log))
+        if unexpected is not None:
+            raise unexpected
+        return self._finish_batch(added, failed, len(items), on_error)
 
-        # Pass 2: sequential merge, turn-index order
-        all_new = []
-        for idx, patches in sorted(results, key=lambda r: r[0]):
-            for p in patches:
-                all_new.append(p)
-            merge_into_memory(self._memory, patches)
-            self._turn_index = max(self._turn_index, idx + 1)
-        self._patch_tokens = sum(p.token_cost for p in self._memory)
-        return all_new
-
-    def get_context(self, query: str = "") -> str:
-        """Compress memory into the context string under budget. Sync call."""
-        q = query or "summarise"
-        for attempt in (1, 2, 3):
+    async def add_turns_async(self, turns: Iterable[TurnLike], *, batch_turns: int = DEFAULT_BATCH_TURNS,
+                              batch_chars: int = DEFAULT_BATCH_CHARS) -> List[SemanticPatch]:
+        """Async :meth:`DSPMMemory.add_turns` with batching: up to ``batch_turns`` turns per call,
+        batches one after another (each sees the memory of the batches before it)."""
+        if batch_turns <= 1:
+            stored: List[SemanticPatch] = []
+            for role, text in _normalize_turns(turns):
+                stored.extend(await self.add_turn_async(role, text))
+            return stored
+        items = self._clean_turns(turns)
+        if not items:
+            return []
+        client = await self._aget_client()
+        stored = []
+        for batch in plan_batches(items, batch_turns, batch_chars, self._max_turn_chars):
+            own, snapshot, recent = self._begin_batch(batch)
+            log: list = []
             try:
-                selected, _ = self._engine.compress(self._memory, q,
-                                                    self._turn_index - 1)
-                break
-            except BudgetTooSmallError:
-                if self._on_budget_too_small != "expand" or attempt == 3:
+                res = await aextract_turns(own, client, **self._batch_kwargs(own, snapshot, recent, log))
+            except (ExtractionError, BackendError) as exc:
+                with self._lock:
+                    self._error_log.extend(log)
+                    self._record_batch_failure(own, exc)
+                if self._on_extraction_error == "raise":
                     raise
-                n_crit = sum(1 for p in self._memory
-                             if p.patch_type in CRITICAL_TYPES)
-                floor = DSPMEngine.min_budget_for_crr(max(n_crit, 1))
-                factor = 1.2 if attempt == 1 else 2.0
-                new_budget = max(self.budget + 1, int(math.ceil(floor * factor)))
-                logger.warning(
-                    "AsyncDSPMMemory budget %d below CRR floor (%d for %d criticals) "
-                    "— auto-expanded to %d",
-                    self.budget, floor, n_crit, new_budget,
-                )
-                self.budget = new_budget
-                self._engine.budget = new_budget
-                self._budget_expansions += 1
+                continue
+            with self._lock:
+                stored.extend(self._commit(res, log))
+        return stored
 
-        self._last_selected = selected
-        self._context_tokens = sum(p.token_cost for p in selected)
-        return self._engine.build_context(selected)
+    async def async_add_transcript(self, text: str, *, speakers: Optional[Iterable[str]] = None,
+                                   roles: Optional[Dict[str, str]] = None, batch_turns: int = DEFAULT_BATCH_TURNS,
+                                   batch_chars: int = DEFAULT_BATCH_CHARS,
+                                   on_error: str = "raise") -> List[SemanticPatch]:
+        """Async :meth:`DSPMMemory.add_transcript`.  With ``batch_turns > 1`` (default 8) turns are
+        extracted in batches, one batch after another; with ``batch_turns=1`` through
+        :meth:`async_add_turns_batch` (one call per turn, concurrent up to ``max_concurrency``)."""
+        turns = parse_transcript(text, speakers=speakers, roles=roles)
+        if batch_turns > 1:
+            return await self.add_turns_async(turns, batch_turns=batch_turns, batch_chars=batch_chars)
+        return await self.async_add_turns_batch(turns, on_error=on_error)
 
-    # ── properties mirroring DSPMMemory ────────────────────────────
-    @property
-    def all_patches(self) -> List[SemanticPatch]:
-        return list(self._memory)
+    async def _add_turn_recorded(self, client: Any, role: str, text: str) -> List[SemanticPatch]:
+        turn_index, snapshot, recent = self._begin_turn(role, text)
+        log: list = []
+        try:
+            res = await aextract_turn(text, turn_index, client,
+                                      **self._extract_kwargs(role, snapshot, recent, log))
+        except (ExtractionError, BackendError) as exc:
+            with self._lock:
+                self._error_log.extend(log)
+                self._record_failure(turn_index, role, text, exc)
+            exc.dspm_turn_index = turn_index  # type: ignore[attr-defined]
+            raise
+        with self._lock:
+            return self._commit(res, log)
 
-    @property
-    def critical_patches(self) -> List[SemanticPatch]:
-        return [p for p in self._memory if p.patch_type in CRITICAL_TYPES]
+    @staticmethod
+    def _failure_dict(exc: BaseException, role: str, text: str) -> dict:
+        return {"turn_index": getattr(exc, "dspm_turn_index", getattr(exc, "turn_index", None)),
+                "role": role, "text": text, "error_type": type(exc).__name__, "error": str(exc)[:500]}
 
-    @property
-    def error_log(self) -> list:
-        return self._error_log
+    @staticmethod
+    def _finish_batch(added: List[SemanticPatch], failed: List[dict], total: int,
+                      on_error: str) -> List[SemanticPatch]:
+        if failed and on_error == "raise":
+            raise BatchExtractionError(
+                f"{len(failed)} of {total} turn(s) failed; the other turns were merged. "
+                f"Retry with retry_failed_turns_async().", failed=failed, added=added)
+        return added
 
-    @property
-    def stats(self) -> dict:
-        critical_total    = sum(1 for p in self._memory
-                                if p.patch_type in {"constraint", "decision"})
-        critical_selected = sum(1 for p in self._last_selected
-                                if p.patch_type in {"constraint", "decision"})
-        crr = 100.0
-        if self._last_selected:
-            crr = (critical_selected / critical_total * 100
-                   if critical_total > 0 else 0.0)
-        trr = 0.0
-        if self._conversation_tokens > 0:
-            trr = round((1 - self._context_tokens / self._conversation_tokens) * 100, 1)
-        return {
-            "turns": self._turn_index,
-            "total_patches": len(self._memory),
-            "critical_total": critical_total,
-            "critical_selected": critical_selected,
-            "crr": round(crr, 1),
-            "trr_by_conversation": trr,
-            "budget": self.budget,
-            "conversation_tokens": self._conversation_tokens,
-            "patch_tokens": self._patch_tokens,
-            "context_tokens": self._context_tokens,
-            "context_built": len(self._last_selected) > 0,
-            "llm_calls": self._llm_calls,
-            "llm_errors": self._llm_errors,
-            "budget_expansions": self._budget_expansions,
-            "required_budget": DSPMEngine.min_budget_for_crr(max(critical_total, 1)),
-        }
-
-    def reset(self):
-        self._memory = []
-        self._turn_index = 0
-        self._last_selected = []
-        self._error_log = []
-        self._budget_expansions = 0
+    async def retry_failed_turns_async(self) -> List[SemanticPatch]:
+        """Re-extract failed turns one by one (each sees the current memory)."""
+        with self._lock:
+            pending = sorted(self._failed, key=lambda f: f["turn_index"])
+        if not pending:
+            return []
+        client = await self._aget_client()
+        added: List[SemanticPatch] = []
+        for f in pending:
+            with self._lock:
+                snapshot = list(self._memory)
+                recent = self._recent_before(f["turn_index"])
+            log: list = []
+            try:
+                res = await aextract_turn(f["text"], f["turn_index"], client,
+                                          **self._extract_kwargs(f["role"], snapshot, recent, log))
+            except (ExtractionError, BackendError) as exc:
+                with self._lock:
+                    self._error_log.extend(log)
+                    self._record_failure(f["turn_index"], f["role"], f["text"], exc)
+                if self._on_extraction_error == "raise":
+                    raise
+                continue
+            with self._lock:
+                self._failed = [x for x in self._failed if x["turn_index"] != f["turn_index"]]
+                added.extend(self._commit(res, log))
+        return added

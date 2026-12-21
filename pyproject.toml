@@ -1,52 +1,39 @@
 [build-system]
-requires      = ["setuptools>=68", "wheel"]
+requires      = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name        = "dspm-memory"
-version     = "0.6.5"
-description = "Dynamic Semantic Patch Memory -- token-budget compression for long-context LLM conversations with universal CPI=100% guarantee, sync + async, batch + streaming, adaptive budget allocation"
+version     = "0.11.0"
+description = "Dynamic Semantic Patch Memory: typed, revision-aware conversation memory for LLMs under a hard token budget. Zero required dependencies; Groq, OpenRouter, OpenAI and any OpenAI-compatible API."
 readme      = "README.md"
 license     = { text = "MIT" }
 authors     = [{ name = "Dhruv Dubey", email = "dhruvdubey1311@gmail.com" }]
-keywords    = ["llm", "memory", "compression", "context", "nlp", "ai", "crr", "async", "batch"]
+keywords    = ["llm", "memory", "context", "compression", "token-budget", "groq", "openrouter", "async"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
     "Intended Audience :: Science/Research",
     "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.9",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
 ]
 requires-python = ">=3.9"
-dependencies = [
-    "openai>=1.0.0",
-    "tiktoken>=0.5.0",
-    "numpy>=1.24.0",
-]
+dependencies = []
 
 [project.optional-dependencies]
-embeddings = [
-    "sentence-transformers>=2.2.0",
-    "scikit-learn>=1.0.0",
-    "scipy>=1.10.0",
-]
-nlp = ["spacy>=3.5.0"]
-groq = ["groq>=0.4.0"]
-async = ["aiohttp>=3.8.0"]
-full = [
-    "sentence-transformers>=2.2.0",
-    "scikit-learn>=1.0.0",
-    "scipy>=1.10.0",
-    "spacy>=3.5.0",
-    "groq>=0.4.0",
-    "aiohttp>=3.8.0",
-]
-dev = ["pytest>=7.0", "pytest-asyncio>=0.21"]
+tiktoken = ["tiktoken>=0.5.0"]   # exact cl100k token counts (otherwise a built-in estimator is used)
+openai   = ["openai>=1.0.0"]     # only if you want to pass an OpenAI SDK client yourself
+groq     = ["groq>=0.4.0"]       # only if you want to pass a Groq SDK client yourself
+
+[project.scripts]
+dspm = "dspm.cli:main"
 
 [project.urls]
 Homepage      = "https://dspm-nine.vercel.app"
@@ -55,5 +42,8 @@ Documentation = "https://github.com/zatchbell1311-wq/Kernl#readme"
 Paper         = "https://doi.org/10.5281/zenodo.19438636"
 
 [tool.setuptools.packages.find]
-where = ["."]
+where   = ["."]
 include = ["dspm*"]
+
+[tool.setuptools.package-data]
+dspm = ["py.typed"]
