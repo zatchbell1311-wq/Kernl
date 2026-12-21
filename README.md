@@ -1,4 +1,4 @@
-# dspm-memory 0.11.0
+# dspm-memory 0.11.1
 
 **Dynamic Semantic Patch Memory:** conversation memory for LLM applications.
 It turns every turn into small typed facts ("patches"), keeps track of revisions
@@ -46,7 +46,7 @@ rewrite.
 |---|---|
 | **Tested offline** | 426 tests: stdlib `unittest`, scripted fake LLMs and a local mock HTTP server. They cover merging and revisions, budget enforcement, rendering, persistence, retries and rate limits, async ordering, adversarial inputs and the live-test script itself. About 20 s, no network. |
 | **Not provable offline** | How well a particular *model* extracts facts. That is what `scripts/live_smoke_test.py` measures against a real provider. Run it with your keys before relying on a model. |
-| **Python versions** | Full suite run against the installed wheel in clean virtual environments (Windows): 0.11.0, 0.10.0 and 0.9.0 on Python 3.9 and 3.13, 0.8.0 on 3.9, 3.10, 3.11, 3.12 and 3.13. |
+| **Python versions** | Full suite run against the installed wheel in clean virtual environments (Windows): 0.11.1, 0.11.0, 0.10.0 and 0.9.0 on Python 3.9 and 3.13, 0.8.0 on 3.9, 3.10, 3.11, 3.12 and 3.13. |
 | **Tested live** | Groq `openai/gpt-oss-120b`, `openai/gpt-oss-20b` and `qwen/qwen3.8-27b`: the benchmarks below and `dspm doctor`. The hook end to end from a clean install in 0.9 (install, three background extractions, injection, report, uninstall); the 0.10 batched hook is tested offline only. |
 | **Tested with stand-ins only** | `openai` and `groq` SDK client objects, because those packages were not installed in the test environment. The built-in HTTP client is the fully tested path, and it is what `make_client()` returns. |
 

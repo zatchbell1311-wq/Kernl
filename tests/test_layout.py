@@ -204,6 +204,47 @@ class RenderDetailTests(unittest.TestCase):
         self.assertTrue(all(p.conflict_with for p in mem))
 
 
+    def test_ruling_out_one_value_and_naming_another_is_not_a_conflict(self):
+        from dspm import SemanticPatch, merge_into_memory
+        mk = lambda pid, kind, text, value: SemanticPatch(pid, 3, kind, text, entity="payments launch",
+                                                          attribute="city", value=value)
+        mem = []
+        merge_into_memory(mem, [mk("a", "constraint", "Payments launch city must not be Warsaw", "Warsaw"),
+                                mk("b", "decision", "Payments launch city is Gdansk", "Gdansk")])
+        self.assertEqual([p.conflict_with for p in mem], [[], []])
+        self.assertEqual([p.status for p in mem], ["active", "active"])
+
+    def test_a_value_and_its_negation_in_one_turn_still_conflict(self):
+        from dspm import SemanticPatch, merge_into_memory
+        mk = lambda pid, text: SemanticPatch(pid, 3, "decision", text, entity="payments launch",
+                                             attribute="city", value="")
+        mem = []
+        merge_into_memory(mem, [mk("a", "Payments launch city is Warsaw"), mk("b", "Payments launch city is not Warsaw")])
+        self.assertTrue(all(p.conflict_with for p in mem))
+        mem = []                                     # a negated limit is a value, not an exclusion
+        merge_into_memory(mem, [SemanticPatch("c", 3, "constraint", "The fee must not exceed 0.5%", entity="fee",
+                                              attribute="max", value="0.5%"),
+                                SemanticPatch("d", 3, "constraint", "The fee is at most 5%", entity="fee",
+                                              attribute="max", value="5%")])
+        self.assertTrue(all(p.conflict_with for p in mem))
+
+    def test_a_pasted_list_of_near_identical_facts_cannot_fill_the_memory(self):
+        from dspm import SemanticPatch
+        junk = [SemanticPatch(f"v{i}", i, "entity", f"Vendor note item {i} discussed shipping and invoices",
+                              entity=f"vendor note {i}") for i in range(40)]
+        rooms = [SemanticPatch("r1", 50, "entity", "Room 101 is booked for the offsite", entity="room 101"),
+                 SemanticPatch("r2", 51, "entity", "Room 102 is booked for the offsite", entity="room 102")]
+        rule = SemanticPatch("c", 52, "constraint", "Refunds within 7 days", entity="refunds")
+        self.assertEqual(sum("Vendor note" in ln for ln in DSPMEngine(2000).select(junk).text.splitlines()), 40)
+        lines = DSPMEngine(2000, template_keep=2).select(junk + rooms + [rule]).text.splitlines()
+        self.assertEqual(sum("Vendor note" in ln for ln in lines), 2)
+        self.assertEqual(sum("is booked" in ln for ln in lines), 2)          # two similar facts both stay
+        self.assertTrue(any("Refunds" in ln for ln in lines))
+        lines = DSPMEngine(2000, dedupe=False, template_keep=2).select(junk).text.splitlines()
+        self.assertEqual(sum("Vendor note" in ln for ln in lines), 40)       # dedupe=False keeps everything
+        from dspm import claude_hook as hook
+        self.assertEqual(hook.new_memory(hook.Config(home=""))._engine.template_keep, 2)
+
 class ProfileTests(unittest.TestCase):
     def test_transcript_profile_changes_the_instructions_only(self):
         from dspm.extractor import BATCH_SYSTEM_PROMPT, SYSTEM_PROMPT, TRANSCRIPT_RULES, system_prompt

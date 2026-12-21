@@ -118,7 +118,7 @@ class DSPMMemory:
                  on_extraction_error: str = "raise", retry: Optional[RetryPolicy] = None,
                  max_turn_chars: int = DEFAULT_MAX_TURN_CHARS, assistant_rank: str = "weighted",
                  order: str = "type", layout: str = "lines", coverage: bool = True, dedupe: bool = True,
-                 profile: str = "memory"):
+                 profile: str = "memory", template_keep: Optional[int] = None):
         self._budget = _validate_budget(budget)
         if profile not in PROFILES:
             raise ValueError(f"profile must be one of {PROFILES}, got {profile!r}")
@@ -151,7 +151,8 @@ class DSPMMemory:
         self._engine = DSPMEngine(budget=self._budget if self._budget != "auto" else 400,
                                   token_counter=token_counter, embedder=embedder, lineage=lineage,
                                   on_budget_too_small=on_budget_too_small, assistant_rank=assistant_rank,
-                                  order=order, layout=layout, coverage=coverage, dedupe=dedupe)
+                                  order=order, layout=layout, coverage=coverage, dedupe=dedupe,
+                                  template_keep=template_keep)
         self._lock = threading.RLock()
         self._init_state()
 

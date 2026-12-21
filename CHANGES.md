@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.11.1 (2026-12-21)
+
+Two bugs found by a torture test of the installed hook with real extraction (gpt-oss-120b): rule changes,
+a cancelled rule, a corrected date, a pasted email with an injected instruction, a fake API key, a broken
+transcript line and 220 near-identical pasted log lines.
+
+### Fixed
+- **False conflict between ruling a value out and naming another**: "the launch city must not be Warsaw" and
+  "the launch city is Gdansk" in one turn were flagged `[CONFLICTING STATEMENTS]`. A negated statement that
+  excludes a different value is now compatible with the positive one. A limit against a value
+  ("must not exceed 0.5%" vs "at most 5%") still conflicts.
+- **A pasted list could fill the injected memory**: 220 "Vendor notes, item N" lines became 77 near-identical
+  `[ENT]` facts. New `template_keep` option (`DSPMEngine`, `DSPMMemory`, default off): at most N selected
+  entity/structure items that differ only in their numbers. The Claude Code hook uses 2.
+
+### Measured
+- 429 tests pass. Torture rerun: 0 conflicts, 1 vendor-note line, all other checks unchanged
+  (timeout 45 with "(was 30 seconds)", fee 0.5% kept against the injected 5%, key redacted, deadline March 10).
+
 ## 0.11.0 (2026-12-20)
 
 Goal: answer questions about earlier conversation with what was actually said, not only extracted facts

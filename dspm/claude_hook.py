@@ -444,10 +444,15 @@ def archive_new_turns(cfg: Config, paths: "Paths", transcript: str, session_id: 
 
 
 # =========================================================================== memory
+# A pasted log or list ("item 190 ...", "item 191 ...") must not fill the injected memory: plain facts
+# that differ only by a number get at most this many lines (the exact lines stay quotable from the archive).
+TEMPLATE_KEEP = 2
+
+
 def new_memory(cfg: Config, llm_client: Any = None) -> DSPMMemory:
     return DSPMMemory(budget=cfg.budget, llm_client=llm_client, on_budget_too_small="prioritize",
                       on_extraction_error="skip", max_turn_chars=cfg.max_turn_chars,
-                      history_limit=12, recent_turns=2)
+                      history_limit=12, recent_turns=2, template_keep=TEMPLATE_KEEP)
 
 
 def load_memory(cfg: Config, paths: Paths, llm_client: Any = None) -> DSPMMemory:

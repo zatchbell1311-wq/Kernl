@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name        = "dspm-memory"
-version     = "0.11.0"
+version     = "0.11.1"
 description = "Dynamic Semantic Patch Memory: typed, revision-aware conversation memory for LLMs under a hard token budget. Zero required dependencies; Groq, OpenRouter, OpenAI and any OpenAI-compatible API."
 readme      = "README.md"
 license     = { text = "MIT" }

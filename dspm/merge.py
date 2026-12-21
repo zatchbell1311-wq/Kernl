@@ -27,6 +27,7 @@ import logging
 from typing import Dict, Iterable, List, Optional
 
 from .patch import SemanticPatch
+from .textutil import has_negation
 
 logger = logging.getLogger(__name__)
 
@@ -110,6 +111,28 @@ def _same_matter(a: SemanticPatch, b: SemanticPatch) -> bool:
     return len(wa & wb) / min(len(wa), len(wb)) >= 0.5
 
 
+_COMPARE_RE = re.compile(r"\b(?:exceed\w*|more|less|fewer|greater|above|below|over|under|than|least|most|"
+                         r"longer|shorter|higher|lower|before|after|until)\b", re.IGNORECASE)
+
+
+def _excludes(p: SemanticPatch) -> bool:
+    """A negated statement that rules something out ("must not be Warsaw", "we don't use Redis"),
+    as opposed to a negated limit ("must not exceed 30 s")."""
+    return has_negation(p.payload) and not _COMPARE_RE.search(p.payload)
+
+
+def _compatible(a: SemanticPatch, b: SemanticPatch) -> bool:
+    """"X is not Warsaw" and "X is Gdansk" in one turn agree: one rules out a value, the other names a
+    different one.  "X is Warsaw" / "X is not Warsaw" do not (nothing differs but the negation)."""
+    if _excludes(a) == _excludes(b) or has_negation(a.payload) == has_negation(b.payload):
+        return False
+    def words(p: SemanticPatch) -> set:
+        return {w for w in re.findall(r"[^\W_]{2,}", p.payload.lower()) if w not in _FILLER
+                and not has_negation(w)}
+    wa, wb = words(a), words(b)
+    return bool(wa - wb) and bool(wb - wa)
+
+
 def _resolve(idx: MemoryIndex, a: SemanticPatch, b: SemanticPatch, log: Optional[list],
              reason: str, explicit: bool = False, prefer_existing: bool = False,
              revision_log: Optional[list] = None) -> None:
@@ -134,7 +157,7 @@ def _resolve(idx: MemoryIndex, a: SemanticPatch, b: SemanticPatch, log: Optional
             same_value = bool(a.value) and a.value.lower() == b.value.lower()
             if same_value or a.payload.lower() == b.payload.lower():
                 older, newer = a, b                      # same-turn restatement
-            elif not _same_matter(a, b):
+            elif not _same_matter(a, b) or _compatible(a, b):
                 return                                   # two separate facts that share a key: keep both
             else:
                 if b.patch_id not in a.conflict_with:

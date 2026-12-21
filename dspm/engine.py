@@ -95,6 +95,17 @@ def _covered_by(c, s) -> bool:
     share = len(c[2] & s[2]) / len(c[2])
     return share >= (1.0 if len(c[2]) <= 3 else 0.85)
 
+_TEMPLATE_TYPES = frozenset({"entity", "structure"})
+
+
+def _template(p) -> Optional[str]:
+    """A plain fact with its numbers masked ("Vendor note item # discussed shipping"), so a pasted list
+    of near-identical lines cannot fill the memory; None for types where numbers carry the meaning."""
+    if p.patch_type not in _TEMPLATE_TYPES or not _NUM_RE.search(p.payload):
+        return None
+    return " ".join(_NUM_RE.sub("#", p.payload.lower()).split())
+
+
 _State = Tuple[str, bool, str, int]   # (form, lineage, rendered text, tokens)
 
 
@@ -268,7 +279,8 @@ class DSPMEngine:
                  embedder: Optional[Embedder] = None, lineage: bool = True,
                  on_budget_too_small: str = "raise", recency_half_life: float = 8.0,
                  allow_compact: bool = True, assistant_rank: str = "weighted", order: str = "type",
-                 layout: str = "lines", coverage: bool = True, dedupe: bool = True):
+                 layout: str = "lines", coverage: bool = True, dedupe: bool = True,
+                 template_keep: Optional[int] = None):
         if on_budget_too_small not in POLICIES:
             raise ValueError(f"on_budget_too_small must be one of {POLICIES}, got {on_budget_too_small!r}")
         if assistant_rank not in ASSISTANT_RANKS:
@@ -282,6 +294,7 @@ class DSPMEngine:
         self.layout = layout
         self.coverage = bool(coverage)
         self.dedupe = bool(dedupe)
+        self.template_keep = None if template_keep is None else max(1, int(template_keep))
         self.budget = budget
         self.lineage = lineage
         self.on_budget_too_small = on_budget_too_small
@@ -593,11 +606,16 @@ class DSPMEngine:
                 queue.chosen(p)
         chosen_others: List[ContextItem] = []
         skipped = duplicates = 0
+        templates: Counter = Counter()
         for p in queue:
             text, tok = text_of[id(p)]
             if self.dedupe:
                 sig = _signature(p.payload)
                 if any(_covered_by(sig, s) for s in sigs):
+                    duplicates += 1
+                    continue
+                tpl = _template(p) if self.template_keep else None
+                if tpl is not None and templates[tpl] >= self.template_keep:
                     duplicates += 1
                     continue
             c = acct.cost(p, text, tok)
@@ -608,6 +626,8 @@ class DSPMEngine:
                 queue.chosen(p)
                 if self.dedupe:
                     sigs.append(sig)
+                    if tpl is not None:
+                        templates[tpl] += 1
             else:
                 skipped += 1
 
