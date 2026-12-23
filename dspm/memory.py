@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import logging
 import threading
+from collections import deque
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple, Union
 
 from .client import RetryPolicy, ensure_chat_client
@@ -39,7 +40,7 @@ Items are sorted into sections (rules and conditions, decisions, current values,
 "(name)" says who said the items after it on that line, up to the next "(name)"; items before any "(name)" come from the user.
 "[!] ... omitted" means the memory budget was too small to show every rule and decision."""
 
-TurnLike = Union[Tuple[str, str], Dict[str, Any]]
+TurnLike = Union[Tuple[str, str], Tuple[str, str, Any], Dict[str, Any]]
 DEFAULT_BATCH_TURNS = 8          # turns per extraction call in batched mode
 DEFAULT_BATCH_CHARS = 6000       # most turn text (characters) per batched extraction call
 
@@ -62,6 +63,21 @@ def plan_batches(turns: Sequence[Tuple[str, str]], batch_turns: int = DEFAULT_BA
     if cur:
         batches.append(cur)
     return batches
+
+
+def _split_times(turns: Iterable[TurnLike]) -> Tuple[list, List[Optional[str]]]:
+    """Turns without their time, and the times: a dict's ``time``/``timestamp``/``date``, or a
+    tuple's third element (``(role, text, time)``).  A time is any string, e.g. "8 May 2023"."""
+    out, times = [], []
+    for t in turns:
+        when = None
+        if isinstance(t, dict):
+            when = t.get("time") or t.get("timestamp") or t.get("date")
+        elif isinstance(t, (list, tuple)) and len(t) == 3:
+            t, when = (t[0], t[1]), t[2]
+        out.append(t)
+        times.append(None if when is None or not str(when).strip() else str(when).strip())
+    return out, times
 
 
 def _normalize_turns(turns: Iterable[TurnLike]) -> List[Tuple[str, str]]:
@@ -118,7 +134,7 @@ class DSPMMemory:
                  on_extraction_error: str = "raise", retry: Optional[RetryPolicy] = None,
                  max_turn_chars: int = DEFAULT_MAX_TURN_CHARS, assistant_rank: str = "weighted",
                  order: str = "type", layout: str = "lines", coverage: bool = True, dedupe: bool = True,
-                 profile: str = "memory", template_keep: Optional[int] = None):
+                 profile: str = "memory", template_keep: Optional[int] = None, show_time: bool = False):
         self._budget = _validate_budget(budget)
         if profile not in PROFILES:
             raise ValueError(f"profile must be one of {PROFILES}, got {profile!r}")
@@ -152,7 +168,7 @@ class DSPMMemory:
                                   token_counter=token_counter, embedder=embedder, lineage=lineage,
                                   on_budget_too_small=on_budget_too_small, assistant_rank=assistant_rank,
                                   order=order, layout=layout, coverage=coverage, dedupe=dedupe,
-                                  template_keep=template_keep)
+                                  template_keep=template_keep, show_time=show_time)
         self._lock = threading.RLock()
         self._init_state()
 
@@ -172,6 +188,8 @@ class DSPMMemory:
         self._budget_expansions = 0
         self._last_result: Optional[ContextResult] = None
         self._load_count = 0
+        self._turn_times: Dict[int, str] = {}
+        self._time_queue: Optional[deque] = None
 
     def __repr__(self) -> str:
         with self._lock:
@@ -232,6 +250,10 @@ class DSPMMemory:
 
     # ------------------------------------------------------------- turns
     def _record_turn(self, turn_index: int, role: str, text: str) -> None:
+        if self._time_queue:
+            when = self._time_queue.popleft()
+            if when:
+                self._turn_times[turn_index] = when
         self._turn_history.append({"turn_index": turn_index, "role": role, "text": text})
         self._conversation_tokens += self._counter(text)
         limit = self._history_limit
@@ -275,6 +297,10 @@ class DSPMMemory:
         self._llm_calls += res.attempts
         self._prompt_tokens += int(res.usage.get("prompt_tokens", 0))
         self._completion_tokens += int(res.usage.get("completion_tokens", 0))
+        for p in res.patches:
+            when = self._turn_times.get(p.turn_index)
+            if when and not p.meta.get("time"):
+                p.meta["time"] = when
         return merge_into_memory(self._memory, res.patches, self._error_log,
                                  heuristic=self._heuristic, index=self._index,
                                  revision_log=self._revision_log)
@@ -288,8 +314,11 @@ class DSPMMemory:
             self._record_turn(turn_index, role, text)
         return turn_index, snapshot, recent
 
-    def add_turn(self, role: str, text: str) -> List[SemanticPatch]:
+    def add_turn(self, role: str, text: str, *, time: Any = None) -> List[SemanticPatch]:
         """Extract patches from one turn and merge them.  Returns the patches stored.
+
+        ``time`` (any string, e.g. "8 May 2023, 1:56 pm"): when the turn was said.  Every item
+        from it keeps it in ``meta["time"]``, and ``show_time=True`` prints it on the item's line.
 
         On failure (after retries) the turn is recorded in :attr:`failed_turns`
         and the error is raised (or, with ``on_extraction_error="skip"``, logged
@@ -302,7 +331,13 @@ class DSPMMemory:
             return []
         text = str(text)
         client = self._get_client()
-        turn_index, snapshot, recent = self._begin_turn(role, text)
+        if time is not None and str(time).strip():
+            with self._lock:
+                self._time_queue = deque([str(time).strip()])
+        try:
+            turn_index, snapshot, recent = self._begin_turn(role, text)
+        finally:
+            self._time_queue = None
         log: list = []
         try:
             res = extract_turn(text, turn_index, client, **self._extract_kwargs(role, snapshot, recent, log))
@@ -325,16 +360,28 @@ class DSPMMemory:
         built from the batches before it.  Batching costs far fewer tokens per turn; revisions inside
         one batch are resolved by the model and by entity/attribute keys.
         """
+        turns, times = _split_times(turns)
         if batch_turns <= 1:
             stored: List[SemanticPatch] = []
-            for role, text in _normalize_turns(turns):
-                stored.extend(self.add_turn(role, text))
+            for (role, text), when in zip(_normalize_turns(turns), times):
+                stored.extend(self.add_turn(role, text, time=when))
             return stored
+        kept = [when for (_, text), when in zip(_normalize_turns(turns), times)
+                if text is not None and str(text).strip()]
         items = self._clean_turns(turns)
         if not items:
             return []
         client = self._get_client()
         stored = []
+        self._time_queue = deque(kept) if any(kept) else None
+        try:
+            stored = self._add_batches(items, client, batch_turns, batch_chars)
+        finally:
+            self._time_queue = None
+        return stored
+
+    def _add_batches(self, items, client, batch_turns: int, batch_chars: int) -> List[SemanticPatch]:
+        stored: List[SemanticPatch] = []
         for batch in plan_batches(items, batch_turns, batch_chars, self._max_turn_chars):
             own, snapshot, recent = self._begin_batch(batch)
             log: list = []

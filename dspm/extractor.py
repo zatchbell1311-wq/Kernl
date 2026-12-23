@@ -29,7 +29,7 @@ from .errors import (BackendError, ExtractionError, JSONGenerationError, Request
 from .merge import merge_into_memory  # noqa: F401  (re-exported for dspm <= 0.6 imports)
 from .patch import (DEFAULT_MAX_PAYLOAD_CHARS, SemanticPatch, normalize_key_part, normalize_polarity,
                     normalize_type, parse_slot, truncate_at_word)
-from .textutil import normalize_text
+from .textutil import content_terms, normalize_text
 from .relevance import RelevanceScorer
 from .tokens import count_tokens
 
@@ -741,6 +741,27 @@ class _BatchSession(_Session):
             return False
         return super().on_error(exc)
 
+    def _ground(self, item: Any) -> Optional[int]:
+        """The latest new turn that states ``item``: its value and at least 3/4 of its content words.
+
+        A model sometimes labels an item with a wrong turn, e.g. a number from the text ("447." in a
+        numbered list).  Such an item goes to the turn that really says it, so two values of one thing
+        keep their order instead of meeting in one turn as a conflict.  One with an earlier label that
+        no new turn states (a restated old fact, which could bring back a replaced value) is skipped."""
+        if not isinstance(item, dict):
+            return None
+        payload = _text(_first(item, "payload", "text", "content", "statement", "fact", "description"))
+        value = _text(_first(item, "value", "current_value"))
+        terms = set(content_terms(payload))
+        if len(terms) < 2:
+            return None
+        need = set(content_terms(value)) if value else set()
+        for idx, _, text in reversed(self.batch):
+            have = set(content_terms(text))
+            if need <= have and len(terms & have) >= 0.75 * len(terms):
+                return idx
+        return None
+
     def _accept(self, items: List[Any], salvaged: bool) -> None:
         first, last = self.batch[0][0], self.batch[-1][0]
         groups: Dict[int, List[Any]] = {}
@@ -754,11 +775,20 @@ class _BatchSession(_Session):
                 except (TypeError, ValueError, IndexError):
                     turn = None
             if turn is not None and turn < first:
-                _log(self.error_log, "item_from_earlier_turn_skipped", turn, position=n)
-                continue
+                found = self._ground(item)
+                if found is None:
+                    _log(self.error_log, "item_from_earlier_turn_skipped", turn, position=n)
+                    continue
+                _log(self.error_log, "item_turn_corrected", found, position=n, given=turn)
+                turn = found
             if turn not in self.roles:
-                _log(self.error_log, "item_turn_missing", last, position=n, given=_text(turn))
-                turn = last
+                found = self._ground(item)
+                if found is None:
+                    _log(self.error_log, "item_turn_missing", last, position=n, given=_text(turn))
+                    turn = last
+                else:
+                    _log(self.error_log, "item_turn_corrected", found, position=n, given=_text(turn))
+                    turn = found
             groups.setdefault(turn, []).append(item)
         patches: List[SemanticPatch] = []
         for turn in sorted(groups):

@@ -1,5 +1,34 @@
 # Changelog
 
+## Unreleased
+
+Found by public benchmarks run against BM25, a rolling summary and Mem0: LoCoMo (2 conversations,
+233 questions) and MemoryAgentBench FactConsolidation (later facts overwrite earlier ones).
+
+### Added
+- **Turn times**: `add_turn(role, text, time=...)`, and `add_turns` takes `(role, text, time)` tuples or dicts
+  with `time`, `timestamp` or `date`. Each item keeps the time of the turn that stated it (`meta["time"]`, saved
+  with the memory). `show_time=True` (`DSPMEngine`, `DSPMMemory`) prints it in the context, counted inside the
+  budget. Off by default, so existing contexts are unchanged. The async API does not take times yet.
+
+### Fixed
+- **Batched extraction lost updates when the model mislabelled turns**: with numbered input the model sometimes
+  labelled items with list numbers instead of turn numbers. Items labelled with an earlier turn were dropped, and
+  items labelled past the batch all landed on its last turn and showed as conflicts. An item is now placed on the
+  turn whose text states it; one that no turn of the batch supports is still skipped (earlier turn) or put on the
+  last turn.
+
+### Measured
+- 437 tests pass.
+- MemoryAgentBench FactConsolidation, single-hop, 6K tokens of facts (reader gpt-oss-20b, ~1,000-token context):
+  70 -> 77/100 with the turn fix (BM25 95, full text 85).
+- LoCoMo, same 233 questions, ~1,000-token context, answers gpt-oss-120b: DSPM as released 92; with turn times
+  (recency off) 116; turn times plus 600 tokens of quoted excerpts 145 (BM25 150, rolling summary 31).
+
+### Known limits
+- At 32K tokens of facts (MemoryAgentBench) DSPM scores 13/100: the extractor typed 126 plain facts as
+  constraints or decisions, which alone exceed a 1,000-token budget, so no other item fits.
+
 ## 0.11.1 (2026-12-21)
 
 Two bugs found by a torture test of the installed hook with real extraction (gpt-oss-120b): rule changes,

@@ -280,7 +280,7 @@ class DSPMEngine:
                  on_budget_too_small: str = "raise", recency_half_life: float = 8.0,
                  allow_compact: bool = True, assistant_rank: str = "weighted", order: str = "type",
                  layout: str = "lines", coverage: bool = True, dedupe: bool = True,
-                 template_keep: Optional[int] = None):
+                 template_keep: Optional[int] = None, show_time: bool = False):
         if on_budget_too_small not in POLICIES:
             raise ValueError(f"on_budget_too_small must be one of {POLICIES}, got {on_budget_too_small!r}")
         if assistant_rank not in ASSISTANT_RANKS:
@@ -295,6 +295,7 @@ class DSPMEngine:
         self.coverage = bool(coverage)
         self.dedupe = bool(dedupe)
         self.template_keep = None if template_keep is None else max(1, int(template_keep))
+        self.show_time = bool(show_time)       # "(time)" of the turn an item came from, counted in the budget
         self.budget = budget
         self.lineage = lineage
         self.on_budget_too_small = on_budget_too_small
@@ -353,10 +354,13 @@ class DSPMEngine:
 
     # -------------------------------------------------------------- rendering
     def _text(self, p: SemanticPatch, form: str = "full", lineage: bool = False) -> str:
+        when = str(p.meta.get("time") or "").strip() if self.show_time else ""
         if self.layout == "grouped":
             # code and formulas stay exact: their subject goes in the line header, never cut from the text
-            return p.member_text(form, lineage, names=[] if p.patch_type in _UNGROUPED else None)
-        return p.render(form, lineage)
+            text = p.member_text(form, lineage, names=[] if p.patch_type in _UNGROUPED else None)
+            return f"({when}) {text}" if when else text
+        text = p.render(form, lineage)
+        return text.replace("] ", f"] ({when}) ", 1) if when else text
 
     def _states(self, p: SemanticPatch) -> List[_State]:
         """Renderings of a critical patch from richest to smallest (strictly cheaper)."""

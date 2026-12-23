@@ -47,6 +47,50 @@ class ExtractTurnsTests(unittest.TestCase):
         self.assertEqual(kinds.count("item_turn_missing"), 2)
         self.assertIn("item_from_earlier_turn_skipped", kinds)
 
+    def test_an_update_labelled_with_a_wrong_earlier_turn_is_kept_at_the_turn_that_says_it(self):
+        # numbered facts tempt a model to put the fact's number, not the turn, in "turn"
+        turns = [(40, "user", "400. Roy Rogers is married to Dale Evans.\n"
+                              "401. The author of Sidereus Nuncius is Samuel Beckett."),
+                 (41, "user", "410. Hines Ward plays the position of wide receiver.")]
+        log = []
+        client = FakeClient(default=batch_reply([
+            {"turn": 20, "type": "entity", "payload": "Samuel Beckett is the author of Sidereus Nuncius.",
+             "entity": "Sidereus Nuncius", "attribute": "author", "value": "Samuel Beckett"}]))
+        res = extract_turns(turns, client, error_log=log)
+        self.assertEqual([(p.turn_index, p.value) for p in res.patches], [(40, "Samuel Beckett")])
+        self.assertIn("item_turn_corrected", [e["type"] for e in log])
+
+    def test_items_labelled_with_list_numbers_keep_their_order_and_the_later_value_wins(self):
+        from dspm import DSPMMemory
+        turns = [("user", "446. Alta IF is associated with the sport of baseball.\n"
+                          "447. Roy Rogers is married to Dale Evans."),
+                 ("user", "452. Roy Rogers is married to John McVie.\n"
+                          "453. Tim Cook is a citizen of United States of America.")]
+        reply = batch_reply([
+            {"turn": 447, "type": "entity", "payload": "Roy Rogers is married to Dale Evans.",
+             "entity": "Roy Rogers", "attribute": "spouse", "value": "Dale Evans"},
+            {"turn": 452, "type": "entity", "payload": "Roy Rogers is married to John McVie.",
+             "entity": "Roy Rogers", "attribute": "spouse", "value": "John McVie"}])
+        mem = DSPMMemory(budget=200, llm_client=FakeClient(default=reply))
+        mem.add_turns(turns, batch_turns=8)
+        active = [(p.turn_index, p.value) for p in mem.patches() if p.entity == "Roy Rogers"]
+        self.assertEqual(active, [(1, "John McVie")])
+        self.assertEqual(mem.conflicts, [])
+        self.assertIn("(was Dale Evans)", mem.get_context("Roy Rogers"))
+
+    def test_an_old_value_restated_from_an_earlier_turn_is_still_skipped(self):
+        # the new turn changes the timeout; the model also repeats the old rule with its old turn
+        turns = [(12, "user", "actualy make the timout 45 secs not 30, my bad")]
+        log = []
+        client = FakeClient(default=batch_reply([
+            {"turn": 3, "type": "constraint", "payload": "API timeout must not exceed 30 seconds.",
+             "entity": "API timeout", "attribute": "limit", "value": "30 seconds"},
+            {"turn": 12, "type": "constraint", "payload": "API timeout must not exceed 45 seconds.",
+             "entity": "API timeout", "attribute": "limit", "value": "45 seconds"}]))
+        res = extract_turns(turns, client, error_log=log)
+        self.assertEqual([p.value for p in res.patches], ["45 seconds"])
+        self.assertIn("item_from_earlier_turn_skipped", [e["type"] for e in log])
+
     def test_empty_batch_is_an_error(self):
         with self.assertRaises(ValueError):
             extract_turns([(1, "user", "  ")], FakeClient())
