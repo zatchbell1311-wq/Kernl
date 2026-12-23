@@ -5,6 +5,8 @@ It turns every turn into small typed facts ("patches"), keeps track of revisions
 ("make it 30 days instead"), and renders the memory under a **hard token budget**
 without ever cutting a rule into a misleading fragment.
 
+[![PyPI Downloads](https://static.pepy.tech/personalized-badge/dspm-memory?period=total&units=INTERNATIONAL_SYSTEM&left_color=BLACK&right_color=GREEN&left_text=downloads)](https://pepy.tech/projects/dspm-memory)
+
 - **Zero required dependencies.** Python 3.9+ standard library only. `tiktoken` is optional.
 - **Any OpenAI-compatible provider.** Groq, OpenRouter and OpenAI are built in. Ollama, vLLM, LM Studio and others work through `base_url`. You can also plug in an SDK client or your own function.
 - **Sync, thread-safe and asyncio** (batch) APIs, plus atomic save and load.
