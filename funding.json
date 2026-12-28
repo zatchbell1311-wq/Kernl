@@ -1,0 +1,73 @@
+{
+  "$schema": "https://fundingjson.org/schema/v1.1.1.json",
+  "version": "v1.1.1",
+  "entity": {
+    "type": "individual",
+    "role": "owner",
+    "name": "Dhruv Dubey",
+    "email": "dhruvdubey1311@gmail.com",
+    "description": "I'm a solo developer from Noida, India, researching and building open-source memory for AI applications. I wrote two preprints on AI memory and presented a poster at the Argonne National Laboratory and IISc colloquium in Bengaluru. In 2026 I had 21 pull requests merged in six open-source projects: Pie, VibeSys, the Point Cloud Library, Anserini, Pyserini and QCX. I build DSPM in my own time alongside an AI internship.",
+    "webpageUrl": {
+      "url": "https://github.com/zatchbell1311-wq/Kernl",
+      "wellKnown": "https://github.com/zatchbell1311-wq/Kernl/blob/main/.well-known/funding-manifest-urls"
+    }
+  },
+  "projects": [
+    {
+      "guid": "dspm-memory",
+      "name": "DSPM",
+      "description": "DSPM is an MIT-licensed Python package that gives AI apps a short, up-to-date memory of a long conversation. It puts rules and decisions first, inside a fixed size, and replaces old values when they change. For example, if a refund rule moves from 14 days to 30, the AI should answer 30.\n\nIt is for developers building support bots and AI agents who don't want to resend the whole chat every time. In my own 50-question test on two long chats, DSPM answered 47 correctly with 84% less text in the prompt than the full chat. The full chat got 50, keyword search 45 and a rolling summary 29. The 84% does not count the tokens used to update the memory.\n\nKnown limits: on a public test of changing facts, DSPM scored 70 out of 100 and keyword search scored 95. Closing that gap is part of this funding plan. DSPM has had one outside tester so far.",
+      "webpageUrl": {
+        "url": "https://github.com/zatchbell1311-wq/Kernl",
+        "wellKnown": "https://github.com/zatchbell1311-wq/Kernl/blob/main/.well-known/funding-manifest-urls"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/zatchbell1311-wq/Kernl",
+        "wellKnown": "https://github.com/zatchbell1311-wq/Kernl/blob/main/.well-known/funding-manifest-urls"
+      },
+      "licenses": ["spdx:MIT"],
+      "tags": ["ai", "llm", "memory", "python", "developer-tools"]
+    }
+  ],
+  "funding": {
+    "channels": [
+      {
+        "guid": "bank-transfer",
+        "type": "bank",
+        "description": "Bank transfer within India. Please email me for the details."
+      }
+    ],
+    "plans": [
+      {
+        "guid": "milestone-1-accuracy",
+        "status": "active",
+        "name": "Milestone 1 (months 1-2): better tracking of changing facts",
+        "description": "Improve how DSPM handles facts that change, and aim to close the gap with keyword search on the public MemoryAgentBench test. Covers developer time and AI model costs for testing. Result: a new release, with the test code and all results published, including failures.",
+        "amount": 100000,
+        "currency": "INR",
+        "frequency": "one-time",
+        "channels": ["bank-transfer"]
+      },
+      {
+        "guid": "milestone-2-local-models",
+        "status": "active",
+        "name": "Milestone 2 (months 3-4): lower cost and local models",
+        "description": "Reduce the tokens needed to update memory, and test and document DSPM with open models that people can run on their own machines. Covers developer time and compute. Result: a release with a setup guide and published cost figures.",
+        "amount": 100000,
+        "currency": "INR",
+        "frequency": "one-time",
+        "channels": ["bank-transfer"]
+      },
+      {
+        "guid": "milestone-3-real-users",
+        "status": "active",
+        "name": "Milestone 3 (months 5-6): real use and community",
+        "description": "Work with five small teams to test DSPM on their own long chats, with private details removed. Improve the documentation, add beginner-friendly issues and give a community talk. Covers developer time. Result: a public report on what worked and what didn't.",
+        "amount": 100000,
+        "currency": "INR",
+        "frequency": "one-time",
+        "channels": ["bank-transfer"]
+      }
+    ]
+  }
+}
