@@ -1,65 +1,71 @@
-# dspm-memory 0.11.1
+<h1 align="center">DSPM</h1>
 
-**Dynamic Semantic Patch Memory:** conversation memory for LLM applications.
-It turns every turn into small typed facts ("patches"), keeps track of revisions
-("make it 30 days instead"), and renders the memory under a **hard token budget**
-without ever cutting a rule into a misleading fragment.
+<p align="center"><strong>Your AI remembers the rule. DSPM helps it remember the current one.</strong></p>
 
-[![PyPI Downloads](https://static.pepy.tech/personalized-badge/dspm-memory?period=total&units=INTERNATIONAL_SYSTEM&left_color=BLACK&right_color=GREEN&left_text=downloads)](https://pepy.tech/projects/dspm-memory)
+<p align="center">DSPM (Dynamic Semantic Patch Memory) is open-source memory for LLM apps. It keeps the rules and decisions that are true now, within a fixed token budget.</p>
 
-- **Zero required dependencies.** Python 3.9+ standard library only. `tiktoken` is optional.
-- **Any OpenAI-compatible provider.** Groq, OpenRouter and OpenAI are built in. Ollama, vLLM, LM Studio and others work through `base_url`. You can also plug in an SDK client or your own function.
-- **Sync, thread-safe and asyncio** (batch) APIs, plus atomic save and load.
+<p align="center">
+  <a href="https://pypi.org/project/dspm-memory/"><img src="https://img.shields.io/pypi/v/dspm-memory" alt="PyPI version"></a>
+  <a href="https://pypi.org/project/dspm-memory/"><img src="https://img.shields.io/pypi/pyversions/dspm-memory" alt="Python versions"></a>
+  <a href="https://pepy.tech/projects/dspm-memory"><img src="https://static.pepy.tech/personalized-badge/dspm-memory?period=total&amp;units=INTERNATIONAL_SYSTEM&amp;left_color=BLACK&amp;right_color=GREEN&amp;left_text=downloads" alt="PyPI downloads"></a>
+  <a href="https://github.com/zatchbell1311-wq/Kernl/blob/main/pyproject.toml"><img src="https://img.shields.io/badge/dependencies-0-brightgreen" alt="Zero required dependencies"></a>
+  <a href="https://github.com/zatchbell1311-wq/Kernl/blob/main/LICENSE"><img src="https://img.shields.io/github/license/zatchbell1311-wq/Kernl" alt="MIT license"></a>
+  <a href="https://doi.org/10.5281/zenodo.19438636"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.19438636.svg" alt="DOI of the preprint"></a>
+  <a href="https://github.com/zatchbell1311-wq/Kernl/commits/main"><img src="https://img.shields.io/github/last-commit/zatchbell1311-wq/Kernl" alt="Last commit"></a>
+  <a href="https://github.com/zatchbell1311-wq/Kernl/stargazers"><img src="https://img.shields.io/github/stars/zatchbell1311-wq/Kernl?style=flat" alt="GitHub stars"></a>
+</p>
 
-## The problem it solves
+<p align="center">
+  <a href="#install">Install</a> ·
+  <a href="#quickstart">Quickstart</a> ·
+  <a href="#use-as-a-claude-code-hook">Claude Code</a> ·
+  <a href="#benchmarks">Benchmarks</a> ·
+  <a href="#limitations">Limitations</a>
+</p>
 
-An LLM only knows what is in its prompt. In a long conversation the facts that matter (rules, decisions, chosen values) are spread over many turns, and some of them change ("make it 30 days instead"). Each usual way of feeding the history back fails differently:
+<!-- DEMO: when the 20-second clip is ready, add it to the repo as docs/demo.gif and replace this comment with:
+<p align="center"><img src="https://raw.githubusercontent.com/zatchbell1311-wq/Kernl/main/docs/demo.gif" width="720" alt="A refund rule changes from 14 to 30 days and DSPM answers 30"></p>
+-->
 
-| Approach | What goes wrong (numbers from the long-chat benchmark below) |
-|---|---|
-| Send the whole history | Best while it fits: 50/50 correct on chats of about 4,000 tokens. It stops working when the chat outgrows the context window, is cut or compacted, or continues in a new session, and every turn re-sends everything. |
-| Rolling LLM summary | Rewritten every turn, it loses details: 29/50. |
-| Retrieval (Top-K chunks) | Finds old and new versions of a fact alike and can answer with the outdated one: 45/50, 1 stale. |
-| Last N turns | Forgets everything older: 5/50. |
+A rule changes in the middle of a long chat:
 
-DSPM keeps a short list of the facts that are true now. One LLM call per turn (or per 8 turns, batched) turns the conversation into typed items; a changed value replaces the old one (shown as "(was X)"); the list is rendered under a fixed token budget, rules and decisions first. On the same chats: 47/50 correct from 480 tokens of memory instead of about 4,000 tokens of history.
+```
+Turn 5     "Refunds must be processed within 14 days."
+Turn 200   "Change of policy: refunds within 30 days."
+```
 
-- **Use it** when a conversation is longer than the model's context window or its compaction limit, when memory must survive into a new session (the Claude Code hook), or when the prompt has a fixed budget and facts change over time.
-- **If the conversation may or may not outgrow the window**, use [`HybridMemory`](#hybrid-memory-the-full-history-while-it-fits): it sends the whole history unchanged while it fits (same prompt, same answers, same prompt-cache reuse, no extraction) and moves only the oldest turns into the memory once it does. Past a 1,500-token window, with `recall="both"`, it answered 96% on the long chats, against 90–92% for Top-K retrieval + recent turns and 76% for a rolling summary + recent turns (see [Past the window](#past-the-window-hybridmemory-with-recall)). A plain `DSPMMemory` prompt changes every turn, so a prefix cache reuses only about 30% of it, against about 95% of a full history (see [Prompt caches](#prompt-caches)).
-- **Summarising a finished transcript in one go:** `compress_transcript(..., style="prose")` came within one to two questions of frontier models' summaries on DialogKit `d001` (90% against 92–94%), and scored 90% against 100% for a frontier-style summary on the held-out `d003`: a frontier model reading the whole text is still denser (see [Dialogue compression (DialogKit)](#dialogue-compression-dialogkit)).
+DSPM replaces the old value, so the model gets the current one:
 
-DSPM works on text, before the model: no training, no GPU, nothing inside the model changes. It sits in front of any OpenAI-compatible server, vLLM included.
+```
+[DEC] Refunds must be processed within 30 days. (was 14 days)
+```
 
----
+- **Fixed size.** The memory never goes over the token budget you set.
+- **Works with your setup.** Groq, OpenRouter, OpenAI, Ollama, vLLM, LM Studio and any other OpenAI-compatible server.
+- **Light.** Python 3.9+, no required dependencies, no training and no GPU.
+- **Sync and async.** Thread-safe, with atomic save and load.
+- **Works in Claude Code.** An optional hook adds memory that survives compaction and new sessions.
 
-## Status: read this first
+## Results at a glance
 
-0.7.0 is a rewrite of 0.6.5, made after an independent audit. [CHANGES.md](https://github.com/zatchbell1311-wq/Kernl/blob/main/CHANGES.md)
-maps every audit finding to what changed. 0.7.1 added a Claude Code hook. 0.8.0 added the `dspm`
-command (keys, `doctor`, one-step hook install). 0.9.0 answers an external review (DialogKit and
-vLLM tests by Piotr Chlebek): a plain [problem statement](#the-problem-it-solves), multi-party
-transcripts, a cache-friendly line order, a fix for compact rules that could flip a negation, and
-honest measurements against full history, prompt caches and frontier-model compression. 0.10.0 works on
-the three places where those measurements showed DSPM behind: `HybridMemory` (the full history while it
-fits, question-aware recall past it), extraction of 8 turns per call, a grouped layout and an opt-in prose
-rewrite.
+Two long chats, 156 turns, 50 questions. The same model (`gpt-oss-120b`) answers from each memory:
 
-| | |
-|---|---|
-| **Tested offline** | 426 tests: stdlib `unittest`, scripted fake LLMs and a local mock HTTP server. They cover merging and revisions, budget enforcement, rendering, persistence, retries and rate limits, async ordering, adversarial inputs and the live-test script itself. About 20 s, no network. |
-| **Not provable offline** | How well a particular *model* extracts facts. That is what `scripts/live_smoke_test.py` measures against a real provider. Run it with your keys before relying on a model. |
-| **Python versions** | Full suite run against the installed wheel in clean virtual environments (Windows): 0.11.1, 0.11.0, 0.10.0 and 0.9.0 on Python 3.9 and 3.13, 0.8.0 on 3.9, 3.10, 3.11, 3.12 and 3.13. |
-| **Tested live** | Groq `openai/gpt-oss-120b`, `openai/gpt-oss-20b` and `qwen/qwen3.8-27b`: the benchmarks below and `dspm doctor`. The hook end to end from a clean install in 0.9 (install, three background extractions, injection, report, uninstall); the 0.10 batched hook is tested offline only. |
-| **Tested with stand-ins only** | `openai` and `groq` SDK client objects, because those packages were not installed in the test environment. The built-in HTTP client is the fully tested path, and it is what `make_client()` returns. |
+| Method | Correct | Outdated answers | Memory sent (avg) |
+|---|---|---|---|
+| Whole chat, no memory | **50/50** | 0 | 3,962 tokens |
+| **DSPM** | **47/50** | **0** | **480 tokens** |
+| Keyword search (Top-K, BM25) | 45/50 | 1 | 338 tokens |
+| Rolling LLM summary | 29/50 | 0 | 500 tokens |
+| Recent turns only | 5/50 | 0 | 495 tokens |
 
----
+With its tag legend, DSPM sends about 650 tokens: 84% fewer than the whole chat, not counting the model calls that update the memory. This is our own test on two chats.
+
+**Where it loses.** On two public benchmarks, keyword search beat the released version: 95 to 70 out of 100 on MemoryAgentBench FactConsolidation, and 150 to 92 out of 233 on LoCoMo. If the whole chat still fits in the context window, sending it is more accurate. See [Benchmarks](#benchmarks) and [Limitations](#limitations).
 
 ## Install
 
-From the unzipped folder:
-
-```powershell
-pip install .
+```bash
+pip install dspm-memory
 dspm keys add        # paste a Groq, OpenRouter or OpenAI key; it is stored in ~/.dspm/keys
 dspm doctor          # checks the key, picks a model, runs one real extraction
 ```
@@ -67,28 +73,27 @@ dspm doctor          # checks the key, picks a model, runs one real extraction
 `dspm doctor` ends with `OK: DSPM is ready.` or says what is wrong (no key, bad key, unknown model).
 `python -m dspm` works the same as `dspm`.
 Optional, for exact OpenAI-style token counts: `pip install tiktoken`.
-No install is needed to try it: the scripts in `scripts/` and `examples/` find the package themselves.
 
-### API keys
+To work from the source:
 
-DSPM looks for keys in this order, per provider:
+```bash
+git clone https://github.com/zatchbell1311-wq/Kernl.git
+cd Kernl
+pip install .
+```
 
-1. Environment variables: `GROQ_API_KEY` (and `GROQ_API_KEY_2` ... `_10`, rotated when one is rate limited), `OPENROUTER_API_KEY`, `OPENAI_API_KEY`.
-2. The keys file, `~/.dspm/keys` (or the path in `DSPM_KEYS_FILE`). One key per line; the provider is read from the prefix (`gsk_`, `sk-or-`, `sk-`). `NAME=key` lines and `.env`-style files also work.
-
-| Command | What it does |
-|---|---|
-| `dspm keys add [--provider P] [--stdin]` | Store a key (typed without echo, or read from standard input). |
-| `dspm keys import FILE` | Copy the keys from a file, for example an old `~/.groq_keys`. |
-| `dspm keys list` | Show the keys DSPM can see, masked, and where each comes from. |
-| `dspm keys path` | Print the keys file in use. |
-
-Keys are only sent in the `Authorization` header. They are never logged or printed in full. On Linux and macOS the keys file is created with mode 600.
+The scripts in `scripts/` and `examples/` find the package themselves, so they run from a clone without installing.
 
 ## Quickstart
 
+Skip this step if you already ran `dspm keys add`.
+
+```bash
+export GROQ_API_KEY="gsk_..."            # macOS and Linux
+```
+
 ```powershell
-$env:GROQ_API_KEY = "gsk_..."            # or: $env:OPENROUTER_API_KEY = "sk-or-v1-..."
+$env:GROQ_API_KEY = "gsk_..."            # Windows PowerShell
 ```
 
 ```python
@@ -139,76 +144,40 @@ Without `model`, `make_client` picks one from the provider's `/models` list. Tha
 
 On OpenRouter without credits, pass a free model id (one ending in `:free`, see openrouter.ai/models).
 
----
+### API keys
 
-## What is guaranteed (deterministic, tested offline)
+DSPM looks for keys in this order, per provider:
 
-| Guarantee | Details |
+1. Environment variables: `GROQ_API_KEY` (and `GROQ_API_KEY_2` ... `_10`, rotated when one is rate limited), `OPENROUTER_API_KEY`, `OPENAI_API_KEY`.
+2. The keys file, `~/.dspm/keys` (or the path in `DSPM_KEYS_FILE`). One key per line; the provider is read from the prefix (`gsk_`, `sk-or-`, `sk-`). `NAME=key` lines and `.env`-style files also work.
+
+| Command | What it does |
 |---|---|
-| **The context never exceeds the budget** | Measured on the final rendered string with the active token counter: tiktoken `cl100k_base` if installed, otherwise a conservative estimator. Llama, Gemini and other tokenizers count differently, so leave headroom when the budget is tight. |
-| **Rules are never cut into fragments** | Constraints and decisions are rendered whole, or in a compact `entity attribute: value` form that is only used if it keeps every number, unit and negation, or not at all. The 0.6 behaviour of `Do not use MongoDB` becoming `Do` cannot happen. |
-| **Budget policy is explicit** | When the rules cannot all fit: `"raise"` (default) raises `BudgetTooSmallError` with the required size; `"expand"` uses a larger budget for that call only; `"prioritize"` keeps the most important rules and adds an `[!] N ... omitted` line when it fits. `mem.required_budget()` gives the exact minimum. |
-| **Revisions replace old values, nothing is deleted** | The old patch is marked `superseded` or `cancelled` and kept in `mem.patch_history` and `mem.revision_log`. The new one renders `(was X)`. Stale values are never rendered as current. |
-| **Distinct facts are not merged by accident** | Identity is the model's `entity` + `attribute`. The text fallback only links two constraints or decisions that share a subject of two or more words, and treats labels like "Phase 2" or "turn 1" as identifiers. Different entities ("EU refunds" vs "US refunds") stay separate. Hindi, German and Chinese text are tested. |
-| **Nothing fails silently** | Failed turns go to `mem.failed_turns` and can be retried with `mem.retry_failed_turns()`. Repaired or dropped items, conflicts and unknown references are listed in `mem.error_log`. |
-| **Same-turn contradictions are flagged** | If one turn gives two different values for the same thing and the model doesn't mark either as a correction, both are kept, marked `[CONFLICTING STATEMENTS]` and listed in `mem.conflicts`. |
-| **Saves are atomic; loads are validated** | Saving writes a temp file, calls fsync, then renames. Loading checks the schema. Saves from 0.6.x load. A corrupt file raises `CorruptMemoryError` instead of loading nothing. |
-| **Rate limits are handled correctly** | The client honours `Retry-After`, the provider's reset headers and Groq's "try again in Xs". Daily quotas, bad keys and missing credits fail fast. 5xx errors back off with jitter. Up to ten Groq keys rotate: a rate-limited key rests until it resets, and the call moves on to the next key at once. |
+| `dspm keys add [--provider P] [--stdin]` | Store a key (typed without echo, or read from standard input). |
+| `dspm keys import FILE` | Copy the keys from a file, for example an old `~/.groq_keys`. |
+| `dspm keys list` | Show the keys DSPM can see, masked, and where each comes from. |
+| `dspm keys path` | Print the keys file in use. |
 
-## What depends on the model (measure it)
+Keys are only sent in the `Authorization` header. They are never logged or printed in full. On Linux and macOS the keys file is created with mode 600.
 
-- **Extraction quality.** The memory is only as good as what the model extracts. The best results come when every fact is extracted, entity and attribute names stay consistent across turns, and a revision names the item it replaces (`supersedes`). If a model names the same fact differently in two turns, the old value can stay active. The fallback heuristic catches common cases, not all of them.
-- **Paraphrases.** Exact and normalized duplicates are skipped. Two different phrasings of one fact, with different entity and attribute names, are both kept.
-- **Relevance.** Ranking is lexical (BM25) unless you pass an `embedder`.
-- **`stats["crr"]`.** This is the share of active constraints and decisions rendered intact in the last context. It cannot see facts the model never extracted. The gold checks in `scripts/live_smoke_test.py` measure that.
+## The problem it solves
 
----
+An LLM only knows what is in its prompt. In a long conversation the facts that matter (rules, decisions, chosen values) are spread over many turns, and some of them change ("make it 30 days instead"). Each usual way of feeding the history back fails differently:
 
-## How it works
-
-1. **Extraction.** Each `add_turn` makes one LLM call that returns JSON items with these fields: `type, payload, entity, attribute, value, polarity, speaker, supersedes, dependencies`.
-   - The model sees the most relevant active items (40 by default, with their ids) and the previous two turns, so a revision can name the item it replaces.
-   - JSON mode is used when the provider supports it.
-   - Broken or truncated JSON is repaired or salvaged. Groq's `json_validate_failed` output is recovered.
-2. **Types.** `constraint [CON]` and `decision [DEC]` are *critical* when the user states them (see `assistant_rank`). The others are `slot [SLOT]` (`domain.attribute = value`), `entity [ENT]`, `structure [STR]`, `code [CODE]` and `equation [EQ]`.
-3. **Merge.** When an item has the same identity key or an explicit `supersedes` reference, the newer one wins. If the newer item has `polarity: cancel`, the old one is cancelled instead. When one turn disagrees with itself, both items are kept and flagged.
-4. **Rendering.** Critical items come first, in full form, then without lineage, then in compact form only where that is needed. Other items are then ranked by relevance to the query, recency and type, and fill the remaining budget. Items the assistant said count half (`assistant_rank="weighted"`), so long assistant answers cannot crowd the user's own facts out. A last exact token count confirms the result is within budget.
-
-## Configuration
-
-**Environment variables**
-
-| Variable | Meaning |
+| Approach | What goes wrong (numbers from the long-chat benchmark below) |
 |---|---|
-| `GROQ_API_KEY`, `GROQ_API_KEY_2` ... `GROQ_API_KEY_10` | Groq keys (up to ten). Extra keys rotate when one is rate limited. |
-| `OPENROUTER_API_KEY`, `OPENAI_API_KEY` | Provider keys. |
-| `DSPM_PROVIDER` | Force `groq`, `openrouter`, `openai` or `custom`. Without it, the first provider with a key wins: OpenRouter, then Groq, then OpenAI. |
-| `DSPM_MODEL`, or `GROQ_MODEL` / `OPENROUTER_MODEL` / `OPENAI_MODEL` | Model id. Without one, it is chosen automatically. |
-| `GROQ_BASE_URL`, `OPENROUTER_BASE_URL`, `OPENAI_BASE_URL`; `DSPM_API_KEY` | Endpoint overrides; the key for `custom`. |
-| `DSPM_TOKENIZER=estimate` | Use the built-in estimator even if tiktoken is installed. |
+| Send the whole history | Best while it fits: 50/50 correct on chats of about 4,000 tokens. It stops working when the chat outgrows the context window, is cut or compacted, or continues in a new session, and every turn re-sends everything. |
+| Rolling LLM summary | Rewritten every turn, it loses details: 29/50. |
+| Retrieval (Top-K chunks) | Finds old and new versions of a fact alike and can answer with the outdated one: 45/50, 1 stale. |
+| Last N turns | Forgets everything older: 5/50. |
 
-**`DSPMMemory(...)` parameters**
+DSPM keeps a short list of the facts that are true now. One LLM call per turn (or per 8 turns, batched) turns the conversation into typed items; a changed value replaces the old one (shown as "(was X)"); the list is rendered under a fixed token budget, rules and decisions first. On the same chats: 47/50 correct from 480 tokens of memory (about 650 with the tag legend) instead of about 4,000 tokens of history.
 
-| Parameter | Default | Meaning |
-|---|---|---|
-| `budget` | `400` | Token budget for `get_context`, or `"auto"`: about 5% of the usable context window (64 to 500 tokens), raised to `required_budget()` when the rules need more, and capped by the window. |
-| `llm_client`, `model` | `None` | Client or SDK object. When `None`, `make_client()` uses your env keys. |
-| `on_budget_too_small` | `"raise"` | `"raise"`, `"expand"` or `"prioritize"` (see above). |
-| `on_extraction_error` | `"raise"` | `"skip"` records the failure and continues. |
-| `max_extraction_tokens` | `1500` | Output cap per extraction call. It doubles automatically, up to 8192, if the output was truncated. |
-| `memory_items`, `recent_turns` | `40`, `2` | What the extractor sees. |
-| `lineage` | `True` | Render `(was X)` after revised values. |
-| `json_mode` | `"auto"` | `True`, `False` or `"auto"` (detected and remembered). |
-| `parse_retries` | `2` | Extra calls when the model's JSON cannot be parsed. |
-| `token_counter`, `embedder` | `None` | Custom counter `str -> int`; embedder `list[str] -> vectors`. |
-| `heuristic_merge` | `True` | Text-based revision fallback for constraints and decisions. |
-| `history_limit`, `max_payload_chars` | `200`, `2000` | Raw turns kept; longest stored item (cut at a word boundary and logged). |
-| `max_turn_chars` | `12000` | Longest turn text sent to the extractor. Longer turns keep their start and end, and the cut is logged. `0` disables it. |
-| `order` | `"type"` | Line order of the memory. `"type"`: grouped by type. `"stable"`: constraints/decisions first, then the rest, each oldest first; consecutive contexts share a longer beginning, which suits prompt caches (see [Prompt caches](#prompt-caches)). |
-| `layout`, `profile` | `"lines"`, `"memory"` | Memory layout (`"grouped"`) and extraction instructions (`"transcript"`); see [Layouts, profiles and batching](#layouts-profiles-and-batching). |
-| `coverage`, `dedupe` | `True`, `True` | Selection without a query: spread over subjects and time; skip restatements. |
-| `assistant_rank` | `"weighted"` | How the assistant's items compete with the user's for the budget. `"weighted"`: they count half and the assistant's constraints/decisions are not guaranteed a place. `"after_user"`: every user item first. `"unguaranteed"`: not guaranteed, no other preference. `"legacy"`: speaker ignored, as in 0.7.0. |
-| `retry` | `RetryPolicy()` | Retry and backoff settings. Waits the provider gives a reset time for (per-minute limits) do not use up `max_attempts`; one call waits at most `max_rate_limit_wait` (900 s) in total for them. |
+- **Use it** when a conversation is longer than the model's context window or its compaction limit, when memory must survive into a new session (the Claude Code hook), or when the prompt has a fixed budget and facts change over time.
+- **If the conversation may or may not outgrow the window**, use [`HybridMemory`](#hybrid-memory-the-full-history-while-it-fits): it sends the whole history unchanged while it fits (same prompt, same answers, same prompt-cache reuse, no extraction) and moves only the oldest turns into the memory once it does. Past a 1,500-token window, with `recall="both"`, it answered 96% on the long chats, against 90–92% for Top-K retrieval + recent turns and 76% for a rolling summary + recent turns (see [Past the window](#past-the-window-hybridmemory-with-recall)). A plain `DSPMMemory` prompt changes every turn, so a prefix cache reuses only about 30% of it, against about 95% of a full history (see [Prompt caches](#prompt-caches)).
+- **Summarising a finished transcript in one go:** `compress_transcript(..., style="prose")` came within one to two questions of frontier models' summaries on DialogKit `d001` (90% against 92–94%), and scored 90% against 100% for a frontier-style summary on the held-out `d003`: a frontier model reading the whole text is still denser (see [Dialogue compression (DialogKit)](#dialogue-compression-dialogkit)).
+
+DSPM works on text, before the model: no training, no GPU, nothing inside the model changes. It sits in front of any OpenAI-compatible server, vLLM included.
 
 ## Use as a Claude Code hook
 
@@ -316,35 +285,6 @@ formats, JWTs, PEM private keys, `Bearer` tokens and long random values assigned
 or `PASSWORD`). That filter catches accidents; it is not a guarantee (a short password in plain prose is
 not found). A session that started before the hook was installed is read from its first message.
 
-## Async
-
-```python
-import asyncio
-from dspm import AsyncDSPMMemory
-
-mem = AsyncDSPMMemory(budget=400, max_concurrency=4)
-asyncio.run(mem.async_add_turns_batch([("user", "..."), ("assistant", "..."), ("user", "...")]))
-```
-
-- **Parallel extraction.** Batch turns are extracted in parallel. Each turn sees the memory as it was when the batch started, plus the raw turns before it. Results merge in turn order.
-- **Accuracy.** Revisions inside one batch are resolved by entity and attribute keys and by the heuristic. For the most accurate revision tracking, use `max_concurrency=1` or `await mem.add_turn_async(role, text)`.
-- **Clients.** Async SDK clients are awaited natively.
-- **Partial failures** raise `BatchExtractionError` after the successful turns are merged. Use `await mem.retry_failed_turns_async()`, or pass `on_error="skip"`.
-
-## Multi-party dialogues
-
-A role does not have to be `"user"` or `"assistant"`: any name works, and the memory shows who said what (`(Caregiver) ...`). Plain-text transcripts of `Name: text` lines can be added directly:
-
-```python
-mem.add_transcript(open("call.txt").read())                         # every speaker keeps their name
-mem.add_transcript(text, speakers=["Agent", "Caregiver", "Patient"])  # only these labels start a turn ("Note: ..." stays text)
-mem.add_transcript(text, roles={"Agent": "assistant"})              # rank the agent like an assistant (see assistant_rank)
-await amem.async_add_transcript(text)                               # AsyncDSPMMemory
-turns = dspm.parse_transcript(text)                                 # just the [(speaker, text), ...] list
-```
-
-Lines without a label continue the current turn. Named speakers other than `"assistant"` are treated like the user: their constraints and decisions are guaranteed a place.
-
 ## Hybrid memory: the full history while it fits
 
 `HybridMemory` is for chats that are sometimes short and sometimes long. While the history fits in the window you give it, nothing is extracted and the messages are your turns word for word: the same prompt as sending the full history, at no extra cost. When it no longer fits, the oldest turns are moved into a DSPM memory, a few LLM calls for many turns, and the prompt becomes `[memory of the older turns] + [recent turns word for word]`.
@@ -383,6 +323,114 @@ dspm compress call.txt --budget 1000 > short.txt
 
 A `Name: text` dialogue that already fits is returned unchanged; otherwise it is extracted in batches (8 turns per call) with the `transcript` profile (which keeps narrative details: who did what, why, how many) and rendered with `layout="grouped"` under the budget. `style="prose"` adds one to three more calls that rewrite the memory as prose. Models ignore word limits when there is more to say than fits, so the size is steered through the input: the model gets the best-ranked part of the memory that should come out near the budget, the prose is measured, and the call is repeated with more or less input until it fits and fills at least 88% of the budget. The result is checked (every number and name of each constraint and decision must still appear, otherwise those items are appended) and the structured memory is used instead if nothing fits.
 
+## Multi-party dialogues
+
+A role does not have to be `"user"` or `"assistant"`: any name works, and the memory shows who said what (`(Caregiver) ...`). Plain-text transcripts of `Name: text` lines can be added directly:
+
+```python
+mem.add_transcript(open("call.txt").read())                         # every speaker keeps their name
+mem.add_transcript(text, speakers=["Agent", "Caregiver", "Patient"])  # only these labels start a turn ("Note: ..." stays text)
+mem.add_transcript(text, roles={"Agent": "assistant"})              # rank the agent like an assistant (see assistant_rank)
+await amem.async_add_transcript(text)                               # AsyncDSPMMemory
+turns = dspm.parse_transcript(text)                                 # just the [(speaker, text), ...] list
+```
+
+Lines without a label continue the current turn. Named speakers other than `"assistant"` are treated like the user: their constraints and decisions are guaranteed a place.
+
+## Async
+
+```python
+import asyncio
+from dspm import AsyncDSPMMemory
+
+mem = AsyncDSPMMemory(budget=400, max_concurrency=4)
+asyncio.run(mem.async_add_turns_batch([("user", "..."), ("assistant", "..."), ("user", "...")]))
+```
+
+- **Parallel extraction.** Batch turns are extracted in parallel. Each turn sees the memory as it was when the batch started, plus the raw turns before it. Results merge in turn order.
+- **Accuracy.** Revisions inside one batch are resolved by entity and attribute keys and by the heuristic. For the most accurate revision tracking, use `max_concurrency=1` or `await mem.add_turn_async(role, text)`.
+- **Clients.** Async SDK clients are awaited natively.
+- **Partial failures** raise `BatchExtractionError` after the successful turns are merged. Use `await mem.retry_failed_turns_async()`, or pass `on_error="skip"`.
+
+## Persistence
+
+```python
+mem.save("memory.json")
+mem.load("memory.json")                      # mode="replace" (default): restore exactly
+mem.load("older.json", mode="merge")         # combine; on a conflict the current memory wins
+mem.load("memory.json", strict=False)        # skip malformed parts, return warnings
+mem.load("memory.json", restore_budget=True) # also apply the saved budget
+```
+
+Saved files contain conversation text. Treat them as sensitive and don't commit them.
+
+## How it works
+
+1. **Extraction.** Each `add_turn` makes one LLM call that returns JSON items with these fields: `type, payload, entity, attribute, value, polarity, speaker, supersedes, dependencies`.
+   - The model sees the most relevant active items (40 by default, with their ids) and the previous two turns, so a revision can name the item it replaces.
+   - JSON mode is used when the provider supports it.
+   - Broken or truncated JSON is repaired or salvaged. Groq's `json_validate_failed` output is recovered.
+2. **Types.** `constraint [CON]` and `decision [DEC]` are *critical* when the user states them (see `assistant_rank`). The others are `slot [SLOT]` (`domain.attribute = value`), `entity [ENT]`, `structure [STR]`, `code [CODE]` and `equation [EQ]`.
+3. **Merge.** When an item has the same identity key or an explicit `supersedes` reference, the newer one wins. If the newer item has `polarity: cancel`, the old one is cancelled instead. When one turn disagrees with itself, both items are kept and flagged.
+4. **Rendering.** Critical items come first, in full form, then without lineage, then in compact form only where that is needed. Other items are then ranked by relevance to the query, recency and type, and fill the remaining budget. Items the assistant said count half (`assistant_rank="weighted"`), so long assistant answers cannot crowd the user's own facts out. A last exact token count confirms the result is within budget.
+
+## What is guaranteed (deterministic, tested offline)
+
+| Guarantee | Details |
+|---|---|
+| **The context never exceeds the budget** | Measured on the final rendered string with the active token counter: tiktoken `cl100k_base` if installed, otherwise a conservative estimator. Llama, Gemini and other tokenizers count differently, so leave headroom when the budget is tight. |
+| **Rules are never cut into fragments** | Constraints and decisions are rendered whole, or in a compact `entity attribute: value` form that is only used if it keeps every number, unit and negation, or not at all. The 0.6 behaviour of `Do not use MongoDB` becoming `Do` cannot happen. |
+| **Budget policy is explicit** | When the rules cannot all fit: `"raise"` (default) raises `BudgetTooSmallError` with the required size; `"expand"` uses a larger budget for that call only; `"prioritize"` keeps the most important rules and adds an `[!] N ... omitted` line when it fits. `mem.required_budget()` gives the exact minimum. |
+| **Revisions replace old values, nothing is deleted** | The old patch is marked `superseded` or `cancelled` and kept in `mem.patch_history` and `mem.revision_log`. The new one renders `(was X)`. Stale values are never rendered as current. |
+| **Distinct facts are not merged by accident** | Identity is the model's `entity` + `attribute`. The text fallback only links two constraints or decisions that share a subject of two or more words, and treats labels like "Phase 2" or "turn 1" as identifiers. Different entities ("EU refunds" vs "US refunds") stay separate. Hindi, German and Chinese text are tested. |
+| **Nothing fails silently** | Failed turns go to `mem.failed_turns` and can be retried with `mem.retry_failed_turns()`. Repaired or dropped items, conflicts and unknown references are listed in `mem.error_log`. |
+| **Same-turn contradictions are flagged** | If one turn gives two different values for the same thing and the model doesn't mark either as a correction, both are kept, marked `[CONFLICTING STATEMENTS]` and listed in `mem.conflicts`. |
+| **Saves are atomic; loads are validated** | Saving writes a temp file, calls fsync, then renames. Loading checks the schema. Saves from 0.6.x load. A corrupt file raises `CorruptMemoryError` instead of loading nothing. |
+| **Rate limits are handled correctly** | The client honours `Retry-After`, the provider's reset headers and Groq's "try again in Xs". Daily quotas, bad keys and missing credits fail fast. 5xx errors back off with jitter. Up to ten Groq keys rotate: a rate-limited key rests until it resets, and the call moves on to the next key at once. |
+
+## What depends on the model (measure it)
+
+- **Extraction quality.** The memory is only as good as what the model extracts. The best results come when every fact is extracted, entity and attribute names stay consistent across turns, and a revision names the item it replaces (`supersedes`). If a model names the same fact differently in two turns, the old value can stay active. The fallback heuristic catches common cases, not all of them.
+- **Paraphrases.** Exact and normalized duplicates are skipped. Two different phrasings of one fact, with different entity and attribute names, are both kept.
+- **Relevance.** Ranking is lexical (BM25) unless you pass an `embedder`.
+- **`stats["crr"]`.** This is the share of active constraints and decisions rendered intact in the last context. It cannot see facts the model never extracted. The gold checks in `scripts/live_smoke_test.py` measure that.
+
+## Configuration
+
+**Environment variables**
+
+| Variable | Meaning |
+|---|---|
+| `GROQ_API_KEY`, `GROQ_API_KEY_2` ... `GROQ_API_KEY_10` | Groq keys (up to ten). Extra keys rotate when one is rate limited. |
+| `OPENROUTER_API_KEY`, `OPENAI_API_KEY` | Provider keys. |
+| `DSPM_PROVIDER` | Force `groq`, `openrouter`, `openai` or `custom`. Without it, the first provider with a key wins: OpenRouter, then Groq, then OpenAI. |
+| `DSPM_MODEL`, or `GROQ_MODEL` / `OPENROUTER_MODEL` / `OPENAI_MODEL` | Model id. Without one, it is chosen automatically. |
+| `GROQ_BASE_URL`, `OPENROUTER_BASE_URL`, `OPENAI_BASE_URL`; `DSPM_API_KEY` | Endpoint overrides; the key for `custom`. |
+| `DSPM_TOKENIZER=estimate` | Use the built-in estimator even if tiktoken is installed. |
+
+**`DSPMMemory(...)` parameters**
+
+| Parameter | Default | Meaning |
+|---|---|---|
+| `budget` | `400` | Token budget for `get_context`, or `"auto"`: about 5% of the usable context window (64 to 500 tokens), raised to `required_budget()` when the rules need more, and capped by the window. |
+| `llm_client`, `model` | `None` | Client or SDK object. When `None`, `make_client()` uses your env keys. |
+| `on_budget_too_small` | `"raise"` | `"raise"`, `"expand"` or `"prioritize"` (see above). |
+| `on_extraction_error` | `"raise"` | `"skip"` records the failure and continues. |
+| `max_extraction_tokens` | `1500` | Output cap per extraction call. It doubles automatically, up to 8192, if the output was truncated. |
+| `memory_items`, `recent_turns` | `40`, `2` | What the extractor sees. |
+| `lineage` | `True` | Render `(was X)` after revised values. |
+| `json_mode` | `"auto"` | `True`, `False` or `"auto"` (detected and remembered). |
+| `parse_retries` | `2` | Extra calls when the model's JSON cannot be parsed. |
+| `token_counter`, `embedder` | `None` | Custom counter `str -> int`; embedder `list[str] -> vectors`. |
+| `heuristic_merge` | `True` | Text-based revision fallback for constraints and decisions. |
+| `history_limit`, `max_payload_chars` | `200`, `2000` | Raw turns kept; longest stored item (cut at a word boundary and logged). |
+| `max_turn_chars` | `12000` | Longest turn text sent to the extractor. Longer turns keep their start and end, and the cut is logged. `0` disables it. |
+| `order` | `"type"` | Line order of the memory. `"type"`: grouped by type. `"stable"`: constraints/decisions first, then the rest, each oldest first; consecutive contexts share a longer beginning, which suits prompt caches (see [Prompt caches](#prompt-caches)). |
+| `layout`, `profile` | `"lines"`, `"memory"` | Memory layout (`"grouped"`) and extraction instructions (`"transcript"`); see [Layouts, profiles and batching](#layouts-profiles-and-batching). |
+| `coverage`, `dedupe` | `True`, `True` | Selection without a query: spread over subjects and time; skip restatements. |
+| `assistant_rank` | `"weighted"` | How the assistant's items compete with the user's for the budget. `"weighted"`: they count half and the assistant's constraints/decisions are not guaranteed a place. `"after_user"`: every user item first. `"unguaranteed"`: not guaranteed, no other preference. `"legacy"`: speaker ignored, as in 0.7.0. |
+| `retry` | `RetryPolicy()` | Retry and backoff settings. Waits the provider gives a reset time for (per-minute limits) do not use up `max_attempts`; one call waits at most `max_rate_limit_wait` (900 s) in total for them. |
+
 ## Layouts, profiles and batching
 
 | | Default | Option | Effect |
@@ -415,18 +463,6 @@ Providers and servers such as vLLM reuse the computed prefix of a prompt that st
 
 The memory block changes only at checkpoints (12 in these 156 turns), so between them the prompt grows at the end like a full history. Extraction runs 8 turns per call, about a fifth of DSPM 0.9's cost per turn. Recall is new for every message and sits at the end, so it is never reused (`--recall both`: 69% reusable instead of 77%).
 
-## Persistence
-
-```python
-mem.save("memory.json")
-mem.load("memory.json")                      # mode="replace" (default): restore exactly
-mem.load("older.json", mode="merge")         # combine; on a conflict the current memory wins
-mem.load("memory.json", strict=False)        # skip malformed parts, return warnings
-mem.load("memory.json", restore_budget=True) # also apply the saved budget
-```
-
-Saved files contain conversation text. Treat them as sensitive and don't commit them.
-
 ## Errors
 
 | Exception | When |
@@ -441,43 +477,20 @@ Saved files contain conversation text. Treat them as sensitive and don't commit 
 
 All derive from `DSPMError`. Backend errors also derive from `RuntimeError`, as in 0.6.
 
----
+## Benchmarks
 
-## Testing
+### Public benchmarks
 
-**Offline:** no keys, no network, about 15 s. The tests never read your keys file. Run from the package folder:
+These tests were not written by us. The context is about 1,000 tokens in both:
 
-```powershell
-python -m unittest discover -s tests
-```
+| Benchmark | DSPM 0.11.1 | DSPM, unreleased | Keyword search (BM25) | Other |
+|---|---|---|---|---|
+| MemoryAgentBench FactConsolidation, single-hop, 6K tokens of facts (out of 100) | 70 | 77 | **95** | Full text: 85 |
+| LoCoMo, 2 conversations (out of 233) | 92 | 145 | **150** | Rolling summary: 31 |
 
-**Live:** uses your API key and a few cents' worth of tokens (free tiers work):
+"Unreleased" means code on the `main` branch that is not on PyPI yet. The LoCoMo score of 145 uses turn times and 600 extra tokens of quoted excerpts.
 
-```powershell
-$env:GROQ_API_KEY = "gsk_..."
-python scripts/live_smoke_test.py --provider groq --qa
-```
-
-```powershell
-$env:OPENROUTER_API_KEY = "sk-or-v1-..."
-python scripts/live_smoke_test.py --provider openrouter --qa
-```
-
-The script plays a 13-turn conversation through the memory and checks the result:
-- **17 gold facts:** revisions replaced the old values; negations and units survived; the cancelled plan is not shown as active; the stale date is gone.
-- **Budget enforcement** at five budgets.
-- **Save/load round trip.**
-- With `--qa`, it also asks the model a question that can only be answered from memory.
-
-It prints the chosen model, every revision, the error log and token usage. Exit code `0` means everything passed, `1` means some checks failed (the output shows which), and `2` means a setup or provider problem such as a missing key or no credits.
-
-Options:
-- `--model ID` and `--budget N`.
-- `--async --concurrency N`: batch mode.
-- `--save FILE`: keep the memory JSON.
-- `--verbose`: debug logs. Your key is never printed.
-
-Cost: one extraction call per turn, about 1.5K to 3K tokens each, so roughly 25K to 45K tokens per run. On Groq's free tier, the client may pause to wait out per-minute token limits; that is expected. Groq's daily token limits are per model, so if one model's quota is used up, try `--model` with another.
+DSPM breaks down when there are far more facts than the budget can hold: with 32K tokens of facts it scored 13/100. The measurements are recorded in [CHANGES.md](https://github.com/zatchbell1311-wq/Kernl/blob/main/CHANGES.md); the scripts for these two benchmarks are not in the repo yet.
 
 ### Comparing with other memories
 
@@ -492,7 +505,9 @@ python bench/compare.py --dataset long --model openai/gpt-oss-120b
 python bench/compare.py --dataset multiwoz -n 20 --max-wait 900   # wait for daily quota to come back instead of stopping
 ```
 
-All results in one picture: [bench/results/dspm-0.9.0-all-results.png](https://raw.githubusercontent.com/zatchbell1311-wq/Kernl/main/bench/results/dspm-0.9.0-all-results.png).
+<p align="center"><img src="https://raw.githubusercontent.com/zatchbell1311-wq/Kernl/main/bench/results/dspm-0.10.0-results.png" width="560" alt="DSPM 0.10.0 results with a 1,500-token window: DSPM HybridMemory 96 percent, Top-K 90 to 92 percent, summary 76 percent, recent turns 62 percent on two long chats"></p>
+
+Earlier results in one picture: [DSPM 0.9.0](https://raw.githubusercontent.com/zatchbell1311-wq/Kernl/main/bench/results/dspm-0.9.0-all-results.png).
 
 Results with Groq models (all four systems answered by the same model; DSPM 0.8.0):
 
@@ -615,6 +630,62 @@ decisions counted as lost and the prose was thrown away for the structured memor
 
 Every reply, and every provider error the memory recovers from, is cached in `bench/results/cache`, so a stopped run resumes where it left off and a rerun replays exactly. Results go to `bench/results/<name>.md` and `.json`; chats finished before a stop are kept and marked partial. Offline tests: `tests/test_bench.py`.
 
+## Testing
+
+**Offline:** no keys, no network, about 15 s. The tests never read your keys file. Run from the package folder:
+
+```powershell
+python -m unittest discover -s tests
+```
+
+**Live:** uses your API key and a few cents' worth of tokens (free tiers work):
+
+```powershell
+$env:GROQ_API_KEY = "gsk_..."
+python scripts/live_smoke_test.py --provider groq --qa
+```
+
+```powershell
+$env:OPENROUTER_API_KEY = "sk-or-v1-..."
+python scripts/live_smoke_test.py --provider openrouter --qa
+```
+
+The script plays a 13-turn conversation through the memory and checks the result:
+- **17 gold facts:** revisions replaced the old values; negations and units survived; the cancelled plan is not shown as active; the stale date is gone.
+- **Budget enforcement** at five budgets.
+- **Save/load round trip.**
+- With `--qa`, it also asks the model a question that can only be answered from memory.
+
+It prints the chosen model, every revision, the error log and token usage. Exit code `0` means everything passed, `1` means some checks failed (the output shows which), and `2` means a setup or provider problem such as a missing key or no credits.
+
+Options:
+- `--model ID` and `--budget N`.
+- `--async --concurrency N`: batch mode.
+- `--save FILE`: keep the memory JSON.
+- `--verbose`: debug logs. Your key is never printed.
+
+Cost: one extraction call per turn, about 1.5K to 3K tokens each, so roughly 25K to 45K tokens per run. On Groq's free tier, the client may pause to wait out per-minute token limits; that is expected. Groq's daily token limits are per model, so if one model's quota is used up, try `--model` with another.
+
+## Status and history
+
+0.7.0 is a rewrite of 0.6.5, made after an independent audit. [CHANGES.md](https://github.com/zatchbell1311-wq/Kernl/blob/main/CHANGES.md)
+maps every audit finding to what changed. 0.7.1 added a Claude Code hook. 0.8.0 added the `dspm`
+command (keys, `doctor`, one-step hook install). 0.9.0 answers an external review (DialogKit and
+vLLM tests by Piotr Chlebek): a plain [problem statement](#the-problem-it-solves), multi-party
+transcripts, a cache-friendly line order, a fix for compact rules that could flip a negation, and
+honest measurements against full history, prompt caches and frontier-model compression. 0.10.0 works on
+the three places where those measurements showed DSPM behind: `HybridMemory` (the full history while it
+fits, question-aware recall past it), extraction of 8 turns per call, a grouped layout and an opt-in prose
+rewrite.
+
+| | |
+|---|---|
+| **Tested offline** | 437 tests on `main` (426 in the 0.11.1 release): stdlib `unittest`, scripted fake LLMs and a local mock HTTP server. They cover merging and revisions, budget enforcement, rendering, persistence, retries and rate limits, async ordering, adversarial inputs and the live-test script itself. About 20 s, no network. |
+| **Not provable offline** | How well a particular *model* extracts facts. That is what `scripts/live_smoke_test.py` measures against a real provider. Run it with your keys before relying on a model. |
+| **Python versions** | Full suite run against the installed wheel in clean virtual environments (Windows): 0.11.1, 0.11.0, 0.10.0 and 0.9.0 on Python 3.9 and 3.13, 0.8.0 on 3.9, 3.10, 3.11, 3.12 and 3.13. |
+| **Tested live** | Groq `openai/gpt-oss-120b`, `openai/gpt-oss-20b` and `qwen/qwen3.8-27b`: the benchmarks below and `dspm doctor`. The hook end to end from a clean install in 0.9 (install, three background extractions, injection, report, uninstall); the 0.10 batched hook is tested offline only. |
+| **Tested with stand-ins only** | `openai` and `groq` SDK client objects, because those packages were not installed in the test environment. The built-in HTTP client is the fully tested path, and it is what `make_client()` returns. |
+
 ## Performance
 
 Measured on the test machine with the estimator tokenizer:
@@ -636,6 +707,7 @@ Measured on the test machine with the estimator tokenizer:
 
 ## Limitations
 
+- On two public benchmarks, plain keyword search (BM25) beat DSPM (see [Public benchmarks](#public-benchmarks)). If your facts rarely change, start with keyword search: it is simpler and needs no extra model calls.
 - Extraction costs LLM tokens as the conversation grows: about 2,600 tokens per turn with one call per turn (`add_turn`, as in 0.9), about 400–650 with 8 turns per call (`add_turns`, `HybridMemory`) on the long-chat benchmark, about 730 for the Claude Code hook (every turn, 6 to 8 per call), and nothing while `HybridMemory` still holds the full history.
 - The Claude Code hook adds to Claude Code's prompt; it cannot shrink Claude Code's own history. On the long chats after a compaction it added about 720 prompt tokens per question (1,885 against 1,163) and lifted the answers from 76% to 96%. Before a compaction, the memory it adds repeats what is still in Claude Code's context (it comes from the same turns); there it helps only by carrying memory into a new session.
 - On short task dialogues with a very small budget (MultiWOZ, 150 tokens), an LLM rolling summary recalled slightly more slots than DSPM (65.7% against 61.6%; 60.6% with 8 turns per call, which needs 7 times fewer calls).
@@ -647,6 +719,24 @@ Measured on the test machine with the estimator tokenizer:
 - Turns longer than `max_turn_chars` are shortened before extraction (start and end kept, logged), so facts in the middle of a very long message can be missed.
 - Stopword-based subject matching is tuned for English. For other languages, revisions rely on the model's entity and attribute output. Distinct facts in other languages are not merged by accident.
 
+## Feedback
+
+DSPM needs testers with real long chats. If it keeps an outdated rule or drops one that matters, please [open an issue](https://github.com/zatchbell1311-wq/Kernl/issues) with a short example and private details removed.
+
+## Citation
+
+```bibtex
+@misc{dubey2026dspm,
+  author    = {Dubey, Dhruv},
+  title     = {DSPM: Dynamic Semantic Patch Memory for Token-Efficient Long-Dialogue LLM Context Management},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.19438636}
+}
+```
+
+The preprint (April 2026) describes an early version. Its numbers come from a different test, so use the results in this README for the current release.
+
 ## License
 
-MIT. See [LICENSE](https://github.com/zatchbell1311-wq/Kernl/blob/main/LICENSE). Paper: https://doi.org/10.5281/zenodo.19438636
+MIT. See [LICENSE](https://github.com/zatchbell1311-wq/Kernl/blob/main/LICENSE). Built by Dhruv Dubey at Kernl.
